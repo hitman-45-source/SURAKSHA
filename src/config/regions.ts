@@ -29,27 +29,61 @@ export interface AuthorityRegionMeta {
 
 export const BACKEND_DISTRICT_MAP: Record<string, string> = {
   kodagu: 'ka-kodagu',
+  coorg: 'ka-kodagu',
   'ka-kodagu': 'ka-kodagu',
+  'dist-kar-233': 'ka-kodagu',
+  '577': 'ka-kodagu',
+  '576': 'ka-kodagu',
+  '233': 'ka-kodagu',
   kolhapur: 'mh-kolhapur',
   'mh-kolhapur': 'mh-kolhapur',
+  'dist-mah-321': 'mh-kolhapur',
+  '530': 'mh-kolhapur',
+  '321': 'mh-kolhapur',
   wayanad: 'kl-wayanad',
+  wynad: 'kl-wayanad',
   'kl-wayanad': 'kl-wayanad',
+  'dist-ker-256': 'kl-wayanad',
+  '589': 'kl-wayanad',
+  '590': 'kl-wayanad',
+  '256': 'kl-wayanad',
   rudraprayag: 'uk-rudraprayag',
   'uk-rudraprayag': 'uk-rudraprayag',
+  'dist-utt-572': 'uk-rudraprayag',
+  '572': 'uk-rudraprayag',
+  '58': 'uk-rudraprayag',
 };
 
-export function getBackendDistrictId(nameOrKey?: string | null): string {
-  if (!nameOrKey) return '';
-  const norm = nameOrKey.trim().toLowerCase();
+export function normalizeDistrictName(name?: string | null): string {
+  if (!name) return '';
+  return name
+    .toLowerCase()
+    .replace(/[–—_/-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function getBackendDistrictId(nameOrKey?: string | null, fallbackId?: string | null): string {
+  if (!nameOrKey && !fallbackId) return '';
+  const val = (nameOrKey || fallbackId || '').trim();
+  const norm = normalizeDistrictName(val);
   if (norm === 'all') return 'ALL';
+
   for (const [pattern, id] of Object.entries(BACKEND_DISTRICT_MAP)) {
-    if (norm.includes(pattern)) return id;
+    if (norm === pattern || norm.includes(pattern)) return id;
   }
-  if (norm.includes('577') || norm.includes('kar')) return 'ka-kodagu';
-  if (norm.includes('530') || norm.includes('mah')) return 'mh-kolhapur';
-  if (norm.includes('589') || norm.includes('ker')) return 'kl-wayanad';
-  if (norm.includes('572') || norm.includes('utt')) return 'uk-rudraprayag';
-  return nameOrKey;
+
+  if (fallbackId && fallbackId !== nameOrKey) {
+    const normFallback = normalizeDistrictName(fallbackId);
+    for (const [pattern, id] of Object.entries(BACKEND_DISTRICT_MAP)) {
+      if (normFallback === pattern || normFallback.includes(pattern)) return id;
+    }
+  }
+
+  if (val.startsWith('DIST-') && nameOrKey && !nameOrKey.startsWith('DIST-')) {
+    return nameOrKey.trim();
+  }
+  return val;
 }
 
 const REGION_KODAGU: AuthorityRegionMeta = {
@@ -183,8 +217,14 @@ export function matchesAuthorityRegion(
   if (item.zoneId && getBackendDistrictId(item.zoneId) === canonicalId) return true;
   if (item.id && getBackendDistrictId(item.id) === canonicalId) return true;
 
-  if (meta.districtName && item.district) {
-    return item.district.toLowerCase() === meta.districtName.toLowerCase();
+  if (meta.districtName) {
+    if (item.district) {
+      return (
+        item.district.toLowerCase() === meta.districtName.toLowerCase() ||
+        getBackendDistrictId(item.district) === canonicalId
+      );
+    }
+    return false;
   }
   if (meta.stateLabel && item.state) {
     return item.state.toLowerCase() === meta.stateLabel.toLowerCase();

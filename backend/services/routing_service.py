@@ -47,7 +47,7 @@ def _query_osrm_routes(
         f"{start_lng:.5f},{start_lat:.5f};{end_lng:.5f},{end_lat:.5f}"
     )
     try:
-        with httpx.Client(follow_redirects=True, timeout=10.0) as client:
+        with httpx.Client(follow_redirects=True, timeout=1.5) as client:
             resp = client.get(
                 url,
                 params={"overview": "full", "geometries": "geojson", "alternatives": "true"},
@@ -96,6 +96,7 @@ def compute_route_to_shelter(
     *,
     requested_mode: str = "land",
     people: int = 250,
+    fast_mode: bool = False,
 ) -> dict[str, Any]:
     straight_km = round(haversine_km(origin_lat, origin_lng, shelter.latitude, shelter.longitude), 2)
     high_risk_cells = (
@@ -104,7 +105,7 @@ def compute_route_to_shelter(
         .all()
     )
 
-    if requested_mode == "land":
+    if requested_mode == "land" and not fast_mode:
         osrm_routes = _query_osrm_routes(origin_lat, origin_lng, shelter.latitude, shelter.longitude)
         chosen = None
         blocked_warning = None

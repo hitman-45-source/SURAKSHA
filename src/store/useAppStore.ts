@@ -1,6 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { isAuthorityRegionKey, type AuthorityRegionKey } from '@/config/regions';
+import { USE_MOCK } from '@/config/env';
+import {
+  isAuthorityRegionKey,
+  PRIMARY_FOCUS_REGION_KEYS,
+  type AuthorityRegionKey,
+} from '@/config/regions';
 import type {
   Alert,
   AppLanguage,
@@ -152,11 +157,14 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'suraksha-app-store',
-      version: 3,
+      version: 4,
       migrate: (persistedState: unknown) => {
         const state = (persistedState ?? {}) as Partial<AppState>;
         const reg = state.selectedRegion;
         if (!reg || (typeof reg === 'string' && reg.toLowerCase() === 'all') || !isAuthorityRegionKey(reg)) {
+          state.selectedRegion = 'ALL';
+        }
+        if (!USE_MOCK && reg && !PRIMARY_FOCUS_REGION_KEYS.includes(reg as AuthorityRegionKey)) {
           state.selectedRegion = 'ALL';
         }
         if (state.citizenZoneId === 'Z-KER-01' || (state.citizenZoneId && state.citizenZoneId.startsWith('Z-'))) {
@@ -168,12 +176,23 @@ export const useAppStore = create<AppState>()(
         if (state.selectedZoneId && state.selectedZoneId.startsWith('Z-')) {
           state.selectedZoneId = null;
         }
+        if (!USE_MOCK && Array.isArray(state.customAlerts)) {
+          state.customAlerts = state.customAlerts.filter(
+            (a) =>
+              !a.id.startsWith('ALT-LIVE-') &&
+              !a.title.includes('Jiadhal') &&
+              !a.affectedZoneIds.some((z) => z.startsWith('Z-')),
+          );
+        }
         return state;
       },
       onRehydrateStorage: () => (state) => {
         if (state) {
           const reg = state.selectedRegion;
           if (!reg || (typeof reg === 'string' && reg.toLowerCase() === 'all') || !isAuthorityRegionKey(reg)) {
+            state.selectedRegion = 'ALL';
+          }
+          if (!USE_MOCK && reg && !PRIMARY_FOCUS_REGION_KEYS.includes(reg as AuthorityRegionKey)) {
             state.selectedRegion = 'ALL';
           }
           if (state.citizenZoneId === 'Z-KER-01' || (state.citizenZoneId && state.citizenZoneId.startsWith('Z-'))) {
@@ -184,6 +203,14 @@ export const useAppStore = create<AppState>()(
           }
           if (state.selectedZoneId && state.selectedZoneId.startsWith('Z-')) {
             state.selectedZoneId = null;
+          }
+          if (!USE_MOCK && Array.isArray(state.customAlerts)) {
+            state.customAlerts = state.customAlerts.filter(
+              (a) =>
+                !a.id.startsWith('ALT-LIVE-') &&
+                !a.title.includes('Jiadhal') &&
+                !a.affectedZoneIds.some((z) => z.startsWith('Z-')),
+            );
           }
         }
       },

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MODE_DEFAULTS } from '@/algorithms/evacuationTime';
 import { haversineKm } from '@/algorithms/haversine';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
+import { USE_MOCK } from '@/config/env';
 import {
   AUTHORITY_REGIONS,
   AUTHORITY_REGION_KEYS,
@@ -106,12 +107,30 @@ export function AuthorityCommandMapPage() {
     [districtsGeoQuery.data, allZones, habitations],
   );
 
-  const evacRouteZoneId =
-    selectedZone?.id ??
-    regionSummaryQuery.data?.zoneId ??
-    allZones.find((z) => matchesAuthorityRegion(z, selectedRegion))?.id ??
-    allZones[0]?.id ??
-    null;
+  const evacRouteZoneId = useMemo(() => {
+    if (selectedZone?.id && allZones.some((z) => z.id === selectedZone.id)) {
+      return selectedZone.id;
+    }
+    if (
+      regionSummaryQuery.data?.zoneId &&
+      allZones.some((z) => z.id === regionSummaryQuery.data?.zoneId)
+    ) {
+      return regionSummaryQuery.data.zoneId;
+    }
+    if (selectedRegion && selectedRegion !== 'ALL' && selectedRegion.toLowerCase() !== 'all') {
+      const canonical = getBackendDistrictId(selectedRegion);
+      const matched = allZones.find(
+        (z) => z.id === canonical || matchesAuthorityRegion(z, selectedRegion),
+      );
+      if (matched) return matched.id;
+    }
+    if (allZones.length > 0) {
+      return [...allZones].sort(
+        (a, b) => (b.compositeRiskScore || 0) - (a.compositeRiskScore || 0),
+      )[0].id;
+    }
+    return null;
+  }, [selectedZone, regionSummaryQuery.data?.zoneId, allZones, selectedRegion]);
   const evacQuery = useEvacuationPlan(evacRouteZoneId, ['land', 'water', 'air']);
 
   const displayedRoutes = useMemo(() => {
@@ -126,6 +145,15 @@ export function AuthorityCommandMapPage() {
 
   const heroSevereAlert = useMemo(() => {
     const matching = alerts.filter((a) => {
+      if (!USE_MOCK) {
+        if (
+          a.id.startsWith('ALT-LIVE-') ||
+          a.id.startsWith('ALT-00') ||
+          a.title.toLowerCase().includes('jiadhal')
+        ) {
+          return false;
+        }
+      }
       if (!selectedRegion || selectedRegion === 'ALL' || selectedRegion.toLowerCase() === 'all') {
         return true;
       }
@@ -138,6 +166,8 @@ export function AuthorityCommandMapPage() {
     return (
       matching.find((a) => a.severity === 'severe') ??
       matching.find((a) => a.severity === 'high') ??
+      matching.find((a) => a.severity === 'moderate') ??
+      matching.find((a) => a.severity === 'low') ??
       null
     );
   }, [alerts, selectedRegion]);
@@ -148,10 +178,12 @@ export function AuthorityCommandMapPage() {
       (heroSevereAlert.severity === 'severe' || heroSevereAlert.severity === 'high'),
   );
 
-  const heroTitle = hasSevereOrHigh ? heroSevereAlert!.title : 'No active severe hazard';
+  const heroTitle = heroSevereAlert
+    ? heroSevereAlert.title
+    : (!USE_MOCK ? 'No active alerts' : 'No active severe hazard');
 
-  const heroMessage = hasSevereOrHigh
-    ? heroSevereAlert!.message
+  const heroMessage = heroSevereAlert
+    ? heroSevereAlert.message
     : `Current 24h rainfall is ${rain24h.toFixed(1)} mm. Monitored drainage basins and terrain slope cells remain within normal baseline thresholds.`;
 
   const topRedZone = useMemo(() => {
@@ -165,11 +197,15 @@ export function AuthorityCommandMapPage() {
   }, [selectedDistrictZone, allZones]);
 
   const { redZonePeopleTotal, activeRedUnitsCount, populationUnavailable } = useMemo(() => {
+    const canonical = getBackendDistrictId(selectedRegion);
     const relevantHabs = habitations.filter((h) => {
       if (!selectedRegion || selectedRegion === 'ALL' || selectedRegion.toLowerCase() === 'all') {
         return true;
       }
-      return matchesAuthorityRegion({ zoneId: h.zoneId }, selectedRegion);
+      return (
+        getBackendDistrictId(h.zoneId) === canonical ||
+        matchesAuthorityRegion({ zoneId: h.zoneId }, selectedRegion)
+      );
     });
 
     if (relevantHabs.length > 0) {

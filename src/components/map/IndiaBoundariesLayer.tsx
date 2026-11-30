@@ -109,7 +109,8 @@ export const IndiaBoundariesLayer = memo(function IndiaBoundariesLayer({
         },
         click: (e: L.LeafletMouseEvent) => {
           L.DomEvent.stopPropagation(e);
-          const resolvedId = getBackendDistrictId(props.district) || props.id;
+          const resolvedId =
+            getBackendDistrictId(props.district, props.id) || props.district || props.id;
           onSelectDistrict?.(resolvedId);
         },
       });

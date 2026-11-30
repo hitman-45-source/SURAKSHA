@@ -118,6 +118,18 @@ def run_all_checks() -> None:
         assert sim["vulnerableAtRisk"] is None
 
         # 7. Resources & Rehabilitation & Region Summary
+        print("7. Resources, Rehabilitation & Region Summary", flush=True)
+        r = client.get("/api/regions")
+        assert r.status_code == 200, r.text
+        regions_list = r.json()
+        assert len(regions_list) == 4
+        assert any(reg["id"] == "uk-rudraprayag" for reg in regions_list)
+
+        r = client.get("/api/evacuation/plan")
+        assert r.status_code == 200, r.text
+        plan_fallback = r.json()
+        assert plan_fallback["zoneId"] in ["ka-kodagu", "mh-kolhapur", "kl-wayanad", "uk-rudraprayag"]
+
         r = client.get("/api/resources")
         assert r.status_code == 200, r.text
         assert len(r.json()) > 0
@@ -131,6 +143,28 @@ def run_all_checks() -> None:
         summary = r.json()
         assert summary["district"] == "Wayanad"
         assert summary["isEstimated"] is True
+
+        # Test LGD code aliases for GeoJSON features
+        r_utt = client.get("/api/regions/districts/DIST-UTT-572/summary")
+        assert r_utt.status_code == 200, r_utt.text
+        assert r_utt.json()["district"] == "Rudraprayag"
+
+        r_kar = client.get("/api/regions/districts/DIST-KAR-233/summary")
+        assert r_kar.status_code == 200, r_kar.text
+        assert r_kar.json()["district"] == "Kodagu"
+
+        r_mah = client.get("/api/regions/districts/DIST-MAH-321/summary")
+        assert r_mah.status_code == 200, r_mah.text
+        assert r_mah.json()["district"] == "Kolhapur"
+
+        r_ker = client.get("/api/regions/districts/DIST-KER-256/summary")
+        assert r_ker.status_code == 200, r_ker.text
+        assert r_ker.json()["district"] == "Wayanad"
+
+        # Test fallback estimation for any district in India
+        r_gen = client.get("/api/regions/districts/some-random-district/summary")
+        assert r_gen.status_code == 200, r_gen.text
+        assert r_gen.json()["isEstimated"] is True
 
         # 8. Real Disaster History, Weather, Risk & Dashboard Summary
         print("8. Disasters, Weather, Risk & Dashboard", flush=True)

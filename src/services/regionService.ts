@@ -865,7 +865,10 @@ export function buildRegionSearchIndex(
 
   if (districts) {
     for (const f of districts.features) {
-      const canonicalDistrictId = getBackendDistrictId(f.properties.district) || f.properties.id;
+      const canonicalDistrictId =
+        getBackendDistrictId(f.properties.district, f.properties.id) ||
+        f.properties.district ||
+        f.properties.id;
       items.push({
         id: canonicalDistrictId,
         kind: 'district',

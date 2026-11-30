@@ -93,7 +93,7 @@ def run_shelter_allocation(db: Session, zone_ids: list[str] | None = None) -> li
             dist_km, mode, entry = whole
             sh = entry["shelter"]
             route_info = compute_route_to_shelter(
-                db, cell.latitude, cell.longitude, sh, requested_mode=mode, people=pop
+                db, cell.latitude, cell.longitude, sh, requested_mode=mode, people=pop, fast_mode=True
             )
             allocations.append(
                 {

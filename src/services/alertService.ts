@@ -165,45 +165,50 @@ export function subscribeAlerts(callback: (alert: Alert) => void, intervalMs = 6
     return startSimulatedPushTimer(callback, intervalMs);
   }
 
-  let fallbackCleanup: (() => void) | null = null;
   let closedIntentionally = false;
   let ws: WebSocket | null = null;
+  let reconnectTimer: number | null = null;
 
-  const activateFallback = (reason: string) => {
-    if (closedIntentionally || fallbackCleanup) return;
-    console.warn(`[SURAKSHA WS] ${reason}; falling back to simulated alert stream.`);
-    fallbackCleanup = startSimulatedPushTimer(callback, intervalMs);
+  const connectWs = () => {
+    if (closedIntentionally) return;
+    try {
+      const wsUrl = `${getWsBaseUrl()}/ws/alerts`;
+      ws = new WebSocket(wsUrl);
+      ws.onmessage = (event) => {
+        try {
+          const parsedJson = JSON.parse(String(event.data));
+          const validated = AlertSchema.safeParse(parsedJson);
+          if (validated.success) {
+            callback(validated.data);
+          } else {
+            console.warn('[SURAKSHA Validation] Skipping invalid WS alert:', validated.error.issues);
+          }
+        } catch (err) {
+          console.warn('[SURAKSHA WS] Ignoring malformed JSON alert payload:', err);
+        }
+      };
+      ws.onerror = () => {
+        // In live mode, never inject fake mock push alerts
+        console.warn('[SURAKSHA WS] WebSocket connection error on /ws/alerts; will reconnect in 10s.');
+      };
+      ws.onclose = () => {
+        if (!closedIntentionally) {
+          reconnectTimer = window.setTimeout(connectWs, 10000);
+        }
+      };
+    } catch (err) {
+      console.warn('[SURAKSHA WS] Failed to initialize WebSocket:', err);
+      if (!closedIntentionally) {
+        reconnectTimer = window.setTimeout(connectWs, 10000);
+      }
+    }
   };
 
-  try {
-    const wsUrl = `${getWsBaseUrl()}/ws/alerts`;
-    ws = new WebSocket(wsUrl);
-    ws.onmessage = (event) => {
-      try {
-        const parsedJson = JSON.parse(String(event.data));
-        const validated = AlertSchema.safeParse(parsedJson);
-        if (validated.success) {
-          callback(validated.data);
-        } else {
-          console.warn('[SURAKSHA Validation] Skipping invalid WS alert:', validated.error.issues);
-        }
-      } catch (err) {
-        console.warn('[SURAKSHA WS] Ignoring malformed JSON alert payload:', err);
-      }
-    };
-    ws.onerror = () => activateFallback('WebSocket connection error on /ws/alerts');
-    ws.onclose = () => {
-      if (!closedIntentionally) {
-        activateFallback('WebSocket closed unexpectedly');
-      }
-    };
-  } catch (err) {
-    activateFallback(`Failed to initialize WebSocket: ${String(err)}`);
-  }
+  connectWs();
 
   return () => {
     closedIntentionally = true;
-    if (fallbackCleanup) fallbackCleanup();
+    if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
     if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
       ws.close();
     }

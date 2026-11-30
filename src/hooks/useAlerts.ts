@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { USE_MOCK } from '@/config/env';
 import {
   broadcastAlert,
   getActiveAlerts,
@@ -45,7 +46,15 @@ export function useAlerts(onPushAlert?: (alert: Alert) => void) {
     const base = query.data ?? [];
     const seen = new Set<string>();
     const merged: Alert[] = [];
-    for (const a of [...customAlerts, ...base]) {
+    const validCustom = USE_MOCK
+      ? customAlerts
+      : customAlerts.filter(
+          (a) =>
+            !a.id.startsWith('ALT-LIVE-') &&
+            !a.title.includes('Jiadhal') &&
+            !a.affectedZoneIds.some((z) => z.startsWith('Z-')),
+        );
+    for (const a of [...validCustom, ...base]) {
       if (!seen.has(a.id)) {
         seen.add(a.id);
         merged.push(a);

@@ -1,7 +1,7 @@
 import asyncio
 import json
 from contextlib import asynccontextmanager, suppress
-from typing import Any
+from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -337,12 +337,12 @@ async def alerts_ws(websocket: WebSocket) -> None:
 # ---------------------------------------------------------------------------
 @app.get("/api/evacuation/plan")
 def get_evacuation_plan(
-    zoneId: str = Query(...),
+    zoneId: Optional[str] = Query(default=None),
     modes: str = Query(default="land,water,air"),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    district = db.get(District, zoneId)
-    if not district:
+    district = db.get(District, zoneId) if zoneId else None
+    if not district and zoneId:
         d_name = zoneId.strip().lower()
         if "kodagu" in d_name or "kar" in d_name:
             district = db.get(District, "ka-kodagu")
@@ -358,7 +358,7 @@ def get_evacuation_plan(
         # Fall back to highest-risk monitored district
         district = db.query(District).order_by(District.risk_score.desc()).first()
     if not district:
-        raise HTTPException(status_code=404, detail=f"Zone '{zoneId}' not found")
+        raise HTTPException(status_code=404, detail="No active monitored zones available")
     enabled = [m.strip().lower() for m in modes.split(",") if m.strip()] or ["land"]
     return build_evacuation_plan(db, district, enabled)
 
@@ -554,6 +554,12 @@ def get_district_summary(region_id: str, db: Session = Depends(get_db)) -> dict[
 @app.get("/api/regions")
 def get_disasters_districts(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
     districts = db.query(District).order_by(District.priority_rank.asc()).all()
+    lgd_map = {
+        "ka-kodagu": "577",
+        "mh-kolhapur": "530",
+        "kl-wayanad": "589",
+        "uk-rudraprayag": "572",
+    }
     return [
         {
             "id": d.id,
@@ -561,8 +567,12 @@ def get_disasters_districts(db: Session = Depends(get_db)) -> list[dict[str, Any
             "district": d.name,
             "state": d.state,
             "region": d.region,
+            "lgdCode": lgd_map.get(d.id, d.census_code or ""),
+            "censusCode": d.census_code,
+            "centroid": [d.centroid_lat, d.centroid_lng],
             "centroidLat": d.centroid_lat,
             "centroidLng": d.centroid_lng,
+            "bbox": d.bbox_json,
             "population": d.population,
             "riskLevel": d.risk_level,
             "riskScore": d.risk_score,
