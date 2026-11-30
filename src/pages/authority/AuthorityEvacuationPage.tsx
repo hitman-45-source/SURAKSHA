@@ -1,0 +1,340 @@
+import { useMemo, useState } from 'react';
+import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Zap } from 'lucide-react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { useTranslation } from 'react-i18next';
+import { useEvacuationPlan } from '@/hooks/useEvacuationPlan';
+import { useShelters } from '@/hooks/useShelters';
+import { useZones } from '@/hooks/useZones';
+import { useAppStore } from '@/store/useAppStore';
+import type { TransportMode } from '@/types';
+import { formatIndianNumber, formatMinutesAsDuration } from '@/utils/format';
+import { cn } from '@/lib/utils';
+import { RiskBadge } from '@/components/common/RiskBadge';
+import { ErrorState, Loader } from '@/components/common/States';
+import { BaseMap } from '@/components/map/BaseMap';
+import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
+import { RouteLayer } from '@/components/map/RouteLayer';
+import { ShelterMarkers } from '@/components/map/ShelterMarkers';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/controls';
+
+const ALL_MODES: TransportMode[] = ['land', 'water', 'air'];
+
+export function AuthorityEvacuationPage() {
+  const { t } = useTranslation();
+  const activeEvacZoneId = useAppStore((s) => s.activeEvacZoneId);
+  const setActiveEvacZoneId = useAppStore((s) => s.setActiveEvacZoneId);
+
+  const [enabledModes, setEnabledModes] = useState<TransportMode[]>(['land', 'water', 'air']);
+
+  const zonesQuery = useZones();
+  const sheltersQuery = useShelters();
+
+  const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
+  const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
+
+  const selectedZone = useMemo(
+    () => zones.find((z) => z.id === activeEvacZoneId) ?? zones[0] ?? null,
+    [zones, activeEvacZoneId],
+  );
+
+  const evacQuery = useEvacuationPlan(selectedZone?.id ?? null, enabledModes);
+
+  const toggleMode = (mode: TransportMode) => {
+    setEnabledModes((prev) => {
+      if (prev.includes(mode)) {
+        return prev.length > 1 ? prev.filter((m) => m !== mode) : prev;
+      }
+      return [...prev, mode];
+    });
+  };
+
+  if (zonesQuery.isLoading || evacQuery.isLoading) return <Loader rows={5} />;
+  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
+  if (!selectedZone || !evacQuery.data) return null;
+
+  const plan = evacQuery.data;
+
+  // Gantt-style timeline data (startAt transparent offset + durationMinutes visible bar)
+  const ganttData = plan.phases.map((p) => ({
+    name: `Phase ${p.phase}`,
+    group: p.group,
+    people: p.people,
+    mode: p.mode,
+    shelterName: p.shelterName ?? p.shelterId,
+    startAt: p.startAt,
+    duration: p.durationMinutes,
+  }));
+
+  const modeColors: Record<TransportMode, string> = {
+    land: 'rgba(226, 232, 240, 0.85)',
+    water: 'rgba(56, 189, 248, 0.9)',
+    air: 'rgba(167, 139, 250, 0.9)',
+  };
+
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <CardTitle className="text-xl font-light tracking-tight">
+                {t('authority.evacuationTitle')}
+              </CardTitle>
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label="Evacuation time formula"
+                      className="rounded-full p-1 text-white/70 hover:bg-white/15 hover:text-white"
+                    >
+                      <HelpCircle className="h-4 w-4" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p className="font-mono text-[11px]">
+                      time = ceil(people / (vehicles × capPerTrip)) × (2 × dist / speed) +
+                      loadingTime
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+            <CardDescription>
+              Evacuating {formatIndianNumber(plan.totalPeople)} residents from {selectedZone.name} (
+              {selectedZone.district})
+            </CardDescription>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              aria-label={t('authority.selectRedZone')}
+              value={selectedZone.id}
+              onChange={(e) => setActiveEvacZoneId(e.target.value)}
+              className="h-10 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white backdrop-blur-md"
+            >
+              {zones.map((z) => (
+                <option key={z.id} value={z.id}>
+                  {z.riskLevel === 'severe' ? '[RED] ' : ''}
+                  {z.name} ({z.district})
+                </option>
+              ))}
+            </select>
+
+            <div className="flex items-center gap-1.5">
+              {ALL_MODES.map((m) => {
+                const active = enabledModes.includes(m);
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => toggleMode(m)}
+                    aria-pressed={active}
+                    className={cn(
+                      'rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase transition-colors',
+                      active
+                        ? 'border-white bg-white text-slate-950 shadow-sm'
+                        : 'border-white/20 bg-white/10 text-white/75 hover:bg-white/20',
+                    )}
+                  >
+                    {m}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="flex flex-wrap items-center gap-3 pt-0">
+          <RiskBadge level={selectedZone.riskLevel} score={selectedZone.compositeRiskScore} />
+          <Badge className="border-emerald-400/50 bg-emerald-500/25 text-emerald-100">
+            <Zap className="h-3.5 w-3.5" />
+            {t('authority.fastestBadge')}: {plan.bestMode.toUpperCase()} (
+            {formatMinutesAsDuration(plan.totalEvacuationTimeMinutes)})
+          </Badge>
+          {selectedZone.roadsBlocked && (
+            <Badge variant="destructive">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              Roads Severed — Water/Air Fallback Active
+            </Badge>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Route Map + Mode Comparison Cards */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <BaseMap center={selectedZone.center} zoom={10} className="h-[420px]">
+            <HazardZoneLayer zones={[selectedZone]} />
+            <ShelterMarkers shelters={shelters} />
+            <RouteLayer routes={plan.routes} />
+          </BaseMap>
+        </div>
+
+        <div className="space-y-3 lg:col-span-5">
+          {plan.routes.map((route) => {
+            const isFastest = route.mode === plan.bestMode && !route.blocked;
+            return (
+              <Card
+                key={route.mode}
+                className={cn(
+                  isFastest && 'border-emerald-400/60 bg-emerald-950/25',
+                  route.blocked && 'border-red-400/50 bg-red-950/30',
+                )}
+              >
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-3 w-3 rounded-full"
+                        style={{ backgroundColor: modeColors[route.mode] }}
+                      />
+                      <span className="text-sm font-bold uppercase text-white">
+                        {t(`modes.${route.mode}`)}
+                      </span>
+                    </div>
+                    {route.blocked ? (
+                      <Badge variant="destructive">BLOCKED</Badge>
+                    ) : isFastest ? (
+                      <Badge className="border-emerald-400/50 bg-emerald-500/30 text-emerald-100">
+                        <CheckCircle2 className="h-3 w-3" /> Fastest Viable
+                      </Badge>
+                    ) : (
+                      <Badge variant="outline">Secondary</Badge>
+                    )}
+                  </div>
+
+                  <p className="mt-1 text-xs text-white/70">{route.vehicleType}</p>
+
+                  <div className="mt-3 grid grid-cols-4 gap-2 rounded-2xl border border-white/15 bg-white/10 p-2.5 text-center text-xs">
+                    <div>
+                      <p className="text-[10px] text-white/65">Distance</p>
+                      <p className="font-bold">{route.distanceKm} km</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/65">Trip ETA</p>
+                      <p className="font-bold">{route.etaMinutes}m</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/65">Fleet / Trips</p>
+                      <p className="font-bold">
+                        {route.vehiclesNeeded}v · {route.tripsNeeded}t
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-white/65">Total Time</p>
+                      <p className="font-bold">
+                        {route.blocked ? 'N/A' : formatMinutesAsDuration(route.totalTimeMinutes)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {route.riskNotes && (
+                    <p
+                      className={cn(
+                        'mt-2 text-xs',
+                        route.blocked ? 'font-semibold text-red-200' : 'text-white/75',
+                      )}
+                    >
+                      {route.riskNotes}
+                    </p>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Phased Gantt-Style Departure Timeline */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Clock className="h-4 w-4" />
+            {t('authority.phasedTimeline')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="h-[220px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={ganttData}
+                layout="vertical"
+                margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="rgba(255,255,255,0.12)"
+                  horizontal={false}
+                />
+                <XAxis
+                  type="number"
+                  tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.8)' }}
+                  stroke="rgba(255,255,255,0.25)"
+                  unit="m"
+                />
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.85)' }}
+                  stroke="rgba(255,255,255,0.25)"
+                  width={70}
+                />
+                <RechartsTooltip
+                  contentStyle={{
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                    borderRadius: '14px',
+                    color: '#fff',
+                  }}
+                  formatter={(value: number, name: string) =>
+                    name === 'startAt' ? [`T+${value} min`, 'Start'] : [`${value} min`, 'Duration']
+                  }
+                />
+                <Bar dataKey="startAt" stackId="gantt" fill="transparent" />
+                <Bar dataKey="duration" stackId="gantt" radius={[6, 6, 6, 6]}>
+                  {ganttData.map((entry, idx) => (
+                    <Cell key={idx} fill={modeColors[entry.mode]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
+            {plan.phases.map((p) => (
+              <div
+                key={p.phase}
+                className="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs text-white"
+              >
+                <div className="flex items-center justify-between font-bold">
+                  <span>{p.group}</span>
+                  <Badge variant="outline" className="uppercase">
+                    {p.mode}
+                  </Badge>
+                </div>
+                <p className="mt-1 text-white/75">
+                  {formatIndianNumber(p.people)} people → {p.shelterName ?? p.shelterId}
+                </p>
+                <p className="mt-1 font-medium">
+                  Window: T+{p.startAt}m to T+{p.startAt + p.durationMinutes}m
+                </p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

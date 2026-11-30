@@ -1,0 +1,632 @@
+[
+  {
+    "zoneId": "Z-UKH-01",
+    "totalPeople": 7200,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [30.555, 79.564],
+          [30.5085, 79.4825],
+          [30.432, 79.425]
+        ],
+        "distanceKm": 23.9,
+        "etaMinutes": 48,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 80,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [30.555, 79.564],
+          [30.404, 79.3724],
+          [30.289, 79.152]
+        ],
+        "distanceKm": 21,
+        "etaMinutes": 57,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 26,
+        "totalTimeMinutes": 3008,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": true,
+        "riskNotes": "Mountain terrain — river navigation unavailable."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [30.555, 79.564],
+          [30.432, 79.425]
+        ],
+        "distanceKm": 19.1,
+        "etaMinutes": 6,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 100,
+        "totalTimeMinutes": 1212,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 1212,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 2397,
+        "shelterId": "SH-UKH-01",
+        "shelterName": "Pipalkoti ITBP Safe Transit Camp",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 424
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 2161,
+        "shelterId": "SH-UKH-01",
+        "shelterName": "Pipalkoti ITBP Safe Transit Camp",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 545
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 2642,
+        "shelterId": "SH-UKH-02",
+        "shelterName": "Gauchar Airstrip Base Relief Complex",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 485
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-ASM-01",
+    "totalPeople": 13400,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [27.472, 94.558],
+          [27.4955, 94.555],
+          [27.489, 94.576]
+        ],
+        "distanceKm": 4,
+        "etaMinutes": 8,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 149,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [27.472, 94.558],
+          [27.459, 94.7544],
+          [27.482, 94.922]
+        ],
+        "distanceKm": 3.5,
+        "etaMinutes": 10,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 48,
+        "totalTimeMinutes": 930,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [27.472, 94.558],
+          [27.489, 94.576]
+        ],
+        "distanceKm": 3,
+        "etaMinutes": 6,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 187,
+        "totalTimeMinutes": 386,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 386,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 4999,
+        "shelterId": "SH-ASM-01",
+        "shelterName": "Dhemaji Polytechnic High-Plinth Camp",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 135
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 3780,
+        "shelterId": "SH-ASM-01",
+        "shelterName": "Dhemaji Polytechnic High-Plinth Camp",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 174
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 4621,
+        "shelterId": "SH-ASM-04",
+        "shelterName": "Dibrugarh Medical College Relief Complex",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 154
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-ODI-03",
+    "totalPeople": 8700,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [19.632, 85.415],
+          [19.703, 85.3],
+          [19.744, 85.209]
+        ],
+        "distanceKm": 31.1,
+        "etaMinutes": 62,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 97,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [19.632, 85.415],
+          [19.7155, 85.6294],
+          [19.835, 85.815]
+        ],
+        "distanceKm": 27.4,
+        "etaMinutes": 75,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 32,
+        "totalTimeMinutes": 4786,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [19.632, 85.415],
+          [19.744, 85.209]
+        ],
+        "distanceKm": 24.9,
+        "etaMinutes": 8,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 121,
+        "totalTimeMinutes": 1948,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 1948,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 3072,
+        "shelterId": "SH-ODI-06",
+        "shelterName": "Chilika Balugaon Boat Jetty Hall",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 682
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 2533,
+        "shelterId": "SH-ODI-06",
+        "shelterName": "Chilika Balugaon Boat Jetty Hall",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 877
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 3095,
+        "shelterId": "SH-ODI-01",
+        "shelterName": "Puri SCS Cyclone-Proof Multi-Purpose Shelter",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 779
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-KER-01",
+    "totalPeople": 9400,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [11.552, 76.135],
+          [11.5985, 76.098],
+          [11.615, 76.085]
+        ],
+        "distanceKm": 11.1,
+        "etaMinutes": 22,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 105,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [11.552, 76.135],
+          [11.567, 76.1879],
+          [11.618, 76.212]
+        ],
+        "distanceKm": 9.8,
+        "etaMinutes": 27,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 34,
+        "totalTimeMinutes": 1820,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [11.552, 76.135],
+          [11.615, 76.085]
+        ],
+        "distanceKm": 8.9,
+        "etaMinutes": 6,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 131,
+        "totalTimeMinutes": 798,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 798,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 3025,
+        "shelterId": "SH-KER-01",
+        "shelterName": "Kalpetta Govt Higher Secondary School",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 279
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 2869,
+        "shelterId": "SH-KER-01",
+        "shelterName": "Kalpetta Govt Higher Secondary School",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 359
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 3506,
+        "shelterId": "SH-KER-06",
+        "shelterName": "Ambalavayal Agri Campus Shelter",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 319
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-KAR-01",
+    "totalPeople": 8300,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [12.387, 75.532],
+          [12.419, 75.6245],
+          [12.421, 75.741]
+        ],
+        "distanceKm": 28.8,
+        "etaMinutes": 58,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 93,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [12.387, 75.532],
+          [12.456, 75.4744],
+          [12.561, 75.388]
+        ],
+        "distanceKm": 25.3,
+        "etaMinutes": 69,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 30,
+        "totalTimeMinutes": 4158,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [12.387, 75.532],
+          [12.421, 75.741]
+        ],
+        "distanceKm": 23,
+        "etaMinutes": 7,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 116,
+        "totalTimeMinutes": 1752,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 1752,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 2726,
+        "shelterId": "SH-KAR-02",
+        "shelterName": "Madikeri Kodava Samaja Relief Hall",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 613
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 2508,
+        "shelterId": "SH-KAR-02",
+        "shelterName": "Madikeri Kodava Samaja Relief Hall",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 788
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 3066,
+        "shelterId": "SH-KAR-04",
+        "shelterName": "Sullia Inland Polytechnic Shelter",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 701
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-ASM-02",
+    "totalPeople": 10800,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [26.955, 94.165],
+          [26.92, 94.193],
+          [26.855, 94.245]
+        ],
+        "distanceKm": 17.1,
+        "etaMinutes": 34,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 2,
+        "tripsNeeded": 120,
+        "totalTimeMinutes": 999,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": true,
+        "riskNotes": "Primary highway & bridge severed by hazard — fallback to water/air routes!"
+      },
+      {
+        "mode": "water",
+        "path": [
+          [26.955, 94.165],
+          [26.772, 93.8944],
+          [26.625, 93.595]
+        ],
+        "distanceKm": 15,
+        "etaMinutes": 41,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 39,
+        "totalTimeMinutes": 3216,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [26.955, 94.165],
+          [26.855, 94.245]
+        ],
+        "distanceKm": 13.7,
+        "etaMinutes": 6,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 150,
+        "totalTimeMinutes": 1362,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 1362,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 3433,
+        "shelterId": "SH-ASM-02",
+        "shelterName": "Jorhat Nimati Ghat Inland Relief Hub",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 477
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 3315,
+        "shelterId": "SH-ASM-02",
+        "shelterName": "Jorhat Nimati Ghat Inland Relief Hub",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 613
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 4052,
+        "shelterId": "SH-ASM-05",
+        "shelterName": "Bokakhat Higher Secondary Relief Camp",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 545
+      }
+    ]
+  },
+  {
+    "zoneId": "Z-ODI-01",
+    "totalPeople": 16200,
+    "bestMode": "air",
+    "routes": [
+      {
+        "mode": "land",
+        "path": [
+          [19.805, 85.831],
+          [19.835, 85.811],
+          [19.835, 85.815]
+        ],
+        "distanceKm": 4.7,
+        "etaMinutes": 9,
+        "capacityPerTrip": 45,
+        "vehiclesNeeded": 12,
+        "tripsNeeded": 30,
+        "totalTimeMinutes": 590,
+        "vehicleType": "State Transport Evacuation Buses",
+        "blocked": false,
+        "riskNotes": "Passable with police convoy escort."
+      },
+      {
+        "mode": "water",
+        "path": [
+          [19.805, 85.831],
+          [19.9405, 85.8464],
+          [20.112, 85.833]
+        ],
+        "distanceKm": 4.1,
+        "etaMinutes": 11,
+        "capacityPerTrip": 28,
+        "vehiclesNeeded": 10,
+        "tripsNeeded": 58,
+        "totalTimeMinutes": 1294,
+        "vehicleType": "NDRF Motorized Rescue Boats",
+        "blocked": false,
+        "riskNotes": "Active river/coastal corridor cleared by NDRF."
+      },
+      {
+        "mode": "air",
+        "path": [
+          [19.805, 85.831],
+          [19.835, 85.815]
+        ],
+        "distanceKm": 3.7,
+        "etaMinutes": 6,
+        "capacityPerTrip": 18,
+        "vehiclesNeeded": 4,
+        "tripsNeeded": 225,
+        "totalTimeMinutes": 462,
+        "vehicleType": "IAF / NDRF Mi-17 Helicopters",
+        "blocked": false,
+        "riskNotes": "Priority airlift for medical, pregnant & elderly groups."
+      }
+    ],
+    "totalEvacuationTimeMinutes": 462,
+    "phases": [
+      {
+        "phase": 1,
+        "group": "Phase 1: Elderly, Pregnant, Disabled & Infants (Priority)",
+        "people": 5723,
+        "shelterId": "SH-ODI-01",
+        "shelterName": "Puri SCS Cyclone-Proof Multi-Purpose Shelter",
+        "mode": "air",
+        "startAt": 0,
+        "durationMinutes": 162
+      },
+      {
+        "phase": 2,
+        "group": "Phase 2: Low-Lying Wards & Families with Children",
+        "people": 4715,
+        "shelterId": "SH-ODI-01",
+        "shelterName": "Puri SCS Cyclone-Proof Multi-Purpose Shelter",
+        "mode": "air",
+        "startAt": 20,
+        "durationMinutes": 208
+      },
+      {
+        "phase": 3,
+        "group": "Phase 3: Remaining Residents & Sweep Teams",
+        "people": 5762,
+        "shelterId": "SH-ODI-02",
+        "shelterName": "Pipili Inland Safe Transit Camp",
+        "mode": "air",
+        "startAt": 60,
+        "durationMinutes": 185
+      }
+    ]
+  }
+]

@@ -1,0 +1,147 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useResources } from '@/hooks/useOperations';
+import { useZones } from '@/hooks/useZones';
+import type { ResourceType } from '@/types';
+import { ErrorState, Loader } from '@/components/common/States';
+import { BaseMap } from '@/components/map/BaseMap';
+import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
+import { ResourceMarkers } from '@/components/map/ResourceMarkers';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Switch } from '@/components/ui/controls';
+
+const TYPES: ('ALL' | ResourceType)[] = [
+  'ALL',
+  'boat',
+  'helicopter',
+  'bus',
+  'truck',
+  'ambulance',
+  'ndrf_team',
+];
+
+export function AuthorityResourcesPage() {
+  const { t } = useTranslation();
+  const [typeFilter, setTypeFilter] = useState<'ALL' | ResourceType>('ALL');
+
+  const resourcesQuery = useResources();
+  const zonesQuery = useZones();
+
+  const resources = useMemo(() => resourcesQuery.data ?? [], [resourcesQuery.data]);
+  const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
+
+  const filtered = useMemo(
+    () => (typeFilter === 'ALL' ? resources : resources.filter((r) => r.type === typeFilter)),
+    [resources, typeFilter],
+  );
+
+  if (resourcesQuery.isLoading) return <Loader rows={5} />;
+  if (resourcesQuery.isError) return <ErrorState message={resourcesQuery.error.message} />;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+        <h1 className="text-xl font-light tracking-tight text-white">
+          {t('authority.resourcesTitle')}
+        </h1>
+        <div className="flex flex-wrap gap-1.5">
+          {TYPES.map((tp) => (
+            <button
+              key={tp}
+              type="button"
+              onClick={() => setTypeFilter(tp)}
+              className={`rounded-full border px-3 py-1 text-xs font-medium uppercase transition-colors ${
+                typeFilter === tp
+                  ? 'border-white bg-white text-slate-950'
+                  : 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              {tp.replace('_', ' ')}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <BaseMap center={[21.5, 82.0]} zoom={5} className="h-[340px]">
+        <HazardZoneLayer zones={zones.filter((z) => z.riskLevel === 'severe')} showIcons={false} />
+        <ResourceMarkers resources={filtered} />
+      </BaseMap>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">
+            Fleet & Team Dispatch Roster ({filtered.length} assets)
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/5">
+            <table className="w-full border-collapse text-left text-xs text-white">
+              <thead>
+                <tr className="border-b border-white/15 bg-white/10 text-white/80">
+                  <th className="p-2.5 font-semibold">Asset</th>
+                  <th className="p-2.5 font-semibold">Type</th>
+                  <th className="p-2.5 font-semibold">District</th>
+                  <th className="p-2.5 font-semibold">Cap / Speed</th>
+                  <th className="p-2.5 font-semibold">Available</th>
+                  <th className="p-2.5 font-semibold">Assigned Zone</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {filtered.map((res) => (
+                  <tr key={res.id} className="transition-colors hover:bg-white/10">
+                    <td className="p-2.5 font-semibold">{res.name}</td>
+                    <td className="p-2.5">
+                      <Badge variant="outline" className="text-[10px] uppercase">
+                        {res.type.replace('_', ' ')}
+                      </Badge>
+                    </td>
+                    <td className="p-2.5 text-white/85">{res.district}</td>
+                    <td className="p-2.5">
+                      {res.capacity} pax · {res.speedKmph} km/h
+                    </td>
+                    <td className="p-2.5">
+                      <Switch
+                        checked={res.available}
+                        aria-label={`Toggle availability for ${res.name}`}
+                        onCheckedChange={(checked) =>
+                          resourcesQuery.updateResource.mutate({
+                            id: res.id,
+                            patch: { available: checked },
+                          })
+                        }
+                      />
+                    </td>
+                    <td className="p-2.5">
+                      <select
+                        aria-label={`Assign ${res.name} to zone`}
+                        value={res.assignedZoneId ?? ''}
+                        onChange={(e) =>
+                          resourcesQuery.updateResource.mutate({
+                            id: res.id,
+                            patch: {
+                              assignedZoneId: e.target.value || null,
+                              available: e.target.value ? false : true,
+                            },
+                          })
+                        }
+                        className="h-9 rounded-xl border border-white/25 bg-white/10 px-2.5 text-xs text-white backdrop-blur-md"
+                      >
+                        <option value="">Standby (Unassigned)</option>
+                        {zones.map((z) => (
+                          <option key={z.id} value={z.id}>
+                            {z.name} ({z.district})
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

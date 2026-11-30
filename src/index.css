@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light mode: brighter atmospheric storm glass overlay with crisp white typography */
+  :root {
+    --background: 222 47% 9%;
+    --foreground: 210 40% 98%;
+    --card: 222 38% 14%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 30% 22%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 28% 20%;
+    --muted-foreground: 215 24% 80%;
+    --accent: 217 28% 26%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 78% / 0.22;
+    --input: 215 30% 78% / 0.25;
+    --ring: 210 40% 92%;
+    --radius: 1.25rem;
+  }
+
+  /* Dark mode: deeper storm night overlay and smoked glass surfaces */
+  .dark {
+    --background: 222 52% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 48% 10%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 36% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 36% 15%;
+    --muted-foreground: 215 22% 76%;
+    --accent: 217 36% 22%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 85% / 0.16;
+    --input: 215 30% 85% / 0.2;
+    --ring: 213 27% 86%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: #0b1322;
+    background-image: url('/bg/storm.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  body {
+    @apply bg-transparent text-foreground font-sans antialiased min-h-screen;
+  }
+
+  /* Ensure native select dropdown menus stay readable over glass themes on Windows */
+  select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply rounded-3xl border border-white/20 bg-white/10 text-white backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.32)];
+  }
+  .dark .glass-panel {
+    @apply border-white/15 bg-slate-950/45 shadow-[0_14px_44px_rgba(0,0,0,0.52)];
+  }
+  .glass-pill {
+    @apply rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20;
+  }
+  .glass-input {
+    @apply rounded-xl border border-white/25 bg-white/10 text-white placeholder:text-white/55 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45;
+  }
+}
+
+/* Muted dark-slate Leaflet map styling & custom popups */
+.leaflet-container {
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: #0f172a;
+  z-index: 1;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.72) contrast(1.1) saturate(0.62);
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.62) contrast(1.16) saturate(0.55);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+}
+
+@keyframes surakshaPulseStroke {
+  0%,
+  100% {
+    stroke-opacity: 0.95;
+    stroke-width: 3.5;
+  }
+  50% {
+    stroke-opacity: 0.35;
+    stroke-width: 6.5;
+  }
+}
+
+path.red-zone-pulse {
+  animation: surakshaPulseStroke 1.6s ease-in-out infinite;
+}
+
+@keyframes simPulseRing {
+  0% {
+    stroke-opacity: 0.9;
+    fill-opacity: 0.28;
+  }
+  50% {
+    stroke-opacity: 0.4;
+    fill-opacity: 0.12;
+  }
+  100% {
+    stroke-opacity: 0.9;
+    fill-opacity: 0.28;
+  }
+}
+
+path.sim-impact-ring {
+  animation: simPulseRing 2s ease-in-out infinite;
+}
+
+/* Print styles for Authority Reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+  .print-only-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000000 !important;
+  }
+  .print-only-full * {
+    color: #000000 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+}

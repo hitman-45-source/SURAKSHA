@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "HAB-001",
+    "name": "Meppadi Riverbank Colony",
+    "zoneId": "Z-KER-01",
+    "lat": 11.55901,
+    "lng": 76.15526,
+    "population": 2306,
+    "households": 549,
+    "vulnerableCounts": {
+      "elderly": 262,
+      "children": 484,
+      "disabled": 63,
+      "pregnant": 33,
+      "lowIncomeHouseholds": 242
+    }
+  },
+  {
+    "id": "HAB-002",
+    "name": "Meppadi Bazar Pada",
+    "zoneId": "Z-KER-01",
+    "lat": 11.56858,
+    "lng": 76.12643,
+    "population": 2193,
+    "households": 522,
+    "vulnerableCounts": {
+      "elderly": 201,
+      "children": 321,
+      "disabled": 41,
+      "pregnant": 34,
+      "lowIncomeHouseholds": 266
+    }
+  },
+  {
+    "id": "HAB-003",
+    "name": "Meppadi Tea Estate Line",
+    "zoneId": "Z-KER-01",
+    "lat": 11.54499,
+    "lng": 76.11474,
+    "population": 2144,
+    "households": 510,
+    "vulnerableCounts": {
+      "elderly": 227,
+      "children": 356,
+      "disabled": 43,
+      "pregnant": 36,
+      "lowIncomeHouseholds": 280
+    }
+  },
+  {
+    "id": "HAB-004",
+    "name": "Meppadi Upper Village",
+    "zoneId": "Z-KER-01",
+    "lat": 11.53542,
+    "lng": 76.14357,
+    "population": 2757,
+    "households": 656,
+    "vulnerableCounts": {
+      "elderly": 256,
+      "children": 548,
+      "disabled": 84,
+      "pregnant": 36,
+      "lowIncomeHouseholds": 381
+    }
+  },
+  {
+    "id": "HAB-005",
+    "name": "Vythiri Tea Estate Line",
+    "zoneId": "Z-KER-02",
+    "lat": 11.55201,
+    "lng": 76.04526,
+    "population": 2043,
+    "households": 486,
+    "vulnerableCounts": {
+      "elderly": 210,
+      "children": 375,
+      "disabled": 42,
+      "pregnant": 42,
+      "lowIncomeHouseholds": 230
+    }
+  },
+  {
+    "id": "HAB-006",
+    "name": "Vythiri Upper Village",
+    "zoneId": "Z-KER-02",
+    "lat": 11.55585,
+    "lng": 76.00745,
+    "population": 2637,
+    "households": 628,
+    "vulnerableCounts": {
+      "elderly": 269,
+      "children": 427,
+      "disabled": 74,
+      "pregnant": 58,
+      "lowIncomeHouseholds": 265
+    }
+  },
+  {
+    "id": "HAB-007",
+    "name": "Vythiri Riverbank Colony",
+    "zoneId": "Z-KER-02",
+    "lat": 11.52714,
+    "lng": 76.02229,
+    "population": 2420,
+    "households": 576,
+    "vulnerableCounts": {
+      "elderly": 267,
+      "children": 473,
+      "disabled": 63,
+      "pregnant": 47,
+      "lowIncomeHouseholds": 328
+    }
+  },
+  {
+    "id": "HAB-008",
+    "name": "Mananthavady North Ward",
+    "zoneId": "Z-KER-03",
+    "lat": 11.80801,
+    "lng": 76.02426,
+    "population": 3366,
+    "households": 801,
+    "vulnerableCounts": {
+      "elderly": 461,
+      "children": 635,
+      "disabled": 78,
+      "pregnant": 68,
+      "lowIncomeHouseholds": 418
+    }
+  },
+  {
+    "id": "HAB-009",
+    "name": "Mananthavady Hilltop Hamlet",
+    "zoneId": "Z-KER-03",
+    "lat": 11.81185,
+    "lng": 75.98645,
+    "population": 2947,
+    "households": 702,
+    "vulnerableCounts": {
+      "elderly": 393,
+      "children": 495,
+      "disabled": 70,
+      "pregnant": 65,
+      "lowIncomeHouseholds": 379
+    }
+  },
+  {
+    "id": "HAB-010",
+    "name": "Mananthavady East Settlement",
+    "zoneId": "Z-KER-03",
+    "lat": 11.78314,
+    "lng": 76.00129,
+    "population": 3487,
+    "households": 830,
+    "vulnerableCounts": {
+      "elderly": 320,
+      "children": 575,
+      "disabled": 101,
+      "pregnant": 60,
+      "lowIncomeHouseholds": 317
+    }
+  },
+  {
+    "id": "HAB-011",
+    "name": "Kalpetta Bazar Pada",
+    "zoneId": "Z-KER-04",
+    "lat": 11.61701,
+    "lng": 76.10226,
+    "population": 4839,
+    "households": 1152,
+    "vulnerableCounts": {
+      "elderly": 656,
+      "children": 806,
+      "disabled": 103,
+      "pregnant": 75,
+      "lowIncomeHouseholds": 649
+    }
+  },
+  {
+    "id": "HAB-012",
+    "name": "Kalpetta Tea Estate Line",
+    "zoneId": "Z-KER-04",
+    "lat": 11.62085,
+    "lng": 76.06445,
+    "population": 4647,
+    "households": 1106,
+    "vulnerableCounts": {
+      "elderly": 510,
+      "children": 689,
+      "disabled": 143,
+      "pregnant": 93,
+      "lowIncomeHouseholds": 673
+    }
+  },
+  {
+    "id": "HAB-013",
+    "name": "Kalpetta Upper Village",
+    "zoneId": "Z-KER-04",
+    "lat": 11.59214,
+    "lng": 76.07929,
+    "population": 4614,
+    "households": 1099,
+    "vulnerableCounts": {
+      "elderly": 593,
+      "children": 849,
+      "disabled": 109,
+      "pregnant": 80,
+      "lowIncomeHouseholds": 356
+    }
+  },
+  {
+    "id": "HAB-014",
+    "name": "Sultan Fisherman Para",
+    "zoneId": "Z-KER-05",
+    "lat": 11.67001,
+    "lng": 76.27726,
+    "population": 4399,
+    "households": 1047,
+    "vulnerableCounts": {
+      "elderly": 513,
+      "children": 881,
+      "disabled": 89,
+      "pregnant": 62,
+      "lowIncomeHouseholds": 587
+    }
+  },
+  {
+    "id": "HAB-015",
+    "name": "Sultan North Ward",
+    "zoneId": "Z-KER-05",
+    "lat": 11.65599,
+    "lng": 76.23674,
+    "population": 4501,
+    "households": 1072,
+    "vulnerableCounts": {
+      "elderly": 426,
+      "children": 866,
+      "disabled": 132,
+      "pregnant": 63,
+      "lowIncomeHouseholds": 482
+    }
+  },
+  {
+    "id": "HAB-016",
+    "name": "Dhemaji North Ward",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.47901,
+    "lng": 94.57826,
+    "population": 3206,
+    "households": 763,
+    "vulnerableCounts": {
+      "elderly": 392,
+      "children": 660,
+      "disabled": 100,
+      "pregnant": 39,
+      "lowIncomeHouseholds": 424
+    }
+  },
+  {
+    "id": "HAB-017",
+    "name": "Dhemaji Hilltop Hamlet",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.48858,
+    "lng": 94.54943,
+    "population": 3579,
+    "households": 852,
+    "vulnerableCounts": {
+      "elderly": 489,
+      "children": 732,
+      "disabled": 101,
+      "pregnant": 47,
+      "lowIncomeHouseholds": 508
+    }
+  },
+  {
+    "id": "HAB-018",
+    "name": "Dhemaji East Settlement",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.46499,
+    "lng": 94.53774,
+    "population": 3344,
+    "households": 796,
+    "vulnerableCounts": {
+      "elderly": 399,
+      "children": 677,
+      "disabled": 102,
+      "pregnant": 49,
+      "lowIncomeHouseholds": 373
+    }
+  },
+  {
+    "id": "HAB-019",
+    "name": "Dhemaji Fisherman Para",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.45542,
+    "lng": 94.56657,
+    "population": 3271,
+    "households": 779,
+    "vulnerableCounts": {
+      "elderly": 393,
+      "children": 661,
+      "disabled": 101,
+      "pregnant": 57,
+      "lowIncomeHouseholds": 372
+    }
+  },
+  {
+    "id": "HAB-020",
+    "name": "Majuli East Settlement",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.96201,
+    "lng": 94.18526,
+    "population": 2564,
+    "households": 610,
+    "vulnerableCounts": {
+      "elderly": 341,
+      "children": 492,
+      "disabled": 65,
+      "pregnant": 38,
+      "lowIncomeHouseholds": 219
+    }
+  },
+  {
+    "id": "HAB-021",
+    "name": "Majuli Fisherman Para",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.97158,
+    "lng": 94.15643,
+    "population": 2946,
+    "households": 701,
+    "vulnerableCounts": {
+      "elderly": 303,
+      "children": 456,
+      "disabled": 53,
+      "pregnant": 43,
+      "lowIncomeHouseholds": 431
+    }
+  },
+  {
+    "id": "HAB-022",
+    "name": "Majuli North Ward",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.94799,
+    "lng": 94.14474,
+    "population": 2433,
+    "households": 579,
+    "vulnerableCounts": {
+      "elderly": 236,
+      "children": 448,
+      "disabled": 47,
+      "pregnant": 34,
+      "lowIncomeHouseholds": 266
+    }
+  },
+  {
+    "id": "HAB-023",
+    "name": "Majuli Hilltop Hamlet",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.93842,
+    "lng": 94.17357,
+    "population": 2857,
+    "households": 680,
+    "vulnerableCounts": {
+      "elderly": 261,
+      "children": 497,
+      "disabled": 78,
+      "pregnant": 41,
+      "lowIncomeHouseholds": 412
+    }
+  },
+  {
+    "id": "HAB-024",
+    "name": "Kaziranga North Ward",
+    "zoneId": "Z-ASM-03",
+    "lat": 26.64201,
+    "lng": 93.48526,
+    "population": 2623,
+    "households": 625,
+    "vulnerableCounts": {
+      "elderly": 289,
+      "children": 382,
+      "disabled": 50,
+      "pregnant": 52,
+      "lowIncomeHouseholds": 276
+    }
+  },
+  {
+    "id": "HAB-025",
+    "name": "Kaziranga Hilltop Hamlet",
+    "zoneId": "Z-ASM-03",
+    "lat": 26.64585,
+    "lng": 93.44745,
+    "population": 3251,
+    "households": 774,
+    "vulnerableCounts": {
+      "elderly": 408,
+      "children": 477,
+      "disabled": 101,
+      "pregnant": 52,
+      "lowIncomeHouseholds": 339
+    }
+  },
+  {
+    "id": "HAB-026",
+    "name": "Kaziranga East Settlement",
+    "zoneId": "Z-ASM-03",
+    "lat": 26.61714,
+    "lng": 93.46229,
+    "population": 3026,
+    "households": 720,
+    "vulnerableCounts": {
+      "elderly": 276,
+      "children": 432,
+      "disabled": 77,
+      "pregnant": 60,
+      "lowIncomeHouseholds": 396
+    }
+  },
+  {
+    "id": "HAB-027",
+    "name": "Barpeta Bazar Pada",
+    "zoneId": "Z-ASM-04",
+    "lat": 26.32901,
+    "lng": 91.02526,
+    "population": 3651,
+    "households": 869,
+    "vulnerableCounts": {
+      "elderly": 435,
+      "children": 648,
+      "disabled": 76,
+      "pregnant": 60,
+      "lowIncomeHouseholds": 390
+    }
+  },
+  {
+    "id": "HAB-028",
+    "name": "Barpeta Tea Estate Line",
+    "zoneId": "Z-ASM-04",
+    "lat": 26.33285,
+    "lng": 90.98745,
+    "population": 3885,
+    "households": 925,
+    "vulnerableCounts": {
+      "elderly": 363,
+      "children": 678,
+      "disabled": 79,
+      "pregnant": 74,
+      "lowIncomeHouseholds": 490
+    }
+  },
+  {
+    "id": "HAB-029",
+    "name": "Barpeta Upper Village",
+    "zoneId": "Z-ASM-04",
+    "lat": 26.30414,
+    "lng": 91.00229,
+    "population": 4264,
+    "households": 1015,
+    "vulnerableCounts": {
+      "elderly": 441,
+      "children": 646,
+      "disabled": 108,
+      "pregnant": 54,
+      "lowIncomeHouseholds": 555
+    }
+  },
+  {
+    "id": "HAB-030",
+    "name": "Dibrugarh Fisherman Para",
+    "zoneId": "Z-ASM-05",
+    "lat": 27.47901,
+    "lng": 94.93226,
+    "population": 3411,
+    "households": 812,
+    "vulnerableCounts": {
+      "elderly": 424,
+      "children": 561,
+      "disabled": 105,
+      "pregnant": 70,
+      "lowIncomeHouseholds": 469
+    }
+  },
+  {
+    "id": "HAB-031",
+    "name": "Dibrugarh North Ward",
+    "zoneId": "Z-ASM-05",
+    "lat": 27.48285,
+    "lng": 94.89445,
+    "population": 3313,
+    "households": 789,
+    "vulnerableCounts": {
+      "elderly": 332,
+      "children": 682,
+      "disabled": 103,
+      "pregnant": 56,
+      "lowIncomeHouseholds": 329
+    }
+  },
+  {
+    "id": "HAB-032",
+    "name": "Dibrugarh Hilltop Hamlet",
+    "zoneId": "Z-ASM-05",
+    "lat": 27.45414,
+    "lng": 94.90929,
+    "population": 2876,
+    "households": 685,
+    "vulnerableCounts": {
+      "elderly": 335,
+      "children": 526,
+      "disabled": 86,
+      "pregnant": 41,
+      "lowIncomeHouseholds": 357
+    }
+  },
+  {
+    "id": "HAB-033",
+    "name": "Puri Riverbank Colony",
+    "zoneId": "Z-ODI-01",
+    "lat": 19.81201,
+    "lng": 85.85126,
+    "population": 4211,
+    "households": 1003,
+    "vulnerableCounts": {
+      "elderly": 568,
+      "children": 750,
+      "disabled": 131,
+      "pregnant": 87,
+      "lowIncomeHouseholds": 352
+    }
+  },
+  {
+    "id": "HAB-034",
+    "name": "Puri Bazar Pada",
+    "zoneId": "Z-ODI-01",
+    "lat": 19.82158,
+    "lng": 85.82243,
+    "population": 4395,
+    "households": 1046,
+    "vulnerableCounts": {
+      "elderly": 582,
+      "children": 727,
+      "disabled": 138,
+      "pregnant": 96,
+      "lowIncomeHouseholds": 443
+    }
+  },
+  {
+    "id": "HAB-035",
+    "name": "Puri Tea Estate Line",
+    "zoneId": "Z-ODI-01",
+    "lat": 19.79799,
+    "lng": 85.81074,
+    "population": 3938,
+    "households": 938,
+    "vulnerableCounts": {
+      "elderly": 487,
+      "children": 753,
+      "disabled": 91,
+      "pregnant": 73,
+      "lowIncomeHouseholds": 334
+    }
+  },
+  {
+    "id": "HAB-036",
+    "name": "Puri Upper Village",
+    "zoneId": "Z-ODI-01",
+    "lat": 19.78842,
+    "lng": 85.83957,
+    "population": 3656,
+    "households": 870,
+    "vulnerableCounts": {
+      "elderly": 380,
+      "children": 715,
+      "disabled": 72,
+      "pregnant": 73,
+      "lowIncomeHouseholds": 366
+    }
+  },
+  {
+    "id": "HAB-037",
+    "name": "Konark Tea Estate Line",
+    "zoneId": "Z-ODI-02",
+    "lat": 19.93901,
+    "lng": 86.19826,
+    "population": 2605,
+    "households": 620,
+    "vulnerableCounts": {
+      "elderly": 350,
+      "children": 521,
+      "disabled": 63,
+      "pregnant": 33,
+      "lowIncomeHouseholds": 231
+    }
+  },
+  {
+    "id": "HAB-038",
+    "name": "Konark Upper Village",
+    "zoneId": "Z-ODI-02",
+    "lat": 19.94285,
+    "lng": 86.16045,
+    "population": 2935,
+    "households": 699,
+    "vulnerableCounts": {
+      "elderly": 399,
+      "children": 440,
+      "disabled": 88,
+      "pregnant": 39,
+      "lowIncomeHouseholds": 267
+    }
+  },
+  {
+    "id": "HAB-039",
+    "name": "Konark Riverbank Colony",
+    "zoneId": "Z-ODI-02",
+    "lat": 19.91414,
+    "lng": 86.17529,
+    "population": 2360,
+    "households": 562,
+    "vulnerableCounts": {
+      "elderly": 308,
+      "children": 461,
+      "disabled": 60,
+      "pregnant": 39,
+      "lowIncomeHouseholds": 316
+    }
+  },
+  {
+    "id": "HAB-040",
+    "name": "Chilika North Ward",
+    "zoneId": "Z-ODI-03",
+    "lat": 19.63901,
+    "lng": 85.43526,
+    "population": 2694,
+    "households": 641,
+    "vulnerableCounts": {
+      "elderly": 322,
+      "children": 533,
+      "disabled": 51,
+      "pregnant": 50,
+      "lowIncomeHouseholds": 295
+    }
+  },
+  {
+    "id": "HAB-041",
+    "name": "Chilika Hilltop Hamlet",
+    "zoneId": "Z-ODI-03",
+    "lat": 19.64285,
+    "lng": 85.39745,
+    "population": 2625,
+    "households": 625,
+    "vulnerableCounts": {
+      "elderly": 279,
+      "children": 507,
+      "disabled": 66,
+      "pregnant": 46,
+      "lowIncomeHouseholds": 350
+    }
+  },
+  {
+    "id": "HAB-042",
+    "name": "Chilika East Settlement",
+    "zoneId": "Z-ODI-03",
+    "lat": 19.61414,
+    "lng": 85.41229,
+    "population": 3381,
+    "households": 805,
+    "vulnerableCounts": {
+      "elderly": 392,
+      "children": 682,
+      "disabled": 98,
+      "pregnant": 46,
+      "lowIncomeHouseholds": 407
+    }
+  },
+  {
+    "id": "HAB-043",
+    "name": "Gopalpur Bazar Pada",
+    "zoneId": "Z-ODI-04",
+    "lat": 19.27101,
+    "lng": 84.92626,
+    "population": 3517,
+    "households": 837,
+    "vulnerableCounts": {
+      "elderly": 377,
+      "children": 593,
+      "disabled": 100,
+      "pregnant": 52,
+      "lowIncomeHouseholds": 363
+    }
+  },
+  {
+    "id": "HAB-044",
+    "name": "Gopalpur Tea Estate Line",
+    "zoneId": "Z-ODI-04",
+    "lat": 19.27485,
+    "lng": 84.88845,
+    "population": 3260,
+    "households": 776,
+    "vulnerableCounts": {
+      "elderly": 342,
+      "children": 651,
+      "disabled": 78,
+      "pregnant": 47,
+      "lowIncomeHouseholds": 289
+    }
+  },
+  {
+    "id": "HAB-045",
+    "name": "Gopalpur Upper Village",
+    "zoneId": "Z-ODI-04",
+    "lat": 19.24614,
+    "lng": 84.90329,
+    "population": 3423,
+    "households": 815,
+    "vulnerableCounts": {
+      "elderly": 478,
+      "children": 637,
+      "disabled": 94,
+      "pregnant": 74,
+      "lowIncomeHouseholds": 415
+    }
+  },
+  {
+    "id": "HAB-046",
+    "name": "Paradip Fisherman Para",
+    "zoneId": "Z-ODI-05",
+    "lat": 20.27501,
+    "lng": 86.67826,
+    "population": 3103,
+    "households": 739,
+    "vulnerableCounts": {
+      "elderly": 307,
+      "children": 647,
+      "disabled": 66,
+      "pregnant": 60,
+      "lowIncomeHouseholds": 456
+    }
+  },
+  {
+    "id": "HAB-047",
+    "name": "Paradip North Ward",
+    "zoneId": "Z-ODI-05",
+    "lat": 20.27885,
+    "lng": 86.64045,
+    "population": 3604,
+    "households": 858,
+    "vulnerableCounts": {
+      "elderly": 451,
+      "children": 507,
+      "disabled": 102,
+      "pregnant": 71,
+      "lowIncomeHouseholds": 430
+    }
+  },
+  {
+    "id": "HAB-048",
+    "name": "Paradip Hilltop Hamlet",
+    "zoneId": "Z-ODI-05",
+    "lat": 20.25014,
+    "lng": 86.65529,
+    "population": 3093,
+    "households": 736,
+    "vulnerableCounts": {
+      "elderly": 324,
+      "children": 536,
+      "disabled": 87,
+      "pregnant": 51,
+      "lowIncomeHouseholds": 249
+    }
+  },
+  {
+    "id": "HAB-049",
+    "name": "Joshimath Riverbank Colony",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.56201,
+    "lng": 79.58426,
+    "population": 1457,
+    "households": 347,
+    "vulnerableCounts": {
+      "elderly": 185,
+      "children": 256,
+      "disabled": 37,
+      "pregnant": 22,
+      "lowIncomeHouseholds": 155
+    }
+  },
+  {
+    "id": "HAB-050",
+    "name": "Joshimath Bazar Pada",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.57158,
+    "lng": 79.55543,
+    "population": 1972,
+    "households": 470,
+    "vulnerableCounts": {
+      "elderly": 202,
+      "children": 380,
+      "disabled": 57,
+      "pregnant": 35,
+      "lowIncomeHouseholds": 264
+    }
+  },
+  {
+    "id": "HAB-051",
+    "name": "Joshimath Tea Estate Line",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.54799,
+    "lng": 79.54374,
+    "population": 1991,
+    "households": 474,
+    "vulnerableCounts": {
+      "elderly": 217,
+      "children": 345,
+      "disabled": 53,
+      "pregnant": 31,
+      "lowIncomeHouseholds": 276
+    }
+  },
+  {
+    "id": "HAB-052",
+    "name": "Joshimath Upper Village",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.53842,
+    "lng": 79.57257,
+    "population": 1780,
+    "households": 424,
+    "vulnerableCounts": {
+      "elderly": 177,
+      "children": 316,
+      "disabled": 48,
+      "pregnant": 36,
+      "lowIncomeHouseholds": 259
+    }
+  },
+  {
+    "id": "HAB-053",
+    "name": "Karnaprayag Tea Estate Line",
+    "zoneId": "Z-UKH-02",
+    "lat": 30.26501,
+    "lng": 79.23826,
+    "population": 2206,
+    "households": 525,
+    "vulnerableCounts": {
+      "elderly": 225,
+      "children": 413,
+      "disabled": 48,
+      "pregnant": 48,
+      "lowIncomeHouseholds": 295
+    }
+  },
+  {
+    "id": "HAB-054",
+    "name": "Karnaprayag Upper Village",
+    "zoneId": "Z-UKH-02",
+    "lat": 30.26885,
+    "lng": 79.20045,
+    "population": 2296,
+    "households": 547,
+    "vulnerableCounts": {
+      "elderly": 226,
+      "children": 325,
+      "disabled": 45,
+      "pregnant": 31,
+      "lowIncomeHouseholds": 286
+    }
+  },
+  {
+    "id": "HAB-055",
+    "name": "Karnaprayag Riverbank Colony",
+    "zoneId": "Z-UKH-02",
+    "lat": 30.24014,
+    "lng": 79.21529,
+    "population": 1898,
+    "households": 452,
+    "vulnerableCounts": {
+      "elderly": 255,
+      "children": 331,
+      "disabled": 55,
+      "pregnant": 27,
+      "lowIncomeHouseholds": 171
+    }
+  },
+  {
+    "id": "HAB-056",
+    "name": "Uttarkashi North Ward",
+    "zoneId": "Z-UKH-03",
+    "lat": 30.73601,
+    "lng": 78.46426,
+    "population": 2693,
+    "households": 641,
+    "vulnerableCounts": {
+      "elderly": 358,
+      "children": 393,
+      "disabled": 50,
+      "pregnant": 57,
+      "lowIncomeHouseholds": 372
+    }
+  },
+  {
+    "id": "HAB-057",
+    "name": "Uttarkashi Hilltop Hamlet",
+    "zoneId": "Z-UKH-03",
+    "lat": 30.73985,
+    "lng": 78.42645,
+    "population": 2955,
+    "households": 704,
+    "vulnerableCounts": {
+      "elderly": 379,
+      "children": 525,
+      "disabled": 67,
+      "pregnant": 48,
+      "lowIncomeHouseholds": 274
+    }
+  },
+  {
+    "id": "HAB-058",
+    "name": "Uttarkashi East Settlement",
+    "zoneId": "Z-UKH-03",
+    "lat": 30.71114,
+    "lng": 78.44129,
+    "population": 2552,
+    "households": 608,
+    "vulnerableCounts": {
+      "elderly": 276,
+      "children": 530,
+      "disabled": 55,
+      "pregnant": 53,
+      "lowIncomeHouseholds": 266
+    }
+  },
+  {
+    "id": "HAB-059",
+    "name": "Rudraprayag Bazar Pada",
+    "zoneId": "Z-UKH-04",
+    "lat": 30.29201,
+    "lng": 79.00326,
+    "population": 2191,
+    "households": 522,
+    "vulnerableCounts": {
+      "elderly": 226,
+      "children": 436,
+      "disabled": 65,
+      "pregnant": 27,
+      "lowIncomeHouseholds": 187
+    }
+  },
+  {
+    "id": "HAB-060",
+    "name": "Rudraprayag Tea Estate Line",
+    "zoneId": "Z-UKH-04",
+    "lat": 30.29585,
+    "lng": 78.96545,
+    "population": 2341,
+    "households": 557,
+    "vulnerableCounts": {
+      "elderly": 215,
+      "children": 345,
+      "disabled": 66,
+      "pregnant": 45,
+      "lowIncomeHouseholds": 315
+    }
+  },
+  {
+    "id": "HAB-061",
+    "name": "Rudraprayag Upper Village",
+    "zoneId": "Z-UKH-04",
+    "lat": 30.26714,
+    "lng": 78.98029,
+    "population": 2968,
+    "households": 707,
+    "vulnerableCounts": {
+      "elderly": 350,
+      "children": 502,
+      "disabled": 94,
+      "pregnant": 55,
+      "lowIncomeHouseholds": 389
+    }
+  },
+  {
+    "id": "HAB-062",
+    "name": "New Fisherman Para",
+    "zoneId": "Z-UKH-05",
+    "lat": 30.38301,
+    "lng": 78.45126,
+    "population": 2969,
+    "households": 707,
+    "vulnerableCounts": {
+      "elderly": 301,
+      "children": 593,
+      "disabled": 57,
+      "pregnant": 64,
+      "lowIncomeHouseholds": 260
+    }
+  },
+  {
+    "id": "HAB-063",
+    "name": "New North Ward",
+    "zoneId": "Z-UKH-05",
+    "lat": 30.38685,
+    "lng": 78.41345,
+    "population": 2389,
+    "households": 569,
+    "vulnerableCounts": {
+      "elderly": 304,
+      "children": 493,
+      "disabled": 64,
+      "pregnant": 48,
+      "lowIncomeHouseholds": 278
+    }
+  },
+  {
+    "id": "HAB-064",
+    "name": "New Hilltop Hamlet",
+    "zoneId": "Z-UKH-05",
+    "lat": 30.35814,
+    "lng": 78.42829,
+    "population": 2542,
+    "households": 605,
+    "vulnerableCounts": {
+      "elderly": 278,
+      "children": 439,
+      "disabled": 62,
+      "pregnant": 33,
+      "lowIncomeHouseholds": 298
+    }
+  },
+  {
+    "id": "HAB-065",
+    "name": "Bhagamandala Riverbank Colony",
+    "zoneId": "Z-KAR-01",
+    "lat": 12.39401,
+    "lng": 75.55226,
+    "population": 2153,
+    "households": 513,
+    "vulnerableCounts": {
+      "elderly": 199,
+      "children": 346,
+      "disabled": 45,
+      "pregnant": 33,
+      "lowIncomeHouseholds": 199
+    }
+  },
+  {
+    "id": "HAB-066",
+    "name": "Bhagamandala Bazar Pada",
+    "zoneId": "Z-KAR-01",
+    "lat": 12.40358,
+    "lng": 75.52343,
+    "population": 1891,
+    "households": 450,
+    "vulnerableCounts": {
+      "elderly": 253,
+      "children": 300,
+      "disabled": 48,
+      "pregnant": 41,
+      "lowIncomeHouseholds": 186
+    }
+  },
+  {
+    "id": "HAB-067",
+    "name": "Bhagamandala Tea Estate Line",
+    "zoneId": "Z-KAR-01",
+    "lat": 12.37999,
+    "lng": 75.51174,
+    "population": 1798,
+    "households": 428,
+    "vulnerableCounts": {
+      "elderly": 204,
+      "children": 289,
+      "disabled": 50,
+      "pregnant": 23,
+      "lowIncomeHouseholds": 173
+    }
+  },
+  {
+    "id": "HAB-068",
+    "name": "Bhagamandala Upper Village",
+    "zoneId": "Z-KAR-01",
+    "lat": 12.37042,
+    "lng": 75.54057,
+    "population": 2458,
+    "households": 585,
+    "vulnerableCounts": {
+      "elderly": 277,
+      "children": 512,
+      "disabled": 73,
+      "pregnant": 33,
+      "lowIncomeHouseholds": 205
+    }
+  },
+  {
+    "id": "HAB-069",
+    "name": "Madikeri Tea Estate Line",
+    "zoneId": "Z-KAR-02",
+    "lat": 12.44501,
+    "lng": 75.75826,
+    "population": 3127,
+    "households": 745,
+    "vulnerableCounts": {
+      "elderly": 436,
+      "children": 451,
+      "disabled": 89,
+      "pregnant": 68,
+      "lowIncomeHouseholds": 254
+    }
+  },
+  {
+    "id": "HAB-070",
+    "name": "Madikeri Upper Village",
+    "zoneId": "Z-KAR-02",
+    "lat": 12.44885,
+    "lng": 75.72045,
+    "population": 2901,
+    "households": 691,
+    "vulnerableCounts": {
+      "elderly": 273,
+      "children": 534,
+      "disabled": 76,
+      "pregnant": 48,
+      "lowIncomeHouseholds": 386
+    }
+  },
+  {
+    "id": "HAB-071",
+    "name": "Madikeri Riverbank Colony",
+    "zoneId": "Z-KAR-02",
+    "lat": 12.42014,
+    "lng": 75.73529,
+    "population": 2572,
+    "households": 612,
+    "vulnerableCounts": {
+      "elderly": 238,
+      "children": 507,
+      "disabled": 64,
+      "pregnant": 40,
+      "lowIncomeHouseholds": 319
+    }
+  },
+  {
+    "id": "HAB-072",
+    "name": "Virajpet North Ward",
+    "zoneId": "Z-KAR-03",
+    "lat": 12.20201,
+    "lng": 75.82426,
+    "population": 2812,
+    "households": 670,
+    "vulnerableCounts": {
+      "elderly": 355,
+      "children": 450,
+      "disabled": 88,
+      "pregnant": 41,
+      "lowIncomeHouseholds": 333
+    }
+  },
+  {
+    "id": "HAB-073",
+    "name": "Virajpet Hilltop Hamlet",
+    "zoneId": "Z-KAR-03",
+    "lat": 12.20585,
+    "lng": 75.78645,
+    "population": 3051,
+    "households": 726,
+    "vulnerableCounts": {
+      "elderly": 369,
+      "children": 612,
+      "disabled": 57,
+      "pregnant": 52,
+      "lowIncomeHouseholds": 429
+    }
+  },
+  {
+    "id": "HAB-074",
+    "name": "Virajpet East Settlement",
+    "zoneId": "Z-KAR-03",
+    "lat": 12.17714,
+    "lng": 75.80129,
+    "population": 2537,
+    "households": 604,
+    "vulnerableCounts": {
+      "elderly": 294,
+      "children": 471,
+      "disabled": 46,
+      "pregnant": 39,
+      "lowIncomeHouseholds": 342
+    }
+  },
+  {
+    "id": "HAB-075",
+    "name": "Mangaluru Bazar Pada",
+    "zoneId": "Z-KAR-04",
+    "lat": 12.83201,
+    "lng": 74.87526,
+    "population": 4617,
+    "households": 1099,
+    "vulnerableCounts": {
+      "elderly": 452,
+      "children": 662,
+      "disabled": 86,
+      "pregnant": 73,
+      "lowIncomeHouseholds": 475
+    }
+  },
+  {
+    "id": "HAB-076",
+    "name": "Mangaluru Tea Estate Line",
+    "zoneId": "Z-KAR-04",
+    "lat": 12.83585,
+    "lng": 74.83745,
+    "population": 4632,
+    "households": 1103,
+    "vulnerableCounts": {
+      "elderly": 525,
+      "children": 968,
+      "disabled": 91,
+      "pregnant": 97,
+      "lowIncomeHouseholds": 669
+    }
+  },
+  {
+    "id": "HAB-077",
+    "name": "Mangaluru Upper Village",
+    "zoneId": "Z-KAR-04",
+    "lat": 12.80714,
+    "lng": 74.85229,
+    "population": 3951,
+    "households": 941,
+    "vulnerableCounts": {
+      "elderly": 497,
+      "children": 564,
+      "disabled": 80,
+      "pregnant": 57,
+      "lowIncomeHouseholds": 308
+    }
+  },
+  {
+    "id": "HAB-078",
+    "name": "Kushalnagar Fisherman Para",
+    "zoneId": "Z-KAR-05",
+    "lat": 12.46701,
+    "lng": 75.97926,
+    "population": 3357,
+    "households": 799,
+    "vulnerableCounts": {
+      "elderly": 447,
+      "children": 698,
+      "disabled": 67,
+      "pregnant": 66,
+      "lowIncomeHouseholds": 489
+    }
+  },
+  {
+    "id": "HAB-079",
+    "name": "Kushalnagar North Ward",
+    "zoneId": "Z-KAR-05",
+    "lat": 12.47085,
+    "lng": 75.94145,
+    "population": 3132,
+    "households": 746,
+    "vulnerableCounts": {
+      "elderly": 374,
+      "children": 603,
+      "disabled": 83,
+      "pregnant": 60,
+      "lowIncomeHouseholds": 302
+    }
+  },
+  {
+    "id": "HAB-080",
+    "name": "Kushalnagar Hilltop Hamlet",
+    "zoneId": "Z-KAR-05",
+    "lat": 12.44214,
+    "lng": 75.95629,
+    "population": 2611,
+    "households": 622,
+    "vulnerableCounts": {
+      "elderly": 334,
+      "children": 542,
+      "disabled": 49,
+      "pregnant": 43,
+      "lowIncomeHouseholds": 214
+    }
+  }
+]

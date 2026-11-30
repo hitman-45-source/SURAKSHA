@@ -1,0 +1,1630 @@
+[
+  {
+    "id": "Z-UKH-01",
+    "name": "Joshimath Subsidence Zone",
+    "district": "Chamoli",
+    "state": "Uttarakhand",
+    "region": "Garhwal Himalayas",
+    "center": [30.555, 79.564],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 95,
+        "lastEvent": "2024",
+        "historicalEvents": 6,
+        "level": "severe"
+      },
+      {
+        "type": "earthquake",
+        "score": 85,
+        "lastEvent": "2023",
+        "historicalEvents": 5,
+        "level": "severe"
+      },
+      {
+        "type": "forest_fire",
+        "score": 62,
+        "lastEvent": "2024",
+        "historicalEvents": 3,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 89,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [79.60589, 30.555],
+          [79.59004, 30.58357],
+          [79.55523, 30.58862],
+          [79.53005, 30.56931],
+          [79.5284, 30.54],
+          [79.55453, 30.5187],
+          [79.5982, 30.51747],
+          [79.60589, 30.555]
+        ]
+      ]
+    },
+    "population": 7200,
+    "areaSqKm": 15.2,
+    "densityPerSqKm": 474,
+    "vulnerableCounts": {
+      "elderly": 781,
+      "children": 1297,
+      "disabled": 195,
+      "pregnant": 124,
+      "lowIncomeHouseholds": 954
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 3,
+      "roadsKm": 14,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 4600,
+    "capacityStatus": "over",
+    "recommendedAction": "long_term_rehabilitation",
+    "priorityRank": 1,
+    "roadsBlocked": true,
+    "priorityScore": 65.3
+  },
+  {
+    "id": "Z-ASM-01",
+    "name": "Dhemaji–Jiadhal Floodplain",
+    "district": "Dhemaji",
+    "state": "Assam",
+    "region": "Brahmaputra Valley",
+    "center": [27.472, 94.558],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 95,
+        "lastEvent": "2024",
+        "historicalEvents": 11,
+        "level": "severe"
+      },
+      {
+        "type": "earthquake",
+        "score": 74,
+        "lastEvent": "2021",
+        "historicalEvents": 4,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 89,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [94.60942, 27.472],
+          [94.58869, 27.50567],
+          [94.54802, 27.51025],
+          [94.50873, 27.49276],
+          [94.51522, 27.45398],
+          [94.54669, 27.42866],
+          [94.58282, 27.44477],
+          [94.60942, 27.472]
+        ]
+      ]
+    },
+    "population": 13400,
+    "areaSqKm": 31,
+    "densityPerSqKm": 432,
+    "vulnerableCounts": {
+      "elderly": 1673,
+      "children": 2730,
+      "disabled": 404,
+      "pregnant": 192,
+      "lowIncomeHouseholds": 1677
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 4,
+      "roadsKm": 22,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 9200,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 2,
+    "roadsBlocked": true,
+    "priorityScore": 64.8
+  },
+  {
+    "id": "Z-ODI-03",
+    "name": "Chilika–Krushnaprasad Spit",
+    "district": "Puri",
+    "state": "Odisha",
+    "region": "East Coast Belt",
+    "center": [19.632, 85.415],
+    "hazards": [
+      {
+        "type": "cyclone",
+        "score": 91,
+        "lastEvent": "2024",
+        "historicalEvents": 8,
+        "level": "severe"
+      },
+      {
+        "type": "flood",
+        "score": 83,
+        "lastEvent": "2023",
+        "historicalEvents": 7,
+        "level": "severe"
+      },
+      {
+        "type": "tsunami",
+        "score": 75,
+        "lastEvent": "2004",
+        "historicalEvents": 1,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 88,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [85.45645, 19.632],
+          [85.44665, 19.66673],
+          [85.40573, 19.66752],
+          [85.37694, 19.64804],
+          [85.38117, 19.61775],
+          [85.40655, 19.5996],
+          [85.43941, 19.60522],
+          [85.45645, 19.632]
+        ]
+      ]
+    },
+    "population": 8700,
+    "areaSqKm": 21.4,
+    "densityPerSqKm": 407,
+    "vulnerableCounts": {
+      "elderly": 993,
+      "children": 1722,
+      "disabled": 215,
+      "pregnant": 142,
+      "lowIncomeHouseholds": 1052
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 3,
+      "roadsKm": 16,
+      "bridges": 1,
+      "powerStations": 1
+    },
+    "carryingCapacity": 5900,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 3,
+    "roadsBlocked": true,
+    "priorityScore": 64.8
+  },
+  {
+    "id": "Z-KER-01",
+    "name": "Meppadi–Chooralmala Slope",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "region": "Western Ghats",
+    "center": [11.552, 76.135],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 94,
+        "lastEvent": "2024",
+        "historicalEvents": 5,
+        "level": "severe"
+      },
+      {
+        "type": "flood",
+        "score": 86,
+        "lastEvent": "2024",
+        "historicalEvents": 6,
+        "level": "severe"
+      }
+    ],
+    "compositeRiskScore": 92,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.17848, 11.552],
+          [76.16715, 11.58728],
+          [76.12564, 11.58789],
+          [76.09694, 11.56804],
+          [76.09655, 11.5358],
+          [76.12416, 11.51045],
+          [76.16147, 11.52296],
+          [76.17848, 11.552]
+        ]
+      ]
+    },
+    "population": 9400,
+    "areaSqKm": 18.4,
+    "densityPerSqKm": 511,
+    "vulnerableCounts": {
+      "elderly": 946,
+      "children": 1709,
+      "disabled": 231,
+      "pregnant": 139,
+      "lowIncomeHouseholds": 1169
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 3,
+      "roadsKm": 19,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 6800,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 4,
+    "roadsBlocked": true,
+    "priorityScore": 63.1
+  },
+  {
+    "id": "Z-KAR-01",
+    "name": "Bhagamandala–Talacauvery Hills",
+    "district": "Kodagu",
+    "state": "Karnataka",
+    "region": "Malnad / Kodagu",
+    "center": [12.387, 75.532],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 91,
+        "lastEvent": "2024",
+        "historicalEvents": 6,
+        "level": "severe"
+      },
+      {
+        "type": "flood",
+        "score": 84,
+        "lastEvent": "2024",
+        "historicalEvents": 5,
+        "level": "severe"
+      }
+    ],
+    "compositeRiskScore": 89,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [75.58212, 12.387],
+          [75.55987, 12.41758],
+          [75.5199, 12.43338],
+          [75.48292, 12.40768],
+          [75.48745, 12.36823],
+          [75.52336, 12.35389],
+          [75.55592, 12.36075],
+          [75.58212, 12.387]
+        ]
+      ]
+    },
+    "population": 8300,
+    "areaSqKm": 20.5,
+    "densityPerSqKm": 405,
+    "vulnerableCounts": {
+      "elderly": 933,
+      "children": 1447,
+      "disabled": 216,
+      "pregnant": 130,
+      "lowIncomeHouseholds": 763
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 3,
+      "roadsKm": 20,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 5800,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 5,
+    "roadsBlocked": true,
+    "priorityScore": 62.7
+  },
+  {
+    "id": "Z-ASM-02",
+    "name": "Majuli North River Island",
+    "district": "Majuli",
+    "state": "Assam",
+    "region": "Brahmaputra Valley",
+    "center": [26.955, 94.165],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 92,
+        "lastEvent": "2024",
+        "historicalEvents": 12,
+        "level": "severe"
+      },
+      {
+        "type": "earthquake",
+        "score": 69,
+        "lastEvent": "2021",
+        "historicalEvents": 3,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 86,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [94.21388, 26.955],
+          [94.19417, 26.98701],
+          [94.1562, 26.98872],
+          [94.1234, 26.97253],
+          [94.11492, 26.9339],
+          [94.15481, 26.91592],
+          [94.19458, 26.92254],
+          [94.21388, 26.955]
+        ]
+      ]
+    },
+    "population": 10800,
+    "areaSqKm": 26.8,
+    "densityPerSqKm": 403,
+    "vulnerableCounts": {
+      "elderly": 1141,
+      "children": 1893,
+      "disabled": 243,
+      "pregnant": 156,
+      "lowIncomeHouseholds": 1328
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 3,
+      "roadsKm": 18,
+      "bridges": 1,
+      "powerStations": 1
+    },
+    "carryingCapacity": 7400,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 6,
+    "roadsBlocked": true,
+    "priorityScore": 62
+  },
+  {
+    "id": "Z-ODI-01",
+    "name": "Puri Sadar Coastal Ward",
+    "district": "Puri",
+    "state": "Odisha",
+    "region": "East Coast Belt",
+    "center": [19.805, 85.831],
+    "hazards": [
+      {
+        "type": "cyclone",
+        "score": 93,
+        "lastEvent": "2024",
+        "historicalEvents": 7,
+        "level": "severe"
+      },
+      {
+        "type": "tsunami",
+        "score": 78,
+        "lastEvent": "2004",
+        "historicalEvents": 1,
+        "level": "high"
+      },
+      {
+        "type": "flood",
+        "score": 74,
+        "lastEvent": "2023",
+        "historicalEvents": 5,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 88,
+    "riskLevel": "severe",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [85.87346, 19.805],
+          [85.86458, 19.84185],
+          [85.82246, 19.83776],
+          [85.78631, 19.82383],
+          [85.78801, 19.78688],
+          [85.82062, 19.76521],
+          [85.8573, 19.77614],
+          [85.87346, 19.805]
+        ]
+      ]
+    },
+    "population": 16200,
+    "areaSqKm": 19.6,
+    "densityPerSqKm": 827,
+    "vulnerableCounts": {
+      "elderly": 2017,
+      "children": 2945,
+      "disabled": 432,
+      "pregnant": 329,
+      "lowIncomeHouseholds": 1495
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 6,
+      "roadsKm": 35,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 11500,
+    "capacityStatus": "over",
+    "recommendedAction": "evacuate_now",
+    "priorityRank": 7,
+    "roadsBlocked": false,
+    "priorityScore": 61.9
+  },
+  {
+    "id": "Z-ODI-02",
+    "name": "Konark–Astaranga Shoreline",
+    "district": "Puri",
+    "state": "Odisha",
+    "region": "East Coast Belt",
+    "center": [19.932, 86.178],
+    "hazards": [
+      {
+        "type": "cyclone",
+        "score": 79,
+        "lastEvent": "2023",
+        "historicalEvents": 6,
+        "level": "high"
+      },
+      {
+        "type": "tsunami",
+        "score": 68,
+        "lastEvent": "2004",
+        "historicalEvents": 1,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 76,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [86.222, 19.932],
+          [86.20881, 19.9658],
+          [86.16759, 19.97191],
+          [86.12921, 19.95256],
+          [86.13269, 19.91291],
+          [86.16696, 19.88966],
+          [86.20479, 19.9026],
+          [86.222, 19.932]
+        ]
+      ]
+    },
+    "population": 7900,
+    "areaSqKm": 23,
+    "densityPerSqKm": 343,
+    "vulnerableCounts": {
+      "elderly": 1057,
+      "children": 1422,
+      "disabled": 211,
+      "pregnant": 111,
+      "lowIncomeHouseholds": 814
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 4,
+      "roadsKm": 29,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 8200,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 8,
+    "roadsBlocked": false,
+    "priorityScore": 49.3
+  },
+  {
+    "id": "Z-UKH-04",
+    "name": "Rudraprayag Pine Ridge",
+    "district": "Rudraprayag",
+    "state": "Uttarakhand",
+    "region": "Garhwal Himalayas",
+    "center": [30.285, 78.983],
+    "hazards": [
+      {
+        "type": "forest_fire",
+        "score": 82,
+        "lastEvent": "2024",
+        "historicalEvents": 7,
+        "level": "severe"
+      },
+      {
+        "type": "landslide",
+        "score": 69,
+        "lastEvent": "2023",
+        "historicalEvents": 4,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 78,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [79.0286, 30.285],
+          [79.01475, 30.31984],
+          [78.97355, 30.32123],
+          [78.94598, 30.3006],
+          [78.94302, 30.26815],
+          [78.97438, 30.25194],
+          [79.01573, 30.24908],
+          [79.0286, 30.285]
+        ]
+      ]
+    },
+    "population": 7500,
+    "areaSqKm": 21.3,
+    "densityPerSqKm": 352,
+    "vulnerableCounts": {
+      "elderly": 791,
+      "children": 1283,
+      "disabled": 225,
+      "pregnant": 127,
+      "lowIncomeHouseholds": 891
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 4,
+      "roadsKm": 26,
+      "bridges": 2,
+      "powerStations": 1
+    },
+    "carryingCapacity": 7800,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 9,
+    "roadsBlocked": false,
+    "priorityScore": 48.6
+  },
+  {
+    "id": "Z-KER-02",
+    "name": "Vythiri–Pookode Ridge",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "region": "Western Ghats",
+    "center": [11.545, 76.025],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 78,
+        "lastEvent": "2023",
+        "historicalEvents": 4,
+        "level": "high"
+      },
+      {
+        "type": "flood",
+        "score": 66,
+        "lastEvent": "2022",
+        "historicalEvents": 3,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 75,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.06349, 11.545],
+          [76.05189, 11.57451],
+          [76.01593, 11.57977],
+          [75.97831, 11.56467],
+          [75.98103, 11.52647],
+          [76.01558, 11.50889],
+          [76.05702, 11.50986],
+          [76.06349, 11.545]
+        ]
+      ]
+    },
+    "population": 7100,
+    "areaSqKm": 22.1,
+    "densityPerSqKm": 321,
+    "vulnerableCounts": {
+      "elderly": 746,
+      "children": 1275,
+      "disabled": 179,
+      "pregnant": 147,
+      "lowIncomeHouseholds": 823
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 4,
+      "roadsKm": 28,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 7500,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 10,
+    "roadsBlocked": false,
+    "priorityScore": 47.2
+  },
+  {
+    "id": "Z-UKH-02",
+    "name": "Karnaprayag Confluence Slope",
+    "district": "Chamoli",
+    "state": "Uttarakhand",
+    "region": "Garhwal Himalayas",
+    "center": [30.258, 79.218],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 77,
+        "lastEvent": "2023",
+        "historicalEvents": 4,
+        "level": "high"
+      },
+      {
+        "type": "flood",
+        "score": 64,
+        "lastEvent": "2021",
+        "historicalEvents": 3,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 73,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [79.25769, 30.258],
+          [79.25135, 30.2946],
+          [79.20774, 30.29734],
+          [79.181, 30.27359],
+          [79.18188, 30.24278],
+          [79.20872, 30.22242],
+          [79.24745, 30.22569],
+          [79.25769, 30.258]
+        ]
+      ]
+    },
+    "population": 6400,
+    "areaSqKm": 19,
+    "densityPerSqKm": 337,
+    "vulnerableCounts": {
+      "elderly": 706,
+      "children": 1069,
+      "disabled": 148,
+      "pregnant": 106,
+      "lowIncomeHouseholds": 752
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 4,
+      "roadsKm": 23,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 6900,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 11,
+    "roadsBlocked": false,
+    "priorityScore": 46
+  },
+  {
+    "id": "Z-KAR-02",
+    "name": "Madikeri–Makkanduru Slope",
+    "district": "Kodagu",
+    "state": "Karnataka",
+    "region": "Malnad / Kodagu",
+    "center": [12.438, 75.738],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 78,
+        "lastEvent": "2023",
+        "historicalEvents": 5,
+        "level": "high"
+      },
+      {
+        "type": "flood",
+        "score": 66,
+        "lastEvent": "2022",
+        "historicalEvents": 4,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 75,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [75.78211, 12.438],
+          [75.76911, 12.47214],
+          [75.72937, 12.47108],
+          [75.69293, 12.45699],
+          [75.70355, 12.42348],
+          [75.72868, 12.40228],
+          [75.76685, 12.40634],
+          [75.78211, 12.438]
+        ]
+      ]
+    },
+    "population": 8600,
+    "areaSqKm": 22.8,
+    "densityPerSqKm": 377,
+    "vulnerableCounts": {
+      "elderly": 947,
+      "children": 1492,
+      "disabled": 229,
+      "pregnant": 156,
+      "lowIncomeHouseholds": 959
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 5,
+      "roadsKm": 33,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 9200,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 12,
+    "roadsBlocked": false,
+    "priorityScore": 45
+  },
+  {
+    "id": "Z-ODI-05",
+    "name": "Paradip Port Industrial Belt",
+    "district": "Jagatsinghpur",
+    "state": "Odisha",
+    "region": "East Coast Belt",
+    "center": [20.268, 86.658],
+    "hazards": [
+      {
+        "type": "cyclone",
+        "score": 76,
+        "lastEvent": "2024",
+        "historicalEvents": 6,
+        "level": "high"
+      },
+      {
+        "type": "flood",
+        "score": 68,
+        "lastEvent": "2023",
+        "historicalEvents": 4,
+        "level": "high"
+      }
+    ],
+    "compositeRiskScore": 74,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [86.7077, 20.268],
+          [86.68609, 20.29882],
+          [86.64737, 20.30876],
+          [86.61275, 20.28707],
+          [86.62325, 20.25336],
+          [86.64822, 20.23052],
+          [86.68651, 20.23671],
+          [86.7077, 20.268]
+        ]
+      ]
+    },
+    "population": 9800,
+    "areaSqKm": 24.5,
+    "densityPerSqKm": 400,
+    "vulnerableCounts": {
+      "elderly": 1082,
+      "children": 1690,
+      "disabled": 255,
+      "pregnant": 182,
+      "lowIncomeHouseholds": 1135
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 5,
+      "roadsKm": 39,
+      "bridges": 3,
+      "powerStations": 2
+    },
+    "carryingCapacity": 10400,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 13,
+    "roadsBlocked": false,
+    "priorityScore": 44.5
+  },
+  {
+    "id": "Z-ASM-03",
+    "name": "Kaziranga–Bokakhat Fringe",
+    "district": "Golaghat",
+    "state": "Assam",
+    "region": "Brahmaputra Valley",
+    "center": [26.635, 93.465],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 79,
+        "lastEvent": "2024",
+        "historicalEvents": 9,
+        "level": "high"
+      },
+      {
+        "type": "earthquake",
+        "score": 58,
+        "lastEvent": "2021",
+        "historicalEvents": 2,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 73,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [93.50583, 26.635],
+          [93.49357, 26.66635],
+          [93.45453, 26.67512],
+          [93.41798, 26.65481],
+          [93.42972, 26.62013],
+          [93.45464, 26.59527],
+          [93.49551, 26.60153],
+          [93.50583, 26.635]
+        ]
+      ]
+    },
+    "population": 8900,
+    "areaSqKm": 28.5,
+    "densityPerSqKm": 312,
+    "vulnerableCounts": {
+      "elderly": 973,
+      "children": 1291,
+      "disabled": 228,
+      "pregnant": 164,
+      "lowIncomeHouseholds": 1011
+    },
+    "infrastructure": {
+      "hospitals": 1,
+      "schools": 5,
+      "roadsKm": 34,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 9500,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 14,
+    "roadsBlocked": false,
+    "priorityScore": 44.1
+  },
+  {
+    "id": "Z-ASM-04",
+    "name": "Barpeta Beki Lowland",
+    "district": "Barpeta",
+    "state": "Assam",
+    "region": "Brahmaputra Valley",
+    "center": [26.322, 91.005],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 76,
+        "lastEvent": "2023",
+        "historicalEvents": 8,
+        "level": "high"
+      },
+      {
+        "type": "earthquake",
+        "score": 52,
+        "lastEvent": "2021",
+        "historicalEvents": 2,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 69,
+    "riskLevel": "high",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [91.04524, 26.322],
+          [91.03559, 26.35557],
+          [90.99413, 26.36366],
+          [90.96152, 26.34032],
+          [90.95876, 26.30251],
+          [90.99481, 26.28292],
+          [91.03144, 26.29299],
+          [91.04524, 26.322]
+        ]
+      ]
+    },
+    "population": 11800,
+    "areaSqKm": 33.4,
+    "densityPerSqKm": 353,
+    "vulnerableCounts": {
+      "elderly": 1239,
+      "children": 1972,
+      "disabled": 263,
+      "pregnant": 188,
+      "lowIncomeHouseholds": 1435
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 5,
+      "roadsKm": 37,
+      "bridges": 3,
+      "powerStations": 1
+    },
+    "carryingCapacity": 12000,
+    "capacityStatus": "near",
+    "recommendedAction": "temporary_relocation",
+    "priorityRank": 15,
+    "roadsBlocked": false,
+    "priorityScore": 41.8
+  },
+  {
+    "id": "Z-UKH-03",
+    "name": "Uttarkashi Bhagirathi Valley",
+    "district": "Uttarkashi",
+    "state": "Uttarakhand",
+    "region": "Garhwal Himalayas",
+    "center": [30.729, 78.444],
+    "hazards": [
+      {
+        "type": "earthquake",
+        "score": 66,
+        "lastEvent": "2022",
+        "historicalEvents": 4,
+        "level": "high"
+      },
+      {
+        "type": "forest_fire",
+        "score": 57,
+        "lastEvent": "2024",
+        "historicalEvents": 5,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 63,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [78.49953, 30.729],
+          [78.47639, 30.76454],
+          [78.43246, 30.77324],
+          [78.39953, 30.74774],
+          [78.39688, 30.70914],
+          [78.43235, 30.68434],
+          [78.47852, 30.69112],
+          [78.49953, 30.729]
+        ]
+      ]
+    },
+    "population": 8200,
+    "areaSqKm": 24.8,
+    "densityPerSqKm": 331,
+    "vulnerableCounts": {
+      "elderly": 1013,
+      "children": 1448,
+      "disabled": 172,
+      "pregnant": 158,
+      "lowIncomeHouseholds": 912
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 5,
+      "roadsKm": 32,
+      "bridges": 4,
+      "powerStations": 2
+    },
+    "carryingCapacity": 9400,
+    "capacityStatus": "near",
+    "recommendedAction": "prepare",
+    "priorityRank": 16,
+    "roadsBlocked": false,
+    "priorityScore": 40.8
+  },
+  {
+    "id": "Z-ODI-04",
+    "name": "Gopalpur–Chatrapur Coast",
+    "district": "Ganjam",
+    "state": "Odisha",
+    "region": "East Coast Belt",
+    "center": [19.264, 84.906],
+    "hazards": [
+      {
+        "type": "cyclone",
+        "score": 62,
+        "lastEvent": "2022",
+        "historicalEvents": 5,
+        "level": "moderate"
+      },
+      {
+        "type": "heatwave",
+        "score": 56,
+        "lastEvent": "2024",
+        "historicalEvents": 4,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 60,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [84.96067, 19.264],
+          [84.93265, 19.29324],
+          [84.89514, 19.30564],
+          [84.86669, 19.28056],
+          [84.86355, 19.24611],
+          [84.8938, 19.21722],
+          [84.93438, 19.23286],
+          [84.96067, 19.264]
+        ]
+      ]
+    },
+    "population": 10200,
+    "areaSqKm": 26.2,
+    "densityPerSqKm": 389,
+    "vulnerableCounts": {
+      "elderly": 1197,
+      "children": 1881,
+      "disabled": 272,
+      "pregnant": 173,
+      "lowIncomeHouseholds": 1067
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 6,
+      "roadsKm": 44,
+      "bridges": 3,
+      "powerStations": 2
+    },
+    "carryingCapacity": 11800,
+    "capacityStatus": "near",
+    "recommendedAction": "prepare",
+    "priorityRank": 17,
+    "roadsBlocked": false,
+    "priorityScore": 40.4
+  },
+  {
+    "id": "Z-KAR-04",
+    "name": "Mangaluru–Ullal Coastal Strip",
+    "district": "Dakshina Kannada",
+    "state": "Karnataka",
+    "region": "Karavali Coast",
+    "center": [12.825, 74.855],
+    "hazards": [
+      {
+        "type": "heatwave",
+        "score": 64,
+        "lastEvent": "2024",
+        "historicalEvents": 5,
+        "level": "moderate"
+      },
+      {
+        "type": "cyclone",
+        "score": 55,
+        "lastEvent": "2021",
+        "historicalEvents": 3,
+        "level": "moderate"
+      },
+      {
+        "type": "tsunami",
+        "score": 42,
+        "lastEvent": "2004",
+        "historicalEvents": 1,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 60,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [74.8981, 12.825],
+          [74.87956, 12.85194],
+          [74.84522, 12.86248],
+          [74.8056, 12.84582],
+          [74.81483, 12.80807],
+          [74.84457, 12.78501],
+          [74.88543, 12.79161],
+          [74.8981, 12.825]
+        ]
+      ]
+    },
+    "population": 13200,
+    "areaSqKm": 23.2,
+    "densityPerSqKm": 569,
+    "vulnerableCounts": {
+      "elderly": 1474,
+      "children": 2194,
+      "disabled": 257,
+      "pregnant": 227,
+      "lowIncomeHouseholds": 1452
+    },
+    "infrastructure": {
+      "hospitals": 3,
+      "schools": 7,
+      "roadsKm": 52,
+      "bridges": 4,
+      "powerStations": 2
+    },
+    "carryingCapacity": 14500,
+    "capacityStatus": "near",
+    "recommendedAction": "prepare",
+    "priorityRank": 18,
+    "roadsBlocked": false,
+    "priorityScore": 40
+  },
+  {
+    "id": "Z-KER-03",
+    "name": "Mananthavady Kabini Basin",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "region": "Western Ghats",
+    "center": [11.801, 76.004],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 63,
+        "lastEvent": "2021",
+        "historicalEvents": 4,
+        "level": "moderate"
+      },
+      {
+        "type": "landslide",
+        "score": 48,
+        "lastEvent": "2019",
+        "historicalEvents": 2,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 59,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.05434, 11.801],
+          [76.03516, 11.83519],
+          [75.99267, 11.84445],
+          [75.96832, 11.81603],
+          [75.96494, 11.78454],
+          [75.99246, 11.75677],
+          [76.03777, 11.76394],
+          [76.05434, 11.801]
+        ]
+      ]
+    },
+    "population": 9800,
+    "areaSqKm": 29.5,
+    "densityPerSqKm": 332,
+    "vulnerableCounts": {
+      "elderly": 1174,
+      "children": 1705,
+      "disabled": 249,
+      "pregnant": 193,
+      "lowIncomeHouseholds": 1114
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 6,
+      "roadsKm": 41,
+      "bridges": 4,
+      "powerStations": 2
+    },
+    "carryingCapacity": 11200,
+    "capacityStatus": "near",
+    "recommendedAction": "prepare",
+    "priorityRank": 19,
+    "roadsBlocked": false,
+    "priorityScore": 39.5
+  },
+  {
+    "id": "Z-KER-04",
+    "name": "Kalpetta Urban Valley",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "region": "Western Ghats",
+    "center": [11.61, 76.082],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 54,
+        "lastEvent": "2020",
+        "historicalEvents": 3,
+        "level": "moderate"
+      },
+      {
+        "type": "landslide",
+        "score": 45,
+        "lastEvent": "2018",
+        "historicalEvents": 1,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 51,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.13339, 11.61],
+          [76.1089, 11.63952],
+          [76.07353, 11.64248],
+          [76.03391, 11.63027],
+          [76.04721, 11.59534],
+          [76.07157, 11.57002],
+          [76.10672, 11.58287],
+          [76.13339, 11.61]
+        ]
+      ]
+    },
+    "population": 14100,
+    "areaSqKm": 24,
+    "densityPerSqKm": 588,
+    "vulnerableCounts": {
+      "elderly": 1759,
+      "children": 2344,
+      "disabled": 355,
+      "pregnant": 248,
+      "lowIncomeHouseholds": 1678
+    },
+    "infrastructure": {
+      "hospitals": 3,
+      "schools": 8,
+      "roadsKm": 56,
+      "bridges": 5,
+      "powerStations": 2
+    },
+    "carryingCapacity": 15800,
+    "capacityStatus": "near",
+    "recommendedAction": "prepare",
+    "priorityRank": 20,
+    "roadsBlocked": false,
+    "priorityScore": 37.9
+  },
+  {
+    "id": "Z-KAR-03",
+    "name": "Virajpet Coffee Estate Valley",
+    "district": "Kodagu",
+    "state": "Karnataka",
+    "region": "Malnad / Kodagu",
+    "center": [12.195, 75.804],
+    "hazards": [
+      {
+        "type": "landslide",
+        "score": 58,
+        "lastEvent": "2021",
+        "historicalEvents": 3,
+        "level": "moderate"
+      },
+      {
+        "type": "forest_fire",
+        "score": 44,
+        "lastEvent": "2023",
+        "historicalEvents": 2,
+        "level": "moderate"
+      }
+    ],
+    "compositeRiskScore": 54,
+    "riskLevel": "moderate",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [75.85341, 12.195],
+          [75.83579, 12.22988],
+          [75.79225, 12.24004],
+          [75.75565, 12.21537],
+          [75.7619, 12.17726],
+          [75.79312, 12.15327],
+          [75.83386, 12.16223],
+          [75.85341, 12.195]
+        ]
+      ]
+    },
+    "population": 8400,
+    "areaSqKm": 27.6,
+    "densityPerSqKm": 304,
+    "vulnerableCounts": {
+      "elderly": 1018,
+      "children": 1533,
+      "disabled": 191,
+      "pregnant": 132,
+      "lowIncomeHouseholds": 1104
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 5,
+      "roadsKm": 38,
+      "bridges": 3,
+      "powerStations": 2
+    },
+    "carryingCapacity": 10800,
+    "capacityStatus": "under",
+    "recommendedAction": "prepare",
+    "priorityRank": 21,
+    "roadsBlocked": false,
+    "priorityScore": 37.9
+  },
+  {
+    "id": "Z-KAR-05",
+    "name": "Kushalnagar East Plain",
+    "district": "Kodagu",
+    "state": "Karnataka",
+    "region": "Malnad / Kodagu",
+    "center": [12.46, 75.959],
+    "hazards": [
+      {
+        "type": "heatwave",
+        "score": 37,
+        "lastEvent": "2024",
+        "historicalEvents": 3,
+        "level": "low"
+      },
+      {
+        "type": "flood",
+        "score": 29,
+        "lastEvent": "2019",
+        "historicalEvents": 1,
+        "level": "low"
+      }
+    ],
+    "compositeRiskScore": 35,
+    "riskLevel": "low",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.01161, 12.46],
+          [75.99045, 12.49451],
+          [75.94965, 12.49586],
+          [75.91725, 12.47759],
+          [75.91641, 12.44205],
+          [75.94884, 12.42104],
+          [75.98782, 12.42838],
+          [76.01161, 12.46]
+        ]
+      ]
+    },
+    "population": 9100,
+    "areaSqKm": 30,
+    "densityPerSqKm": 303,
+    "vulnerableCounts": {
+      "elderly": 1155,
+      "children": 1843,
+      "disabled": 199,
+      "pregnant": 169,
+      "lowIncomeHouseholds": 1005
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 8,
+      "roadsKm": 55,
+      "bridges": 4,
+      "powerStations": 2
+    },
+    "carryingCapacity": 15200,
+    "capacityStatus": "under",
+    "recommendedAction": "monitor",
+    "priorityRank": 22,
+    "roadsBlocked": false,
+    "priorityScore": 32.5
+  },
+  {
+    "id": "Z-ASM-05",
+    "name": "Dibrugarh South Terrace",
+    "district": "Dibrugarh",
+    "state": "Assam",
+    "region": "Brahmaputra Valley",
+    "center": [27.472, 94.912],
+    "hazards": [
+      {
+        "type": "flood",
+        "score": 38,
+        "lastEvent": "2020",
+        "historicalEvents": 3,
+        "level": "low"
+      },
+      {
+        "type": "earthquake",
+        "score": 34,
+        "lastEvent": "2021",
+        "historicalEvents": 2,
+        "level": "low"
+      }
+    ],
+    "compositeRiskScore": 37,
+    "riskLevel": "low",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [94.96024, 27.472],
+          [94.94261, 27.50558],
+          [94.90077, 27.51505],
+          [94.87443, 27.48783],
+          [94.86537, 27.45235],
+          [94.90089, 27.4294],
+          [94.94539, 27.43537],
+          [94.96024, 27.472]
+        ]
+      ]
+    },
+    "population": 9600,
+    "areaSqKm": 25,
+    "densityPerSqKm": 384,
+    "vulnerableCounts": {
+      "elderly": 1091,
+      "children": 1769,
+      "disabled": 294,
+      "pregnant": 167,
+      "lowIncomeHouseholds": 1155
+    },
+    "infrastructure": {
+      "hospitals": 3,
+      "schools": 9,
+      "roadsKm": 62,
+      "bridges": 4,
+      "powerStations": 2
+    },
+    "carryingCapacity": 15000,
+    "capacityStatus": "under",
+    "recommendedAction": "monitor",
+    "priorityRank": 23,
+    "roadsBlocked": false,
+    "priorityScore": 32.3
+  },
+  {
+    "id": "Z-UKH-05",
+    "name": "New Tehri Safe Ridge",
+    "district": "Tehri Garhwal",
+    "state": "Uttarakhand",
+    "region": "Garhwal Himalayas",
+    "center": [30.376, 78.431],
+    "hazards": [
+      {
+        "type": "earthquake",
+        "score": 39,
+        "lastEvent": "2020",
+        "historicalEvents": 2,
+        "level": "low"
+      },
+      {
+        "type": "forest_fire",
+        "score": 32,
+        "lastEvent": "2022",
+        "historicalEvents": 2,
+        "level": "low"
+      }
+    ],
+    "compositeRiskScore": 37,
+    "riskLevel": "low",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [78.48627, 30.376],
+          [78.45988, 30.40769],
+          [78.41951, 30.42004],
+          [78.38906, 30.39367],
+          [78.38192, 30.35532],
+          [78.41868, 30.32878],
+          [78.46245, 30.34149],
+          [78.48627, 30.376]
+        ]
+      ]
+    },
+    "population": 7900,
+    "areaSqKm": 27,
+    "densityPerSqKm": 293,
+    "vulnerableCounts": {
+      "elderly": 883,
+      "children": 1525,
+      "disabled": 183,
+      "pregnant": 145,
+      "lowIncomeHouseholds": 836
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 7,
+      "roadsKm": 48,
+      "bridges": 3,
+      "powerStations": 3
+    },
+    "carryingCapacity": 13500,
+    "capacityStatus": "under",
+    "recommendedAction": "monitor",
+    "priorityRank": 24,
+    "roadsBlocked": false,
+    "priorityScore": 32
+  },
+  {
+    "id": "Z-KER-05",
+    "name": "Sultan Bathery Plateau",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "region": "Western Ghats",
+    "center": [11.663, 76.257],
+    "hazards": [
+      {
+        "type": "forest_fire",
+        "score": 36,
+        "lastEvent": "2022",
+        "historicalEvents": 2,
+        "level": "low"
+      },
+      {
+        "type": "heatwave",
+        "score": 31,
+        "lastEvent": "2024",
+        "historicalEvents": 2,
+        "level": "low"
+      }
+    ],
+    "compositeRiskScore": 35,
+    "riskLevel": "low",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [76.31225, 11.663],
+          [76.28954, 11.6987],
+          [76.24662, 11.70281],
+          [76.21488, 11.68075],
+          [76.20931, 11.64291],
+          [76.24774, 11.62748],
+          [76.28482, 11.63248],
+          [76.31225, 11.663]
+        ]
+      ]
+    },
+    "population": 8900,
+    "areaSqKm": 34.2,
+    "densityPerSqKm": 260,
+    "vulnerableCounts": {
+      "elderly": 939,
+      "children": 1747,
+      "disabled": 221,
+      "pregnant": 125,
+      "lowIncomeHouseholds": 1069
+    },
+    "infrastructure": {
+      "hospitals": 2,
+      "schools": 7,
+      "roadsKm": 49,
+      "bridges": 3,
+      "powerStations": 2
+    },
+    "carryingCapacity": 14000,
+    "capacityStatus": "under",
+    "recommendedAction": "monitor",
+    "priorityRank": 25,
+    "roadsBlocked": false,
+    "priorityScore": 30.6
+  }
+]

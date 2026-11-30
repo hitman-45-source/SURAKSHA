@@ -1,0 +1,721 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, CheckCircle2, MapPin, Play, ShieldCheck, X } from 'lucide-react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { useTranslation } from 'react-i18next';
+import { buildAllocationRoutePath, selectModeWithinRange } from '@/algorithms/allocation';
+import { MODE_DEFAULTS } from '@/algorithms/evacuationTime';
+import { haversineKm } from '@/algorithms/haversine';
+import { useHabitations } from '@/hooks/useOperations';
+import { useShelters } from '@/hooks/useShelters';
+import { useZones } from '@/hooks/useZones';
+import { runAllocation } from '@/services/allocationService';
+import type { Allocation, Shelter } from '@/types';
+import { formatIndianNumber } from '@/utils/format';
+import { cn } from '@/lib/utils';
+import { ErrorState, Loader } from '@/components/common/States';
+import { BaseMap } from '@/components/map/BaseMap';
+import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
+import { AllocationLinesLayer } from '@/components/map/RouteLayer';
+import { ShelterMarkers, type ShelterProjectedStat } from '@/components/map/ShelterMarkers';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/controls';
+
+type RegionKey = 'Kerala' | 'Assam' | 'Odisha' | 'Uttarakhand' | 'Karnataka' | 'ALL';
+
+const REGION_CONFIG: Record<
+  RegionKey,
+  {
+    label: string;
+    stateLabel: string;
+    districtsLabel: string;
+    center: [number, number];
+    zoom: number;
+  }
+> = {
+  Kerala: {
+    label: 'Kerala (Wayanad)',
+    stateLabel: 'Kerala',
+    districtsLabel: 'Wayanad',
+    center: [11.63, 76.11],
+    zoom: 10,
+  },
+  Assam: {
+    label: 'Assam (Brahmaputra)',
+    stateLabel: 'Assam',
+    districtsLabel: 'Dhemaji, Majuli, Golaghat, Barpeta, Jorhat, Dibrugarh',
+    center: [26.95, 93.1],
+    zoom: 7,
+  },
+  Odisha: {
+    label: 'Odisha (Puri / Ganjam)',
+    stateLabel: 'Odisha',
+    districtsLabel: 'Puri, Khordha, Ganjam, Jagatsinghpur',
+    center: [19.86, 85.82],
+    zoom: 9,
+  },
+  Uttarakhand: {
+    label: 'Uttarakhand (Chamoli)',
+    stateLabel: 'Uttarakhand',
+    districtsLabel: 'Chamoli, Rudraprayag, Tehri Garhwal, Uttarkashi',
+    center: [30.45, 79.05],
+    zoom: 9,
+  },
+  Karnataka: {
+    label: 'Karnataka (Kodagu)',
+    stateLabel: 'Karnataka',
+    districtsLabel: 'Kodagu, Dakshina Kannada',
+    center: [12.42, 75.55],
+    zoom: 9,
+  },
+  ALL: {
+    label: 'All High/Severe Zones',
+    stateLabel: 'All 5 Pilot States',
+    districtsLabel: 'Wayanad, Dhemaji, Majuli, Puri, Chamoli, Kodagu',
+    center: [21.5, 82.0],
+    zoom: 5,
+  },
+};
+
+interface ToastMessage {
+  type: 'success' | 'error';
+  text: string;
+}
+
+export function AuthorityAllocationPage() {
+  const { t } = useTranslation();
+  const zonesQuery = useZones();
+  const sheltersQuery = useShelters();
+  const habsQuery = useHabitations();
+
+  const [selectedRegion, setSelectedRegion] = useState<RegionKey>('Kerala');
+  const [allocations, setAllocations] = useState<Allocation[]>([]);
+  const [isRunning, setIsRunning] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
+  const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
+  const habitations = useMemo(() => habsQuery.data ?? [], [habsQuery.data]);
+
+  const regionMeta = REGION_CONFIG[selectedRegion];
+
+  // Filter zones, habitations, and shelters strictly by selectedRegion
+  const regionZones = useMemo(
+    () =>
+      zones.filter(
+        (z) =>
+          (selectedRegion === 'ALL' || z.state === selectedRegion) &&
+          (z.riskLevel === 'severe' || z.riskLevel === 'high'),
+      ),
+    [zones, selectedRegion],
+  );
+
+  const regionZoneIds = useMemo(() => regionZones.map((z) => z.id), [regionZones]);
+  const regionZoneIdSet = useMemo(() => new Set(regionZoneIds), [regionZoneIds]);
+
+  const regionHabitations = useMemo(
+    () => habitations.filter((h) => regionZoneIdSet.has(h.zoneId)),
+    [habitations, regionZoneIdSet],
+  );
+
+  const regionShelters = useMemo(
+    () =>
+      selectedRegion === 'ALL' ? shelters : shelters.filter((s) => s.state === selectedRegion),
+    [shelters, selectedRegion],
+  );
+
+  const regionShelterIdSet = useMemo(
+    () => new Set(regionShelters.map((s) => s.id)),
+    [regionShelters],
+  );
+
+  // Guard allocations to strictly match active region habitations & shelters
+  const regionAllocations = useMemo(
+    () =>
+      allocations.filter(
+        (a) => (!a.zoneId || regionZoneIdSet.has(a.zoneId)) && regionShelterIdSet.has(a.shelterId),
+      ),
+    [allocations, regionZoneIdSet, regionShelterIdSet],
+  );
+
+  const showToast = useCallback((next: ToastMessage) => {
+    setToast(next);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  // Execute async allocation with guaranteed try/finally loading reset
+  const executeAllocation = useCallback(
+    async (zoneIds: string[], notifySuccess: boolean) => {
+      if (zoneIds.length === 0) {
+        setAllocations([]);
+        setIsRunning(false);
+        return;
+      }
+      setIsRunning(true);
+      try {
+        const result = await runAllocation(zoneIds);
+        setAllocations(result);
+        if (notifySuccess) {
+          const totalPax = result.reduce((s, a) => s + a.people, 0);
+          showToast({
+            type: 'success',
+            text: `Allocation complete: ${result.length} groups (${formatIndianNumber(totalPax)} evacuees) assigned.`,
+          });
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unexpected allocation error';
+        showToast({
+          type: 'error',
+          text: `Allocation failed: ${msg}`,
+        });
+      } finally {
+        setIsRunning(false);
+      }
+    },
+    [showToast],
+  );
+
+  // Automatically compute fresh allocation whenever selectedRegion (or initial zone load) changes
+  useEffect(() => {
+    if (zonesQuery.isLoading || sheltersQuery.isLoading || habsQuery.isLoading) return;
+    if (regionZoneIds.length === 0) {
+      setAllocations([]);
+      return;
+    }
+    let cancelled = false;
+    setIsRunning(true);
+    runAllocation(regionZoneIds)
+      .then((result) => {
+        if (!cancelled) setAllocations(result);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          const msg = err instanceof Error ? err.message : 'Failed to compute regional allocation';
+          showToast({ type: 'error', text: `Allocation failed: ${msg}` });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setIsRunning(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    selectedRegion,
+    regionZoneIds,
+    zonesQuery.isLoading,
+    sheltersQuery.isLoading,
+    habsQuery.isLoading,
+    showToast,
+  ]);
+
+  const handleRunClick = () => {
+    void executeAllocation(regionZoneIds, true);
+  };
+
+  // Single shared source of truth for map markers, chart, status badge, and table
+  const shelterStats = useMemo(() => {
+    const addedMap = new Map<string, number>();
+    for (const a of regionAllocations) {
+      addedMap.set(a.shelterId, (addedMap.get(a.shelterId) ?? 0) + a.people);
+    }
+
+    return regionShelters.map((s) => {
+      const existingOccupancy = s.currentOccupancy;
+      const newlyAllocated = addedMap.get(s.id) ?? 0;
+      const projectedOccupancy = existingOccupancy + newlyAllocated;
+      const safeCap90 = Math.floor(s.capacity * 0.9);
+      const existingPct = Math.round((existingOccupancy / Math.max(1, s.capacity)) * 100);
+      const projectedPct = Math.round((projectedOccupancy / Math.max(1, s.capacity)) * 100);
+      const isPreExistingOver90 =
+        s.status === 'full' ||
+        s.status === 'closed' ||
+        existingOccupancy / Math.max(1, s.capacity) > 0.9;
+      const isOver90 = s.status === 'full' || projectedOccupancy / Math.max(1, s.capacity) > 0.9;
+
+      return {
+        shelter: s,
+        existingOccupancy,
+        newlyAllocated,
+        projectedOccupancy,
+        safeCap90,
+        existingPct,
+        projectedPct,
+        isPreExistingOver90,
+        isOver90,
+      };
+    });
+  }, [regionShelters, regionAllocations]);
+
+  const projectedStatsMap = useMemo(() => {
+    const map = new Map<string, ShelterProjectedStat>();
+    for (const st of shelterStats) {
+      map.set(st.shelter.id, {
+        existingOccupancy: st.existingOccupancy,
+        newlyAllocated: st.newlyAllocated,
+        projectedOccupancy: st.projectedOccupancy,
+        projectedPct: st.projectedPct,
+        isPreExistingOver90: st.isPreExistingOver90,
+        isOver90: st.isOver90,
+      });
+    }
+    return map;
+  }, [shelterStats]);
+
+  const sheltersOver90 = useMemo(() => shelterStats.filter((st) => st.isOver90), [shelterStats]);
+
+  const chartData = useMemo(
+    () =>
+      shelterStats.map((st) => ({
+        name: st.shelter.name.split(' ').slice(0, 2).join(' '),
+        fullName: st.shelter.name,
+        existing: st.existingOccupancy,
+        allocated: st.newlyAllocated,
+        safeLimit90: st.safeCap90,
+        projectedPct: st.projectedPct,
+      })),
+    [shelterStats],
+  );
+
+  const handleReassign = (groupId: string, newShelterId: string) => {
+    const targetShelter: Shelter | undefined = regionShelters.find((s) => s.id === newShelterId);
+    if (!targetShelter) return;
+
+    setAllocations((prev) =>
+      prev.map((a) => {
+        if (a.groupId !== groupId) return a;
+        const hab = regionHabitations.find((h) => h.id === a.habitationId);
+        const zone = regionZones.find((z) => z.id === a.zoneId);
+        const distanceKm = hab
+          ? haversineKm(hab.lat, hab.lng, targetShelter.lat, targetShelter.lng)
+          : a.distanceKm;
+        const feasibleMode =
+          zone && hab ? (selectModeWithinRange(zone, targetShelter, distanceKm) ?? a.mode) : a.mode;
+        const speed = MODE_DEFAULTS[feasibleMode].speedKmph;
+
+        return {
+          ...a,
+          shelterId: targetShelter.id,
+          shelterName: targetShelter.name,
+          distanceKm,
+          mode: feasibleMode,
+          etaMinutes: Math.max(8, Math.round((distanceKm / speed) * 60 + 10)),
+          routePath: hab ? buildAllocationRoutePath(hab, targetShelter, feasibleMode) : a.routePath,
+        };
+      }),
+    );
+  };
+
+  if (zonesQuery.isLoading || sheltersQuery.isLoading || habsQuery.isLoading) {
+    return <Loader rows={5} />;
+  }
+  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
+
+  const totalAllocatedPeople = regionAllocations.reduce((s, a) => s + a.people, 0);
+  const totalRegionPop = regionHabitations.reduce((s, h) => s + h.population, 0);
+  const unallocatedPeople = Math.max(0, totalRegionPop - totalAllocatedPeople);
+
+  return (
+    <TooltipProvider delayDuration={150}>
+      <div className="space-y-4">
+        <Card>
+          <CardHeader className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <CardTitle className="text-xl font-light tracking-tight">
+                  {t('authority.allocationTitle')}
+                </CardTitle>
+                <Badge variant="outline" className="font-semibold">
+                  <MapPin className="h-3 w-3" />
+                  {regionMeta.stateLabel} · {regionMeta.districtsLabel}
+                </Badge>
+              </div>
+              <CardDescription>{t('authority.allocationRules')}</CardDescription>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Select region for allocation"
+                value={selectedRegion}
+                onChange={(e) => {
+                  const nextRegion = e.target.value as RegionKey;
+                  setSelectedRegion(nextRegion);
+                  setAllocations([]);
+                }}
+                className="h-10 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white backdrop-blur-md"
+              >
+                {(Object.keys(REGION_CONFIG) as RegionKey[]).map((key) => (
+                  <option key={key} value={key}>
+                    {REGION_CONFIG[key].label}
+                  </option>
+                ))}
+              </select>
+              <Button onClick={handleRunClick} disabled={isRunning}>
+                <Play className="h-4 w-4" />
+                {isRunning ? 'Computing...' : t('authority.runAllocation')}
+              </Button>
+            </div>
+          </CardHeader>
+
+          <CardContent className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
+              Groups Allocated: <strong>{regionAllocations.length}</strong>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
+              Total Evacuees Assigned: <strong>{formatIndianNumber(totalAllocatedPeople)}</strong>
+              <span className="text-white/65"> / {formatIndianNumber(totalRegionPop)}</span>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
+              Vulnerable-First Groups:{' '}
+              <strong>{regionAllocations.filter((a) => a.vulnerableFirst).length}</strong>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
+              Regional Shelters: <strong>{regionShelters.length}</strong>
+            </div>
+
+            {unallocatedPeople > 0 && (
+              <div className="inline-flex items-center gap-1.5 rounded-2xl border border-amber-400/50 bg-amber-500/25 px-3 py-2 font-semibold text-amber-100">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <span>
+                  {formatIndianNumber(unallocatedPeople)} evacuees need additional capacity within
+                  range
+                </span>
+              </div>
+            )}
+
+            {sheltersOver90.length === 0 ? (
+              <div className="inline-flex items-center gap-1.5 rounded-2xl border border-emerald-400/50 bg-emerald-500/20 px-3 py-2 text-emerald-100">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                All shelters under 90%
+              </div>
+            ) : (
+              <div
+                role="alert"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-amber-400/60 bg-amber-500/25 px-3 py-2 font-semibold text-amber-100"
+              >
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
+                <span>
+                  Shelters over 90% limit:{' '}
+                  {sheltersOver90
+                    .map(
+                      (st) =>
+                        `${st.shelter.name} (${st.projectedPct}%${
+                          st.isPreExistingOver90 ? ' – excluded' : ''
+                        })`,
+                    )
+                    .join(', ')}
+                </span>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Map with 1 Line per Habitation -> Assigned Shelter + 3-Mode Legend */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">
+                Habitation-to-Shelter Assignment Map ({regionMeta.stateLabel})
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2.5">
+              <BaseMap center={regionMeta.center} zoom={regionMeta.zoom} className="h-[360px]">
+                <HazardZoneLayer zones={regionZones} showIcons={false} />
+                <ShelterMarkers shelters={regionShelters} projectedStats={projectedStatsMap} />
+                <AllocationLinesLayer
+                  allocations={regionAllocations}
+                  habitations={regionHabitations}
+                  shelters={regionShelters}
+                />
+              </BaseMap>
+
+              {/* Small 3-Mode Route & Capacity Legend */}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white/90">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-0.5 w-5 bg-slate-200" />
+                    <span>Land (≤ 50 km)</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-0.5 w-5 border-b-2 border-dashed border-blue-400" />
+                    <span>Water (≤ 80 km)</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-0.5 w-5 border-b-2 border-dotted border-violet-400" />
+                    <span>Air (≤ 80 km)</span>
+                  </span>
+                </div>
+                <span className="font-medium text-red-300">
+                  Red marker: &gt; 90% / Over capacity – no new intake
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Stacked Bar Chart of Shelter Load vs 90% Safe Cap */}
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base">
+                Shelter Load Summary ({regionMeta.stateLabel}: Existing + Allocated)
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="h-[404px]">
+              {chartData.length === 0 ? (
+                <div className="flex h-full items-center justify-center text-xs text-white/70">
+                  No regional shelters found for this selection.
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={chartData} margin={{ top: 10, right: 16, left: 0, bottom: 28 }}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="rgba(255,255,255,0.12)"
+                      vertical={false}
+                    />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.8)' }}
+                      stroke="rgba(255,255,255,0.25)"
+                      interval={0}
+                      angle={-15}
+                      textAnchor="end"
+                    />
+                    <YAxis
+                      tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.8)' }}
+                      stroke="rgba(255,255,255,0.25)"
+                    />
+                    <RechartsTooltip
+                      contentStyle={{
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                        borderRadius: '14px',
+                        color: '#fff',
+                      }}
+                      formatter={(val: number) => formatIndianNumber(val)}
+                      labelFormatter={(_, payload) =>
+                        payload?.[0]?.payload
+                          ? `${payload[0].payload.fullName} (${payload[0].payload.projectedPct}%)`
+                          : ''
+                      }
+                    />
+                    <Legend wrapperStyle={{ color: '#fff', fontSize: '12px' }} />
+                    <Bar
+                      dataKey="existing"
+                      stackId="a"
+                      name="Existing Occupancy"
+                      fill="rgba(255,255,255,0.35)"
+                    />
+                    <Bar
+                      dataKey="allocated"
+                      stackId="a"
+                      name="Newly Allocated"
+                      fill="rgba(56, 189, 248, 0.88)"
+                    />
+                    <Bar
+                      dataKey="safeLimit90"
+                      name="90% Safe Cap"
+                      fill="rgba(52, 211, 153, 0.85)"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Regional Shelter Over-Capacity Banner / Quick Status Strip */}
+        {shelterStats.some((st) => st.isPreExistingOver90) && (
+          <Card className="border-red-400/50 bg-red-950/35">
+            <CardContent className="flex flex-wrap items-center gap-2 p-3.5 text-xs">
+              <span className="font-bold text-red-200">Excluded Shelters (&gt;90%):</span>
+              {shelterStats
+                .filter((st) => st.isPreExistingOver90)
+                .map((st) => (
+                  <Badge key={st.shelter.id} variant="destructive">
+                    {st.shelter.name} ({st.existingPct}%) — Over capacity – no new intake
+                  </Badge>
+                ))}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Allocation Table with Manual Reassign */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">
+              Group-to-Shelter Assignment & Manual Override ({regionMeta.stateLabel})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            {regionAllocations.length === 0 ? (
+              <p className="py-8 text-center text-xs text-white/70">
+                {isRunning
+                  ? 'Computing overcrowding-free shelter allocations...'
+                  : 'No allocations generated yet. Click "Run Smart Allocation".'}
+              </p>
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/5">
+                <table className="w-full border-collapse text-left text-xs text-white">
+                  <thead>
+                    <tr className="border-b border-white/15 bg-white/10 text-white/80">
+                      <th className="p-2.5 font-semibold">Group ID</th>
+                      <th className="p-2.5 font-semibold">Habitation</th>
+                      <th className="p-2.5 font-semibold">People</th>
+                      <th className="p-2.5 font-semibold">Priority</th>
+                      <th className="p-2.5 font-semibold">Mode / Distance</th>
+                      <th className="min-w-[360px] p-2.5 font-semibold">
+                        Assigned Shelter (Editable)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    {regionAllocations.map((alloc) => {
+                      const st = shelterStats.find((x) => x.shelter.id === alloc.shelterId);
+                      const fullAssignedLabel = st
+                        ? `${st.shelter.name} (${st.shelter.district} · ${formatIndianNumber(
+                            st.projectedOccupancy,
+                          )}/${formatIndianNumber(st.shelter.capacity)} · ${st.projectedPct}%)`
+                        : (alloc.shelterName ?? alloc.shelterId);
+
+                      return (
+                        <tr key={alloc.groupId} className="transition-colors hover:bg-white/10">
+                          <td className="whitespace-nowrap p-2.5 font-mono font-semibold">
+                            {alloc.groupId}
+                          </td>
+                          <td className="p-2.5 font-medium">
+                            {alloc.habitationName ?? alloc.habitationId}
+                          </td>
+                          <td className="whitespace-nowrap p-2.5 font-bold">
+                            {formatIndianNumber(alloc.people)}
+                          </td>
+                          <td className="whitespace-nowrap p-2.5">
+                            {alloc.vulnerableFirst ? (
+                              <Badge className="border-red-400/50 bg-red-500/25 text-red-100">
+                                <ShieldCheck className="h-3 w-3" /> Vulnerable First
+                              </Badge>
+                            ) : (
+                              <Badge variant="outline">Standard</Badge>
+                            )}
+                          </td>
+                          <td className="whitespace-nowrap p-2.5 capitalize">
+                            {alloc.mode} · {alloc.distanceKm} km ({alloc.etaMinutes}m)
+                          </td>
+                          <td className="min-w-[360px] p-2.5">
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <select
+                                      aria-label={`Assign shelter for ${alloc.groupId}`}
+                                      title={fullAssignedLabel}
+                                      value={alloc.shelterId}
+                                      onChange={(e) =>
+                                        handleReassign(alloc.groupId, e.target.value)
+                                      }
+                                      className="min-h-[38px] w-full rounded-xl border border-white/25 bg-white/10 px-2.5 py-1.5 text-xs text-white backdrop-blur-md"
+                                    >
+                                      {shelterStats.map((opt) => (
+                                        <option
+                                          key={opt.shelter.id}
+                                          value={opt.shelter.id}
+                                          disabled={opt.isPreExistingOver90}
+                                        >
+                                          {opt.shelter.name} ({opt.shelter.district} ·{' '}
+                                          {formatIndianNumber(opt.projectedOccupancy)}/
+                                          {formatIndianNumber(opt.shelter.capacity)} ·{' '}
+                                          {opt.isPreExistingOver90
+                                            ? 'Over capacity – no new intake'
+                                            : `${opt.projectedPct}%`}
+                                          )
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </TooltipTrigger>
+                                  <TooltipContent className="max-w-md">
+                                    <p className="font-semibold">{st?.shelter.name}</p>
+                                    <p className="text-[11px] text-white/75">
+                                      {st?.shelter.district}, {st?.shelter.state} · Occupancy:{' '}
+                                      {st
+                                        ? `${formatIndianNumber(st.projectedOccupancy)} / ${formatIndianNumber(st.shelter.capacity)} (${st.projectedPct}%)`
+                                        : ''}
+                                    </p>
+                                  </TooltipContent>
+                                </Tooltip>
+                                {st && (
+                                  <span
+                                    className={cn(
+                                      'shrink-0 text-xs font-bold',
+                                      st.isOver90
+                                        ? 'text-red-300'
+                                        : st.projectedPct >= 70
+                                          ? 'text-amber-300'
+                                          : 'text-emerald-300',
+                                    )}
+                                  >
+                                    {st.projectedPct}%
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] leading-snug text-white/70">
+                                {fullAssignedLabel}
+                              </p>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Success / Error Toast */}
+        {toast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={cn(
+              'fixed bottom-5 right-5 z-[1250] flex max-w-md items-start gap-2.5 rounded-3xl border px-4 py-3 text-xs font-medium backdrop-blur-2xl shadow-2xl',
+              toast.type === 'success'
+                ? 'border-emerald-400/60 bg-slate-950/90 text-emerald-100'
+                : 'border-red-400/60 bg-slate-950/90 text-red-100',
+            )}
+          >
+            {toast.type === 'success' ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            ) : (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            )}
+            <span className="flex-1">{toast.text}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Close toast"
+              className="rounded-full p-0.5 hover:bg-white/15"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+    </TooltipProvider>
+  );
+}
