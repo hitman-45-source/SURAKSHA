@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertOctagon,
   Bell,
@@ -17,6 +18,7 @@ import type { Alert } from '@/types';
 import { AlertToast } from '@/components/common/AlertToast';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
+import { PageTransition } from '@/components/common/PageTransition';
 import { SurakshaBrand } from '@/components/common/SurakshaBrand';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { GlassAppFrame } from '@/components/layout/GlassShell';
@@ -32,6 +34,8 @@ const CITIZEN_TABS = [
 export function CitizenLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
   const setRole = useAppStore((s) => s.setRole);
   const citizenZoneId = useAppStore((s) => s.citizenZoneId);
   const [toastAlert, setToastAlert] = useState<Alert | null>(null);
@@ -77,7 +81,9 @@ export function CitizenLayout() {
 
       {/* Main Scrollable Container (with padding for floating bottom tab bar) */}
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-28 pt-4">
-        <Outlet />
+        <PageTransition routeKey={location.pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
 
       {/* Floating Glass Bottom Tab Bar (>=44px tap targets) */}
@@ -85,36 +91,72 @@ export function CitizenLayout() {
         aria-label="Citizen primary navigation"
         className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-xl rounded-full border border-white/25 bg-slate-950/75 px-2 py-1 backdrop-blur-xl shadow-2xl"
       >
-        <div className="grid grid-cols-5">
-          {CITIZEN_TABS.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <NavLink
-                key={tab.to}
-                to={tab.to}
-                end={tab.end}
-                className={({ isActive }) =>
-                  cn(
-                    'relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] font-medium transition-all',
-                    isActive
-                      ? tab.urgent
-                        ? 'bg-red-500/25 text-red-200 font-semibold'
-                        : 'bg-white/20 text-white font-semibold'
-                      : 'text-white/70 hover:text-white',
-                  )
-                }
-              >
-                <Icon className={cn('h-5 w-5', tab.urgent && 'text-red-400')} aria-hidden="true" />
-                <span className="max-w-full truncate">{t(tab.labelKey)}</span>
-                {tab.to === '/citizen/alerts' && activeAlertsCount > 0 && (
-                  <span className="absolute right-3 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
-                    {activeAlertsCount}
-                  </span>
-                )}
-              </NavLink>
-            );
-          })}
-        </div>
+        <LayoutGroup id="citizen-bottom-nav">
+          <div className="grid grid-cols-5">
+            {CITIZEN_TABS.map((tab) => {
+              const Icon = tab.icon;
+              return (
+                <NavLink
+                  key={tab.to}
+                  to={tab.to}
+                  end={tab.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'group/tab relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] font-medium transition-colors',
+                      isActive
+                        ? tab.urgent
+                          ? 'font-semibold text-red-200'
+                          : 'font-semibold text-white'
+                        : 'text-white/70 hover:text-white',
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="citizen-tab-active-pill"
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 400, damping: 32 }
+                          }
+                          className={cn(
+                            'absolute inset-0 -z-10 rounded-full',
+                            tab.urgent
+                              ? 'bg-red-500/25 ring-1 ring-red-400/35'
+                              : 'bg-white/20 ring-1 ring-white/25',
+                          )}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="inline-flex transition-transform duration-150 group-hover/tab:scale-110 motion-reduce:group-hover/tab:scale-100">
+                        <Icon
+                          className={cn('h-5 w-5', tab.urgent && 'text-red-400')}
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span className="max-w-full truncate">{t(tab.labelKey)}</span>
+                      {tab.to === '/citizen/alerts' && activeAlertsCount > 0 && (
+                        <motion.span
+                          animate={
+                            shouldReduceMotion
+                              ? undefined
+                              : { scale: [1, 1.12, 1], opacity: [1, 0.85, 1] }
+                          }
+                          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                          className="absolute right-3 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white"
+                        >
+                          {activeAlertsCount}
+                        </motion.span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       </nav>
 
       <AlertToast alert={toastAlert} onDismiss={() => setToastAlert(null)} />

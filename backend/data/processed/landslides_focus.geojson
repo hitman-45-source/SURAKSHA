@@ -1,0 +1,780 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-14475",
+      "properties": {
+        "id": "coolr-ka-kodagu-14475",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-17",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "rain",
+        "title": "Jodupala Landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.719017,
+          12.413941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-14541",
+      "properties": {
+        "id": "coolr-ka-kodagu-14541",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-09-22",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "unknown",
+        "title": "Jodupala-Madikeri Landslips"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.703843,
+          12.419589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-14499",
+      "properties": {
+        "id": "coolr-ka-kodagu-14499",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-15",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Kodagu Landslides"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.745696,
+          12.486981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-14046",
+      "properties": {
+        "id": "coolr-ka-kodagu-14046",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "unknown",
+        "title": "Madikeri-Mangaluru route landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.734229,
+          12.412209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-14452",
+      "properties": {
+        "id": "coolr-ka-kodagu-14452",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-09-01",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Landslip Sakleshpur - Somwarpet"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.930571,
+          12.627074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-13717",
+      "properties": {
+        "id": "coolr-ka-kodagu-13717",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-18",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Landslides in Coorg Karnataka"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.846267,
+          12.215228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-ka-kodagu-12666",
+      "properties": {
+        "id": "coolr-ka-kodagu-12666",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-16",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "continuous_rain",
+        "title": "Madikeri Landslide Causes Building to Fall Down a Hill"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.737503,
+          12.432059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-3751",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-3751",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2011-07-09",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Kedarnath"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0685,
+          30.7331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-4924",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-4924",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-06-16",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Kedarnath (Hindu Shrine), Near Kedarnath Dome (Mountain), Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0666,
+          30.7351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-2290",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-2290",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2010-08-20",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Gaurikund, road to Kedarnath, Garwhal division, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0264,
+          30.6509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-13834",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-13834",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2018-12-21",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "construction",
+        "title": "Landslide near construction site of the Char Dham National Highway, Ukhimath"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.09243,
+          30.51702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-2294",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-2294",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2010-08-20",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Lambagad(?), Rishikesh-Badrinath highway, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.8371,
+          30.3846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-4936",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-4936",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-06-17",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Rambara District, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0544,
+          30.6945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-6167",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-6167",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2014-07-20",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "continuous_rain",
+        "title": "Sonprayag, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.9953,
+          30.6326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-7297",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-7297",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2015-07-28",
+        "severity": "low",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "continuous_rain",
+        "title": "Kedarnath Yatra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0758,
+          30.7204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-2380",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-2380",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2010-09-03",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Bhatwari, Rishikesh-Gangotri hwy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0278,
+          30.4008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-5608",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-5608",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-10-16",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "unknown",
+        "title": "National Highway 109, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0853,
+          30.5345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-5611",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-5611",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-10-18",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "rain",
+        "title": "National Highway 109, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0853,
+          30.5345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-6341",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-6341",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2014-09-11",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Gaurikund-Kedarnath pedestrian trek"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0478,
+          30.688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-3759",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-3759",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2011-07-11",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "Highways leading to Badrinath and Gangotri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.1127,
+          30.506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-3670",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-3670",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2011-06-29",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "National highway leading to Kedarnath"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.041918,
+          30.676295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-7012",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-7012",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2015-06-25",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "downpour",
+        "title": "5 km from Kedarnath Temple"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0479,
+          30.6838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-4928",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-4928",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-06-16",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "rain",
+        "title": "Rudraprayag-Gaurikund Road, Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0765,
+          30.4619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-uk-rudraprayag-4974",
+      "properties": {
+        "id": "coolr-uk-rudraprayag-4974",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "disaster_type": "landslide",
+        "event_date": "2013-06-24",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "rain",
+        "title": "Between Rudaprayag And Guptkashi, Uttarakhand (2 Landslides)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.0579,
+          30.4091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14391",
+      "properties": {
+        "id": "coolr-kl-wayanad-14391",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-09-13",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Landslip at Anpathi Monnam Mile Forest"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.083649,
+          11.84413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-101",
+      "properties": {
+        "id": "coolr-kl-wayanad-101",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2007-06-25",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Wayanad"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.074,
+          11.7095
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14613",
+      "properties": {
+        "id": "coolr-kl-wayanad-14613",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-09-19",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Banasura Sugar Dam Landslides"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.962354,
+          11.671861
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14384",
+      "properties": {
+        "id": "coolr-kl-wayanad-14384",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Thacharakolly Landslip"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.000436,
+          11.905059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14438",
+      "properties": {
+        "id": "coolr-kl-wayanad-14438",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Vythiri Landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.039271,
+          11.548682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14513",
+      "properties": {
+        "id": "coolr-kl-wayanad-14513",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-09-16",
+        "severity": "moderate",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "unknown",
+        "title": "Thariyode Landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.005146,
+          11.651933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14261",
+      "properties": {
+        "id": "coolr-kl-wayanad-14261",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Makkimala Landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.952306,
+          11.868426
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14447",
+      "properties": {
+        "id": "coolr-kl-wayanad-14447",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Kurichiyarmala Debris Flow"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.966725,
+          11.582885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-11578",
+      "properties": {
+        "id": "coolr-kl-wayanad-11578",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-10",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "continuous_rain",
+        "title": "Wayanad District Landslides in Kerala"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.121228,
+          11.62513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-14390",
+      "properties": {
+        "id": "coolr-kl-wayanad-14390",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2018-08-09",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "monsoon",
+        "title": "Boys Town Land Subsidence"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.917558,
+          11.839264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coolr-kl-wayanad-13709",
+      "properties": {
+        "id": "coolr-kl-wayanad-13709",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "disaster_type": "landslide",
+        "event_date": "2019-08-08",
+        "severity": "high",
+        "source": "NASA COOLR Landslide Reporter",
+        "trigger": "continuous_rain",
+        "title": "Puthumala landslide"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.134746,
+          11.503402
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "source": "NASA COOLR FeatureServer (Events + Reports) clipped to 4 focus districts",
+    "totalEvents": 35,
+    "generatedAt": "2026-11-30T16:01:25Z"
+  }
+}

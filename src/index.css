@@ -108,20 +108,116 @@
   border-radius: 16px;
 }
 
+@keyframes stormRainDrift {
+  0% {
+    transform: translate3d(0, -120px, 0);
+  }
+  100% {
+    transform: translate3d(-40px, 120px, 0);
+  }
+}
+
+.storm-rain-overlay {
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0px,
+    transparent 26px,
+    rgba(226, 232, 240, 0.45) 26px,
+    rgba(226, 232, 240, 0.45) 27px
+  );
+  background-size: 160px 240px;
+  top: -140px;
+  right: -60px;
+  bottom: -140px;
+  left: -60px;
+  will-change: transform;
+  animation: stormRainDrift 1.4s linear infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+.skeleton-shimmer-bar {
+  will-change: transform;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
 @keyframes surakshaPulseStroke {
   0%,
   100% {
     stroke-opacity: 0.95;
-    stroke-width: 3.5;
+    stroke-width: 3;
   }
   50% {
-    stroke-opacity: 0.35;
-    stroke-width: 6.5;
+    stroke-opacity: 0.38;
+    stroke-width: 6;
   }
 }
 
 path.red-zone-pulse {
-  animation: surakshaPulseStroke 1.6s ease-in-out infinite;
+  animation: surakshaPulseStroke 2.6s ease-in-out infinite;
+}
+
+@keyframes redZoneOuterRing {
+  0%,
+  100% {
+    stroke-opacity: 0.85;
+    stroke-width: 2;
+  }
+  50% {
+    stroke-opacity: 0.18;
+    stroke-width: 9;
+  }
+}
+
+path.red-zone-ring-pulse {
+  animation: redZoneOuterRing 2.6s ease-in-out infinite;
+}
+
+@keyframes routeDashFlowWater {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes routeDashFlowAir {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes routeDashFlowLand {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+path.route-flow-water {
+  animation: routeDashFlowWater 1.3s linear infinite;
+}
+
+path.route-flow-air {
+  animation: routeDashFlowAir 1s linear infinite;
+}
+
+path.route-flow-land {
+  animation: routeDashFlowLand 1.6s linear infinite;
 }
 
 @keyframes simPulseRing {
@@ -141,6 +237,19 @@ path.red-zone-pulse {
 
 path.sim-impact-ring {
   animation: simPulseRing 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storm-rain-overlay,
+  .skeleton-shimmer-bar,
+  path.red-zone-pulse,
+  path.red-zone-ring-pulse,
+  path.route-flow-water,
+  path.route-flow-air,
+  path.route-flow-land,
+  path.sim-impact-ring {
+    animation: none !important;
+  }
 }
 
 /* Print styles for Authority Reports */
@@ -164,5 +273,13 @@ path.sim-impact-ring {
     color: #000000 !important;
     background: transparent !important;
     backdrop-filter: none !important;
+  }
+  body.printing-drawer .print-hide-when-drawer {
+    display: none !important;
+  }
+  body.printing-drawer .print-drawer-sheet {
+    display: block !important;
+    color: #000000 !important;
+    background: #ffffff !important;
   }
 }

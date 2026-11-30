@@ -55,8 +55,8 @@ export const PriorityFactorSchema = z.object({
 });
 
 export const PolygonSchema = z.object({
-  type: z.literal('Polygon'),
-  coordinates: z.array(z.array(z.array(z.number().finite()).min(2))),
+  type: z.enum(['Polygon', 'MultiPolygon']),
+  coordinates: z.any(),
 });
 
 export const HazardZoneSchema = z.object({
@@ -71,10 +71,10 @@ export const HazardZoneSchema = z.object({
   riskLevel: RiskLevelSchema,
   geometry: PolygonSchema,
   population: z.number().finite(),
-  areaSqKm: z.number().finite(),
+  areaSqKm: z.number().finite().optional().default(0),
   densityPerSqKm: z.number().finite(),
-  vulnerableCounts: VulnerableCountsSchema,
-  infrastructure: ZoneInfrastructureSchema,
+  vulnerableCounts: VulnerableCountsSchema.nullable().optional().default(null),
+  infrastructure: ZoneInfrastructureSchema.nullable().optional().default(null),
   carryingCapacity: z.number().finite(),
   capacityStatus: z.enum(['under', 'near', 'over']),
   recommendedAction: RecommendedActionSchema,
@@ -82,6 +82,15 @@ export const HazardZoneSchema = z.object({
   priorityScore: z.number().finite().optional(),
   priorityFactors: z.array(PriorityFactorSchema).optional(),
   roadsBlocked: z.boolean().optional(),
+  rain24hMm: z.number().finite().nullable().optional(),
+  rain48hMm: z.number().finite().nullable().optional(),
+  rain72hMm: z.number().finite().nullable().optional(),
+  elevationMeanM: z.number().finite().nullable().optional(),
+  slopeMeanDeg: z.number().finite().nullable().optional(),
+  dataSource: z.string().optional(),
+  disclaimer: z.string().optional(),
+  isEstimated: z.boolean().optional(),
+  lastUpdated: z.string().optional(),
 });
 
 export const HabitationSchema = z.object({
@@ -92,7 +101,13 @@ export const HabitationSchema = z.object({
   lng: z.number().finite(),
   population: z.number().finite(),
   households: z.number().finite(),
-  vulnerableCounts: VulnerableCountsSchema,
+  vulnerableCounts: VulnerableCountsSchema.nullable().optional().default(null),
+  elevationM: z.number().finite().nullable().optional(),
+  slopeDeg: z.number().finite().nullable().optional(),
+  riverDistanceKm: z.number().finite().nullable().optional(),
+  riskScore: z.number().finite().nullable().optional(),
+  riskLevel: RiskLevelSchema.nullable().optional(),
+  source: z.string().optional(),
 });
 
 export const DensityPointSchema = z.tuple([
@@ -127,6 +142,10 @@ export const ShelterSchema = z.object({
   isSafeFrom: z.array(HazardTypeSchema),
   contact: z.string(),
   status: z.enum(['open', 'full', 'closed']),
+  capacityIsEstimated: z.boolean().optional(),
+  footprintSqm: z.number().finite().nullable().optional(),
+  elevationM: z.number().finite().nullable().optional(),
+  source: z.string().optional(),
 });
 
 export const NearestShelterResultSchema = z.object({
@@ -201,7 +220,7 @@ export const AllocationSchema = z.object({
   zoneId: z.string().optional(),
   people: z.number().finite(),
   vulnerableFirst: z.boolean(),
-  vulnerableCount: z.number().finite().optional(),
+  vulnerableCount: z.number().finite().nullable().optional(),
   shelterId: z.string(),
   shelterName: z.string().optional(),
   distanceKm: z.number().finite(),
@@ -262,7 +281,7 @@ export const SimulationResultSchema = z.object({
   ),
   impactedHabitationsCount: z.number().finite(),
   peopleAtRisk: z.number().finite(),
-  vulnerableAtRisk: z.number().finite(),
+  vulnerableAtRisk: z.number().finite().nullable().optional().default(0),
   sheltersNeeded: z.number().finite(),
   availableShelterSpaces: z.number().finite(),
   shelterCapacityGap: z.number().finite(),
@@ -297,13 +316,13 @@ export const RehabilitationRecordSchema = z.object({
   zoneId: z.string(),
   district: z.string(),
   state: z.string(),
-  peopleCount: z.number().finite(),
+  peopleCount: z.number().finite().nullable().optional().default(0),
   shelterId: z.string(),
   shelterName: z.string(),
   stage: RehabStageSchema,
-  daysInCamp: z.number().finite(),
+  daysInCamp: z.number().finite().nullable().optional().default(0),
   needs: z.array(ReliefNeedSchema),
-  missingPersonsCount: z.number().finite(),
+  missingPersonsCount: z.number().finite().nullable().optional().default(0),
   lastUpdated: z.string(),
 });
 
@@ -311,6 +330,77 @@ export const RehabPatchResponseSchema = z.object({
   id: z.string(),
   stage: RehabStageSchema,
   lastUpdated: z.string(),
+});
+
+export const ProbabilityLevelSchema = z.enum(['High', 'Medium', 'Low']);
+
+export const RegionHazardDetailSchema = z.object({
+  type: HazardTypeSchema,
+  probability: ProbabilityLevelSchema,
+  level: RiskLevelSchema,
+  score: z.number().finite(),
+  seasonalMonths: z.string(),
+  historicalEvents: z.number().finite(),
+  lastEvent: z.string().optional(),
+});
+
+export const RegionShelterSummarySchema = z.object({
+  shelter: ShelterSchema,
+  distanceKm: z.number().finite(),
+  occupancyPct: z.number().finite(),
+  availableSpaces: z.number().finite(),
+});
+
+export const ResourceTypeCountSchema = z.object({
+  total: z.number().finite(),
+  available: z.number().finite(),
+});
+
+export const RegionSummarySchema = z.object({
+  id: z.string(),
+  kind: z.enum(['district', 'village', 'zone']),
+  name: z.string(),
+  district: z.string(),
+  state: z.string(),
+  center: z.tuple([z.number().finite(), z.number().finite()]),
+  population: z.number().finite(),
+  areaSqKm: z.number().finite(),
+  densityPerSqKm: z.number().finite(),
+  carryingCapacity: z.number().finite(),
+  capacityStatus: z.enum(['under', 'near', 'over']),
+  riskLevel: RiskLevelSchema,
+  compositeRiskScore: z.number().finite(),
+  isEstimated: z.boolean(),
+  hazards: z.array(RegionHazardDetailSchema),
+  priority: z.object({
+    score: z.number().finite(),
+    stateRank: z.number().finite(),
+    stateTotalDistricts: z.number().finite(),
+    recommendedAction: RecommendedActionSchema,
+    reasons: z.array(z.string()),
+    factors: z.array(PriorityFactorSchema).optional(),
+  }),
+  shelters: z.array(RegionShelterSummarySchema),
+  resources: z.object({
+    vehiclesAndTeams: z.array(ResourceSchema),
+    countsByType: z.object({
+      boat: ResourceTypeCountSchema,
+      helicopter: ResourceTypeCountSchema,
+      bus: ResourceTypeCountSchema,
+      truck: ResourceTypeCountSchema,
+      ambulance: ResourceTypeCountSchema,
+      ndrf_team: ResourceTypeCountSchema,
+    }),
+    hospitalsNearby: z.number().finite(),
+    schoolsCount: z.number().finite(),
+    bridgesCount: z.number().finite(),
+  }),
+  vulnerableCounts: VulnerableCountsSchema.nullable().optional().default(null),
+  zoneId: z.string().optional(),
+  roadsBlocked: z.boolean().optional(),
+  dataSource: z.string().optional(),
+  disclaimer: z.string().optional(),
+  lastUpdated: z.string().optional(),
 });
 
 /**

@@ -2,17 +2,18 @@ import { memo, useMemo } from 'react';
 import L from 'leaflet';
 import { Marker, Popup } from 'react-leaflet';
 import MarkerClusterGroup from 'react-leaflet-cluster';
+import { getResourceModeColor } from '@/config/transportColors';
 import type { Resource, ResourceType } from '@/types';
 import { formatIndianNumber } from '@/utils/format';
 import { MapStatusOverlay } from './MapStatusOverlay';
 
 const RESOURCE_BADGE: Record<ResourceType, { short: string; color: string }> = {
-  boat: { short: 'BOAT', color: '#0284c7' },
-  helicopter: { short: 'HELI', color: '#7c3aed' },
-  bus: { short: 'BUS', color: '#0f766e' },
-  truck: { short: 'TRK', color: '#475569' },
-  ambulance: { short: 'AMB', color: '#dc2626' },
-  ndrf_team: { short: 'NDRF', color: '#ea580c' },
+  boat: { short: 'BOAT', color: getResourceModeColor('boat').darkContrastColor },
+  helicopter: { short: 'HELI', color: getResourceModeColor('helicopter').darkContrastColor },
+  bus: { short: 'BUS', color: getResourceModeColor('bus').darkContrastColor },
+  truck: { short: 'TRK', color: getResourceModeColor('truck').darkContrastColor },
+  ambulance: { short: 'AMB', color: getResourceModeColor('ambulance').darkContrastColor },
+  ndrf_team: { short: 'NDRF', color: getResourceModeColor('ndrf_team').darkContrastColor },
 };
 
 const resourceIconCache = new Map<string, L.DivIcon>();

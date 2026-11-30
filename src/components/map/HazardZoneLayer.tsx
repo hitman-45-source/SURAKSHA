@@ -1,6 +1,6 @@
-import { memo, useMemo } from 'react';
+import { Fragment, memo, useMemo } from 'react';
 import L from 'leaflet';
-import { GeoJSON, Marker, Tooltip } from 'react-leaflet';
+import { CircleMarker, GeoJSON, Marker, Tooltip } from 'react-leaflet';
 import MarkerClusterGroup from 'react-leaflet-cluster';
 import { HAZARDS } from '@/config/hazards';
 import { RISK_LEVELS } from '@/config/riskLevels';
@@ -120,33 +120,48 @@ export const HazardZoneLayer = memo(function HazardZoneLayer({
           const isSevere = zone.riskLevel === 'severe';
 
           return (
-            <GeoJSON
-              key={`${zone.id}-${zone.riskLevel}-${isSelected}`}
-              data={feature}
-              style={() => ({
-                color: isSelected ? '#0f172a' : cfg.color,
-                weight: isSelected ? 4 : isSevere ? 3 : 2,
-                fillColor: cfg.color,
-                fillOpacity: isSevere ? 0.36 : 0.25,
-                className: isSevere ? 'red-zone-pulse' : '',
-              })}
-              eventHandlers={{
-                click: () => onSelectZone?.(zone.id),
-              }}
-            >
-              <Tooltip sticky>
-                <div className="text-xs">
-                  <p className="font-bold">{zone.name}</p>
-                  <p className="text-slate-600">
-                    {zone.district}, {zone.state} · Score: {zone.compositeRiskScore}/100
-                  </p>
-                  <p className="font-medium">
-                    Pop: {formatIndianNumber(zone.population)} · Cap:{' '}
-                    {formatIndianNumber(zone.carryingCapacity)}
-                  </p>
-                </div>
-              </Tooltip>
-            </GeoJSON>
+            <Fragment key={`${zone.id}-${zone.riskLevel}-${isSelected}`}>
+              {isSevere && (
+                <CircleMarker
+                  center={zone.center}
+                  radius={26}
+                  pathOptions={{
+                    color: '#ef4444',
+                    fillColor: '#ef4444',
+                    fillOpacity: 0.04,
+                    weight: 2,
+                    className: 'red-zone-ring-pulse',
+                    interactive: false,
+                  }}
+                />
+              )}
+              <GeoJSON
+                data={feature}
+                style={() => ({
+                  color: isSelected ? '#0f172a' : cfg.color,
+                  weight: isSelected ? 4 : isSevere ? 3 : 2,
+                  fillColor: cfg.color,
+                  fillOpacity: isSevere ? 0.36 : 0.25,
+                  className: isSevere ? 'red-zone-pulse' : '',
+                })}
+                eventHandlers={{
+                  click: () => onSelectZone?.(zone.id),
+                }}
+              >
+                <Tooltip sticky>
+                  <div className="text-xs">
+                    <p className="font-bold">{zone.name}</p>
+                    <p className="text-slate-600">
+                      {zone.district}, {zone.state} · Score: {zone.compositeRiskScore}/100
+                    </p>
+                    <p className="font-medium">
+                      Pop: {formatIndianNumber(zone.population)} · Cap:{' '}
+                      {formatIndianNumber(zone.carryingCapacity)}
+                    </p>
+                  </div>
+                </Tooltip>
+              </GeoJSON>
+            </Fragment>
           );
         })}
 

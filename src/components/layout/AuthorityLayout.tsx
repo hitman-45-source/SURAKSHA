@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   Bell,
   Building2,
   ClipboardCheck,
+  Database,
   FileBarChart2,
   GitBranch,
   ListOrdered,
@@ -28,22 +30,24 @@ import { formatTimeStampIndian } from '@/utils/format';
 import { cn } from '@/lib/utils';
 import type { Alert } from '@/types';
 import { AlertToast } from '@/components/common/AlertToast';
+import { DataSourcesModal } from '@/components/common/DataSourcesModal';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
+import { PageTransition } from '@/components/common/PageTransition';
 import { SurakshaBrand } from '@/components/common/SurakshaBrand';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { GlassAppFrame } from '@/components/layout/GlassShell';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/controls';
 
 const NAV_ITEMS = [
+  { to: '/authority/resources', icon: Truck, labelKey: 'nav.resources' },
+  { to: '/authority/alerts', icon: Bell, labelKey: 'nav.alertsConsole' },
   { to: '/authority', end: true, icon: MapIcon, labelKey: 'nav.commandMap' },
   { to: '/authority/priority', icon: ListOrdered, labelKey: 'nav.priorityList' },
   { to: '/authority/capacity', icon: Building2, labelKey: 'nav.carryingCapacity' },
   { to: '/authority/allocation', icon: GitBranch, labelKey: 'nav.allocation' },
   { to: '/authority/evacuation', icon: RouteIcon, labelKey: 'nav.evacuation' },
   { to: '/authority/simulator', icon: Activity, labelKey: 'nav.simulator' },
-  { to: '/authority/alerts', icon: Bell, labelKey: 'nav.alertsConsole' },
-  { to: '/authority/resources', icon: Truck, labelKey: 'nav.resources' },
   { to: '/authority/rehab', icon: ClipboardCheck, labelKey: 'nav.rehab' },
   { to: '/authority/reports', icon: FileBarChart2, labelKey: 'nav.reports' },
 ];
@@ -52,10 +56,12 @@ export function AuthorityLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
   const officerName = useAppStore((s) => s.officerName);
   const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setRole = useAppStore((s) => s.setRole);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [toastAlert, setToastAlert] = useState<Alert | null>(null);
 
   const { data: alerts } = useAlerts((incoming) => setToastAlert(incoming));
@@ -99,40 +105,72 @@ export function AuthorityLayout() {
             className="flex-1 space-y-1.5 overflow-y-auto px-2.5 py-4"
             aria-label="Authority navigation"
           >
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Tooltip key={item.to}>
-                  <TooltipTrigger asChild>
-                    <NavLink
-                      to={item.to}
-                      end={item.end}
-                      className={({ isActive }) =>
-                        cn(
-                          'relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-all',
-                          isActive
-                            ? 'bg-white/25 text-white ring-1 ring-white/35 shadow-sm'
-                            : 'text-white/75 hover:bg-white/15 hover:text-white',
-                        )
-                      }
-                    >
-                      <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                      <span className="truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100">
-                        {t(item.labelKey)}
-                      </span>
-                      {item.to === '/authority/alerts' && severeCount > 0 && (
-                        <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white shadow">
-                          {severeCount}
-                        </span>
-                      )}
-                    </NavLink>
-                  </TooltipTrigger>
-                  <TooltipContent side="right" className="group-hover/sidebar:hidden">
-                    <span>{t(item.labelKey)}</span>
-                  </TooltipContent>
-                </Tooltip>
-              );
-            })}
+            <LayoutGroup id="authority-desktop-nav">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Tooltip key={item.to}>
+                    <TooltipTrigger asChild>
+                      <NavLink
+                        to={item.to}
+                        end={item.end}
+                        className={({ isActive }) =>
+                          cn(
+                            'group/nav relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                            isActive
+                              ? 'text-white'
+                              : 'text-white/75 hover:bg-white/15 hover:text-white',
+                          )
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            {isActive && (
+                              <motion.span
+                                layoutId="authority-sidebar-active-pill"
+                                transition={
+                                  shouldReduceMotion
+                                    ? { duration: 0 }
+                                    : { type: 'spring', stiffness: 380, damping: 32 }
+                                }
+                                className="absolute inset-0 -z-10 rounded-2xl bg-white/25 ring-1 ring-white/35 shadow-sm"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span className="inline-flex shrink-0 transition-transform duration-150 group-hover/nav:scale-110 motion-reduce:group-hover/nav:scale-100">
+                              <Icon className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                            <span className="truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100">
+                              {t(item.labelKey)}
+                            </span>
+                            {item.to === '/authority/alerts' && severeCount > 0 && (
+                              <motion.span
+                                animate={
+                                  shouldReduceMotion
+                                    ? undefined
+                                    : { scale: [1, 1.12, 1], opacity: [1, 0.85, 1] }
+                                }
+                                transition={{
+                                  duration: 2.2,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                }}
+                                className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1.5 text-[10px] font-bold text-white shadow"
+                              >
+                                {severeCount}
+                              </motion.span>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    </TooltipTrigger>
+                    <TooltipContent side="right" className="group-hover/sidebar:hidden">
+                      <span>{t(item.labelKey)}</span>
+                    </TooltipContent>
+                  </Tooltip>
+                );
+              })}
+            </LayoutGroup>
           </nav>
 
           <div className="border-t border-white/15 p-2.5 text-xs text-white/75">
@@ -171,6 +209,17 @@ export function AuthorityLayout() {
             </Tooltip>
             <button
               type="button"
+              onClick={() => setSourcesOpen(true)}
+              title="Data Sources & Provenance"
+              className="mt-1.5 flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-xs font-medium text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+            >
+              <Database className="h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
+              <span className="truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100">
+                Data Sources
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={handleSwitchPortal}
               title={t('app.switchRole')}
               className="mt-2 flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/15 hover:text-white"
@@ -207,33 +256,65 @@ export function AuthorityLayout() {
                 </button>
               </div>
               <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      end={item.end}
-                      onClick={() => setSidebarOpen(false)}
-                      className={({ isActive }) =>
-                        cn(
-                          'flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-colors',
-                          isActive
-                            ? 'bg-white/25 text-white ring-1 ring-white/30'
-                            : 'text-white/75 hover:bg-white/10 hover:text-white',
-                        )
-                      }
-                    >
-                      <Icon className="h-4 w-4 shrink-0" />
-                      <span className="truncate">{t(item.labelKey)}</span>
-                      {item.to === '/authority/alerts' && severeCount > 0 && (
-                        <span className="ml-auto rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                          {severeCount}
-                        </span>
-                      )}
-                    </NavLink>
-                  );
-                })}
+                <LayoutGroup id="authority-mobile-nav">
+                  {NAV_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        end={item.end}
+                        onClick={() => setSidebarOpen(false)}
+                        className={({ isActive }) =>
+                          cn(
+                            'group/nav relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-colors',
+                            isActive
+                              ? 'text-white'
+                              : 'text-white/75 hover:bg-white/10 hover:text-white',
+                          )
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            {isActive && (
+                              <motion.span
+                                layoutId="authority-mobile-active-pill"
+                                transition={
+                                  shouldReduceMotion
+                                    ? { duration: 0 }
+                                    : { type: 'spring', stiffness: 380, damping: 32 }
+                                }
+                                className="absolute inset-0 -z-10 rounded-2xl bg-white/25 ring-1 ring-white/30"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span className="inline-flex shrink-0 transition-transform duration-150 group-hover/nav:scale-110 motion-reduce:group-hover/nav:scale-100">
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <span className="truncate">{t(item.labelKey)}</span>
+                            {item.to === '/authority/alerts' && severeCount > 0 && (
+                              <motion.span
+                                animate={
+                                  shouldReduceMotion
+                                    ? undefined
+                                    : { scale: [1, 1.12, 1], opacity: [1, 0.85, 1] }
+                                }
+                                transition={{
+                                  duration: 2.2,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                }}
+                                className="ml-auto rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white"
+                              >
+                                {severeCount}
+                              </motion.span>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    );
+                  })}
+                </LayoutGroup>
               </nav>
               <div className="space-y-2 border-t border-white/15 p-3">
                 <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-white/80">
@@ -306,9 +387,17 @@ export function AuthorityLayout() {
               >
                 <Bell className="h-4 w-4" />
                 {severeCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                  <motion.span
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { scale: [1, 1.14, 1], opacity: [1, 0.85, 1] }
+                    }
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white"
+                  >
                     {severeCount}
-                  </span>
+                  </motion.span>
                 )}
               </button>
               <LanguageSwitcher compact />
@@ -319,11 +408,14 @@ export function AuthorityLayout() {
           <OfflineBanner />
 
           <main className="print-only-full flex-1 overflow-x-hidden p-4 lg:p-6">
-            <Outlet />
+            <PageTransition routeKey={location.pathname}>
+              <Outlet />
+            </PageTransition>
           </main>
         </div>
 
         <AlertToast alert={toastAlert} onDismiss={() => setToastAlert(null)} />
+        <DataSourcesModal open={sourcesOpen} onOpenChange={setSourcesOpen} />
       </GlassAppFrame>
     </TooltipProvider>
   );

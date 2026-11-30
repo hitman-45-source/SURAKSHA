@@ -235,3 +235,117 @@ Request body:
 }
 ```
 Response `200 OK`: `{ "id": "REHAB-01", "stage": "temporary_housing", "lastUpdated": "2026-11-30T11:20:00.000Z" }`
+
+---
+
+## 10. India District & Village Drill-Down (`src/services/regionService.ts`)
+
+### `GET /api/regions/districts/:id/summary`
+Endpoint path relative to `VITE_API_BASE_URL`: `GET /regions/districts/:id/summary`
+Full default URL: `GET http://localhost:8000/api/regions/districts/{id}/summary`
+Path parameter:
+- `id`: District identifier (e.g., `DIST-KER-256` or URL-encoded district name)
+
+Response `200 OK`: `RegionSummary`
+```json
+{
+  "id": "DIST-KER-256",
+  "kind": "district",
+  "name": "Wayanad",
+  "district": "Wayanad",
+  "state": "Kerala",
+  "center": [11.685, 76.132],
+  "population": 817420,
+  "areaSqKm": 2131,
+  "densityPerSqKm": 384,
+  "carryingCapacity": 725000,
+  "capacityStatus": "over",
+  "riskLevel": "severe",
+  "compositeRiskScore": 92,
+  "isEstimated": false,
+  "hazards": [
+    {
+      "type": "landslide",
+      "probability": "High",
+      "level": "severe",
+      "score": 94,
+      "seasonalMonths": "Jun–Sep, Oct–Nov",
+      "historicalEvents": 7,
+      "lastEvent": "2024"
+    }
+  ],
+  "priority": {
+    "score": 89,
+    "stateRank": 1,
+    "stateTotalDistricts": 14,
+    "recommendedAction": "evacuate_now",
+    "reasons": ["High composite hazard score (92/100)", "Population exceeds safe carrying capacity"]
+  },
+  "shelters": [
+    {
+      "shelter": { "...Shelter" },
+      "distanceKm": 4.8,
+      "occupancyPct": 22,
+      "availableSpaces": 5050
+    }
+  ],
+  "resources": {
+    "vehiclesAndTeams": [{ "...Resource" }],
+    "countsByType": {
+      "boat": { "total": 2, "available": 2 },
+      "helicopter": { "total": 1, "available": 0 },
+      "bus": { "total": 2, "available": 2 },
+      "truck": { "total": 1, "available": 1 },
+      "ambulance": { "total": 2, "available": 2 },
+      "ndrf_team": { "total": 1, "available": 1 }
+    },
+    "hospitalsNearby": 4,
+    "schoolsCount": 14,
+    "bridgesCount": 6
+  },
+  "vulnerableCounts": {
+    "elderly": 98200,
+    "children": 147100,
+    "disabled": 21200,
+    "pregnant": 14800,
+    "lowIncomeHouseholds": 62400
+  },
+  "zoneId": "Z-KER-01",
+  "roadsBlocked": true
+}
+```
+
+> **Note on Honest Nulls & Estimations (Live Backend)**: In live mode (`VITE_USE_MOCK=false`), fields unavailable from open public datasets (such as `vulnerableCounts`, `vulnerableAtRisk`, `vulnerableCount`, and `peopleCount`/`daysInCamp` on rehabilitation records) are returned as `null`. Derived metrics (OSM shelter capacities at `3.5 m²/person` and `0–100` risk scores) include `isEstimated: true`, `dataSource`, `lastUpdated`, and `disclaimer`.
+
+---
+
+## 11. Real-Data Disasters, Weather, Risk & Provenance Endpoints
+
+### `GET /api/disasters/history` (`?district=&type=&limit=`)
+### `GET /api/disasters/landslides` (`?district=`)
+### `GET /api/disasters/floods` (`?district=`)
+Returns `{ total, count, events: DisasterEvent[] }` with standardized fields:
+`id, district, state, disaster_type, event_date, latitude, longitude, severity, rainfall_mm, affected_area, source, source_url, data_timestamp, confidence, metadata`.
+
+### `GET /api/weather/current` (`?district=`)
+### `GET /api/weather/forecast` (`?district=`)
+### `GET /api/weather/rainfall` (`?district=`)
+Returns live Open-Meteo current conditions, 24h / 48h / 72h accumulated rainfall, 7-day forecast, and NASA POWER 30-day trailing rainfall history.
+
+### `GET /api/risk/district` (`?district=`)
+### `GET /api/risk/map` (`?district=`)
+Returns district risk scores (`0–100`, `Low`/`Moderate`/`High`/`Critical`), factor breakdown, and GeoJSON `FeatureCollection` of sub-district settlements/grid cells with `"Estimated risk, not a validated prediction"`.
+
+### `GET /api/dashboard/summary` (`?district=`)
+Returns aggregated live counts for districts, population, carrying capacity, shelters, historical events, resources, and alerts.
+
+### `GET /api/sources`
+Returns `DataSourceItem[]` listing every public dataset, organization, licence, record count, `lastUpdated`, `isLive`, and `isEstimated`.
+
+### `GET /api/regions/villages/:id/summary`
+Endpoint path relative to `VITE_API_BASE_URL`: `GET /regions/villages/:id/summary`
+Full default URL: `GET http://localhost:8000/api/regions/villages/{id}/summary`
+Path parameter:
+- `id`: Village / habitation identifier (e.g., `HAB-001`)
+
+Response `200 OK`: `RegionSummary` (same shape as district summary with `kind: "village"` scoped to the settlement).

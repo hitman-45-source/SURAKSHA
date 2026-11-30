@@ -6,3 +6,13 @@ dev-dist
 
 .env
 tsconfig.tsbuildinfo
+
+# SURAKSHA Backend (ignored env, venv, caches, sqlite DB, raw downloads)
+backend/.env
+backend/.venv/
+backend/data/raw/
+backend/*.db
+backend/*.sqlite*
+**/__pycache__/
+*.pyc
+

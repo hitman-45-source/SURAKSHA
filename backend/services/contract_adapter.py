@@ -1,0 +1,517 @@
+from datetime import datetime, timedelta, timezone
+from typing import Any
+
+from sqlalchemy.orm import Session
+
+from app.models import (
+    Alert,
+    DataSourceMeta,
+    DisasterEvent,
+    District,
+    HabitationCell,
+    RehabilitationRecord,
+    Resource,
+    Shelter,
+    WeatherObservation,
+)
+from pipeline.constants import DISTRICT_BY_ID
+from pipeline.http_utils import haversine_km
+from risk.scorer import RISK_DISCLAIMER, score_to_category
+
+_RESOURCE_TYPE_MAP: dict[str, tuple[str, int, float]] = {
+    "rescue_boat": ("boat", 28, 22.0),
+    "helicopter": ("helicopter", 18, 185.0),
+    "ambulance": ("ambulance", 6, 45.0),
+    "hospital_bed": ("ambulance", 12, 40.0),
+    "fire_truck": ("truck", 20, 35.0),
+    "sdrf_team": ("ndrf_team", 35, 40.0),
+    "bus": ("bus", 45, 32.0),
+}
+
+_SHELTER_TYPE_MAP: dict[str, str] = {
+    "school": "school",
+    "community_hall": "community_hall",
+    "flood_shelter": "relief_camp",
+    "relief_camp": "relief_camp",
+    "stadium": "stadium",
+    "hospital": "hospital",
+}
+
+
+def _district_to_zone(
+    d: District,
+    events: list[DisasterEvent],
+    weather: WeatherObservation | None,
+) -> dict[str, Any]:
+    meta = d.metadata_json or {}
+    spec = DISTRICT_BY_ID.get(d.id)
+    hazards_list: list[dict[str, Any]] = []
+
+    for hz_type in d.primary_hazards_json or ["flood"]:
+        matching_evs = [e for e in events if e.disaster_type == hz_type]
+        last_ev_str = None
+        for ev in sorted(
+            [e for e in matching_evs if e.event_date],
+            key=lambda x: x.event_date or "",
+            reverse=True,
+        ):
+            last_ev_str = str(ev.event_date)[:4]
+            break
+
+        base_score = float(d.risk_score or 50.0)
+        if hz_type == "landslide" and spec and spec.landslide_atlas_rank is not None:
+            hz_score = min(100, int(round(base_score + (10 if spec.landslide_atlas_rank <= 15 else 5))))
+        elif hz_type == "flood":
+            hz_score = min(100, int(round(base_score + (6 if len(matching_evs) >= 5 else 0))))
+        else:
+            hz_score = int(round(base_score))
+
+        _, hz_level = score_to_category(hz_score)
+        hazards_list.append(
+            {
+                "type": hz_type,
+                "score": hz_score,
+                "level": hz_level,
+                "historicalEvents": len(matching_evs),
+                "lastEvent": last_ev_str,
+            }
+        )
+
+    factors = []
+    key_map = {
+        "rainfall": "hazard",
+        "historical": "hazard",
+        "slope": "infrastructure",
+        "river": "capacityGap",
+        "density": "density",
+    }
+    for f in d.risk_factors_json or []:
+        factors.append(
+            {
+                "key": key_map.get(str(f.get("key", "")), "hazard"),
+                "label": f.get("label", "Risk Factor"),
+                "weight": float(f.get("weight", 0.2)),
+                "score": float(f.get("score", 0.0)),
+                "contribution": float(f.get("contribution", 0.0)),
+            }
+        )
+
+    infra = d.infrastructure_json if isinstance(d.infrastructure_json, dict) else None
+    infra_clean = (
+        {
+            "hospitals": int(infra.get("hospitals", 0)),
+            "schools": int(infra.get("schools", 0)),
+            "roadsKm": float(infra.get("roadsKm", 0.0)),
+            "bridges": int(infra.get("bridges", 0)),
+            "powerStations": int(infra.get("powerStations", 0)),
+        }
+        if infra
+        else None
+    )
+
+    return {
+        "id": d.id,
+        "name": f"{d.name} District",
+        "district": d.name,
+        "state": d.state,
+        "region": d.region,
+        "center": [d.centroid_lat, d.centroid_lng],
+        "geometry": d.geometry_json,
+        "hazards": hazards_list,
+        "compositeRiskScore": int(round(d.risk_score or 0)),
+        "riskLevel": d.risk_level or "moderate",
+        "population": d.population or 0,
+        "areaSqKm": d.area_sq_km or 0.0,
+        "densityPerSqKm": round(d.density_per_sq_km or 0.0, 1),
+        "vulnerableCounts": None,  # Unavailable in public open datasets -> honest null
+        "infrastructure": infra_clean,
+        "carryingCapacity": d.carrying_capacity or 0,
+        "capacityStatus": d.capacity_status or "under",
+        "priorityRank": d.priority_rank or 1,
+        "priorityScore": d.priority_score,
+        "priorityFactors": factors,
+        "recommendedAction": d.recommended_action or "monitor",
+        "roadsBlocked": False,
+        "rain24hMm": d.rain_24h_mm,
+        "rain48hMm": d.rain_48h_mm,
+        "rain72hMm": d.rain_72h_mm,
+        "elevationMeanM": d.elevation_mean_m,
+        "slopeMeanDeg": d.slope_mean_deg,
+        "dataSource": "DataMeet + WorldPop 2020 + Open-Meteo + IITD IFI v3 + NASA COOLR + OSM",
+        "disclaimer": RISK_DISCLAIMER,
+        "isEstimated": True,
+        "lastUpdated": weather.fetched_at if weather else d.data_timestamp,
+        "landslideAtlasRank": meta.get("landslideAtlasRank"),
+    }
+
+
+def list_zones_contract(
+    db: Session,
+    *,
+    hazards: str | None = None,
+    risk_level: str | None = None,
+    state: str | None = None,
+    district: str | None = None,
+    search: str | None = None,
+) -> list[dict[str, Any]]:
+    districts = db.query(District).order_by(District.priority_rank.asc()).all()
+    all_events = db.query(DisasterEvent).all()
+    weathers = {w.district_id: w for w in db.query(WeatherObservation).all()}
+
+    events_by_dist: dict[str, list[DisasterEvent]] = {}
+    for ev in all_events:
+        events_by_dist.setdefault(ev.district.lower(), []).append(ev)
+
+    zones = [
+        _district_to_zone(d, events_by_dist.get(d.name.lower(), []), weathers.get(d.id))
+        for d in districts
+    ]
+
+    if hazards:
+        wanted = {h.strip().lower() for h in hazards.split(",") if h.strip()}
+        zones = [z for z in zones if any(hz["type"] in wanted for hz in z["hazards"])]
+    if risk_level:
+        wanted_rl = {r.strip().lower() for r in risk_level.split(",") if r.strip()}
+        zones = [z for z in zones if z["riskLevel"] in wanted_rl]
+    if state:
+        zones = [z for z in zones if z["state"].lower() == state.strip().lower()]
+    if district:
+        zones = [z for z in zones if z["district"].lower() == district.strip().lower()]
+    if search:
+        q = search.strip().lower()
+        zones = [
+            z
+            for z in zones
+            if q in z["name"].lower() or q in z["district"].lower() or q in z["state"].lower()
+        ]
+    return zones
+
+
+def cell_to_habitation_contract(c: HabitationCell) -> dict[str, Any]:
+    return {
+        "id": c.id,
+        "zoneId": c.district_id,
+        "name": c.name,
+        "lat": c.latitude,
+        "lng": c.longitude,
+        "population": c.population or 0,
+        "households": c.households or 0,
+        "vulnerableCounts": None,
+        "elevationM": c.elevation_m,
+        "slopeDeg": c.slope_deg,
+        "riverDistanceKm": c.river_distance_km,
+        "riskScore": c.risk_score,
+        "riskLevel": c.risk_level,
+        "source": c.source,
+    }
+
+
+def shelter_to_contract(s: Shelter) -> dict[str, Any]:
+    allowed_facilities = {
+        "water",
+        "food",
+        "medical",
+        "power",
+        "sanitation",
+        "women_safe_space",
+        "pet_area",
+        "wheelchair_access",
+    }
+    facs = [f for f in (s.facilities_json or ["water"]) if f in allowed_facilities] or ["water"]
+    return {
+        "id": s.id,
+        "name": s.name,
+        "type": _SHELTER_TYPE_MAP.get(s.type, "relief_camp"),
+        "district": s.district,
+        "state": s.state,
+        "lat": s.latitude,
+        "lng": s.longitude,
+        "capacity": s.capacity,
+        "currentOccupancy": s.current_occupancy,
+        "isSafeFrom": s.is_safe_from_json or ["flood", "landslide"],
+        "accessibleBy": s.accessible_by_json or ["land"],
+        "facilities": facs,
+        "contact": s.contact_phone or "1077 (DDMA Control Room)",
+        "status": s.status if s.status in ("open", "full", "closed") else "open",
+        "capacityIsEstimated": s.capacity_is_estimated,
+        "footprintSqm": s.footprint_sqm,
+        "elevationM": s.elevation_m,
+        "source": s.source,
+    }
+
+
+def nearest_shelter_to_contract(s: Shelter, dist_km: float) -> dict[str, Any]:
+    available_spaces = max(0, s.capacity - s.current_occupancy)
+    eta_minutes = max(5, int(round((dist_km / 30.0) * 60.0 + 5)))
+    return {
+        "shelter": shelter_to_contract(s),
+        "distanceKm": round(dist_km, 2),
+        "etaMinutes": eta_minutes,
+        "availableSpaces": available_spaces,
+    }
+
+
+def alert_to_contract(a: Alert) -> dict[str, Any]:
+    try:
+        issued_dt = datetime.fromisoformat(a.issued_at.replace("Z", "+00:00"))
+    except ValueError:
+        issued_dt = datetime.now(timezone.utc)
+    valid_until = (issued_dt + timedelta(hours=12)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    src = "IMD" if "weather" in a.source.lower() or "open-meteo" in a.source.lower() else "Local"
+    return {
+        "id": a.id,
+        "hazard": a.hazard_type if a.hazard_type in ("flood", "landslide", "earthquake", "cyclone", "forest_fire", "heatwave", "tsunami") else "flood",
+        "severity": a.severity if a.severity in ("low", "moderate", "high", "severe") else "moderate",
+        "title": a.title,
+        "message": a.message,
+        "affectedZoneIds": [a.zone_id],
+        "issuedAt": a.issued_at,
+        "validUntil": valid_until,
+        "source": src,
+        "instructions": [
+            "Monitor local DDMA/IMD rainfall bulletins.",
+            "Identify nearest open shelter and avoid steep slopes or flooded riverbanks.",
+        ],
+        "channels": ["app_push", "sms"],
+    }
+
+
+def resource_to_contract(r: Resource) -> dict[str, Any]:
+    mapped_type, default_cap, speed_kmph = _RESOURCE_TYPE_MAP.get(r.type, ("truck", 20, 35.0))
+    return {
+        "id": r.id,
+        "name": r.name,
+        "type": mapped_type,
+        "district": r.district,
+        "capacity": r.capacity or default_cap,
+        "baseLat": r.latitude,
+        "baseLng": r.longitude,
+        "available": r.available,
+        "speedKmph": speed_kmph,
+        "assignedZoneId": r.assigned_zone_id,
+    }
+
+
+def rehab_to_contract(r: RehabilitationRecord) -> dict[str, Any]:
+    stage_map = {
+        "assessment": "evacuated",
+        "site_selected": "in_camp",
+        "in_progress": "temporary_housing",
+        "completed": "permanent_rehabilitation",
+    }
+    stage = stage_map.get(r.stage, r.stage if r.stage in ("evacuated", "in_camp", "temporary_housing", "permanent_rehabilitation") else "in_camp")
+    return {
+        "id": r.id,
+        "communityName": r.zone_name,
+        "zoneId": r.zone_id,
+        "district": r.district,
+        "state": r.state,
+        "peopleCount": None,
+        "shelterId": f"ddma-{r.zone_id}",
+        "shelterName": r.relocation_site or f"{r.district} District Relief Center",
+        "stage": stage,
+        "daysInCamp": None,
+        "needs": ["food", "water", "medical"],
+        "missingPersonsCount": None,
+        "lastUpdated": r.last_updated,
+    }
+
+
+def build_region_summary(
+    db: Session,
+    *,
+    kind: str,
+    region_id: str,
+) -> dict[str, Any] | None:
+    if kind == "district":
+        norm = region_id.strip().lower()
+        d = db.get(District, region_id)
+        if not d:
+            d = db.query(District).filter(District.name.ilike(region_id)).first()
+        if not d:
+            if "kodagu" in norm or "577" in norm:
+                d = db.get(District, "ka-kodagu")
+            elif "kolhapur" in norm or "530" in norm:
+                d = db.get(District, "mh-kolhapur")
+            elif "wayanad" in norm or "589" in norm:
+                d = db.get(District, "kl-wayanad")
+            elif "rudraprayag" in norm or "572" in norm:
+                d = db.get(District, "uk-rudraprayag")
+            elif "utt" in norm:
+                d = db.get(District, "uk-rudraprayag")
+            elif "mah" in norm:
+                d = db.get(District, "mh-kolhapur")
+            elif "kar" in norm:
+                d = db.get(District, "ka-kodagu")
+            elif "ker" in norm:
+                d = db.get(District, "kl-wayanad")
+        if not d:
+            return None
+        events = db.query(DisasterEvent).filter(DisasterEvent.district == d.name).all()
+        weather = db.get(WeatherObservation, d.id)
+        zone = _district_to_zone(d, events, weather)
+        shelters = db.query(Shelter).filter(Shelter.district == d.name).all()
+        resources = db.query(Resource).filter(Resource.district == d.name).all()
+        center_lat, center_lng = d.centroid_lat, d.centroid_lng
+        title = d.name
+        pop = d.population or 0
+        area_sq_km = d.area_sq_km or 0.0
+        density = round(d.density_per_sq_km or 0.0, 1)
+        safe_cap = d.carrying_capacity or 0
+        cap_status = d.capacity_status or "under"
+        risk_score = zone["compositeRiskScore"]
+        risk_level = zone["riskLevel"]
+        rank = d.priority_rank or 1
+        rec_action = d.recommended_action or "monitor"
+        factors = zone["priorityFactors"]
+        infra = d.infrastructure_json or {}
+    else:
+        cell = db.get(HabitationCell, region_id)
+        if not cell:
+            cell = db.query(HabitationCell).filter(HabitationCell.name.ilike(region_id)).first()
+        if not cell:
+            return None
+        d = db.get(District, cell.district_id)
+        if not d:
+            return None
+        events = db.query(DisasterEvent).filter(DisasterEvent.district == d.name).all()
+        weather = db.get(WeatherObservation, d.id)
+        zone = _district_to_zone(d, events, weather)
+        shelters = db.query(Shelter).filter(Shelter.district == d.name).all()
+        resources = db.query(Resource).filter(Resource.district == d.name).all()
+        center_lat, center_lng = cell.latitude, cell.longitude
+        title = cell.name
+        pop = cell.population or 0
+        area_sq_km = 1.0
+        density = round(cell.density_per_sq_km or 0.0, 1)
+        safe_cap = max(sum(s.capacity for s in shelters[:3]), int(round(pop * 0.6)))
+        cap_status = "over" if pop > safe_cap else "near" if pop >= safe_cap * 0.85 else "under"
+        risk_score = int(round(cell.risk_score or zone["compositeRiskScore"]))
+        risk_level = cell.risk_level or zone["riskLevel"]
+        rank = d.priority_rank or 1
+        rec_action = "evacuate_now" if risk_score >= 80 else "temporary_relocation" if risk_score >= 65 else "prepare" if risk_score >= 40 else "monitor"
+        factors = zone["priorityFactors"]
+        infra = d.infrastructure_json or {}
+
+    spec = DISTRICT_BY_ID.get(d.id)
+    seasonal_str = ", ".join(spec.seasonal_months) if spec else "Jun–Sep"
+    hazards_detail = []
+    for hz in zone["hazards"]:
+        sc = hz["score"]
+        prob = "High" if sc >= 65 else "Medium" if sc >= 40 else "Low"
+        hazards_detail.append(
+            {
+                "type": hz["type"],
+                "probability": prob,
+                "level": hz["level"],
+                "score": sc,
+                "seasonalMonths": seasonal_str,
+                "historicalEvents": hz["historicalEvents"],
+                "lastEvent": hz.get("lastEvent"),
+            }
+        )
+
+    nearest_shelters = sorted(
+        shelters,
+        key=lambda s: haversine_km(center_lat, center_lng, s.latitude, s.longitude),
+    )[:6]
+    shelter_summaries = [
+        {
+            "shelter": shelter_to_contract(s),
+            "distanceKm": round(haversine_km(center_lat, center_lng, s.latitude, s.longitude), 2),
+            "occupancyPct": int(round((s.current_occupancy / max(1, s.capacity)) * 100)),
+            "availableSpaces": max(0, s.capacity - s.current_occupancy),
+        }
+        for s in nearest_shelters
+    ]
+
+    mapped_res = [resource_to_contract(r) for r in resources]
+    counts_by_type = {
+        rt: {
+            "total": sum(1 for m in mapped_res if m["type"] == rt),
+            "available": sum(1 for m in mapped_res if m["type"] == rt and m["available"]),
+        }
+        for rt in ("boat", "helicopter", "bus", "truck", "ambulance", "ndrf_team")
+    }
+
+    reasons = [
+        f"{f['label']} (+{f['contribution']})"
+        for f in sorted(factors, key=lambda x: x["contribution"], reverse=True)[:3]
+    ]
+
+    return {
+        "kind": kind if kind in ("district", "village") else "district",
+        "id": region_id,
+        "name": title,
+        "district": d.name,
+        "state": d.state,
+        "center": [center_lat, center_lng],
+        "population": pop,
+        "areaSqKm": area_sq_km,
+        "densityPerSqKm": density,
+        "carryingCapacity": safe_cap,
+        "capacityStatus": cap_status,
+        "compositeRiskScore": risk_score,
+        "riskLevel": risk_level,
+        "isEstimated": True,
+        "hazards": hazards_detail,
+        "priority": {
+            "score": round(float(d.priority_score or risk_score), 1),
+            "stateRank": rank,
+            "stateTotalDistricts": 1,
+            "recommendedAction": rec_action,
+            "reasons": reasons,
+            "factors": factors,
+        },
+        "shelters": shelter_summaries,
+        "resources": {
+            "vehiclesAndTeams": mapped_res[:25],
+            "countsByType": counts_by_type,
+            "hospitalsNearby": int(infra.get("hospitals", 0)) if isinstance(infra, dict) else 0,
+            "schoolsCount": int(infra.get("schools", 0)) if isinstance(infra, dict) else 0,
+            "bridgesCount": int(infra.get("bridges", 0)) if isinstance(infra, dict) else 0,
+        },
+        "vulnerableCounts": None,
+        "zoneId": d.id,
+        "roadsBlocked": False,
+        "dataSource": "WorldPop + Open-Meteo + OSM Overpass + IITD IFI v3 + NASA COOLR",
+        "disclaimer": RISK_DISCLAIMER,
+        "lastUpdated": weather.fetched_at if weather else d.data_timestamp,
+    }
+
+
+def disaster_event_to_dict(ev: DisasterEvent) -> dict[str, Any]:
+    return {
+        "id": ev.id,
+        "district": ev.district,
+        "state": ev.state,
+        "disaster_type": ev.disaster_type,
+        "event_date": ev.event_date,
+        "latitude": ev.latitude,
+        "longitude": ev.longitude,
+        "severity": ev.severity,
+        "rainfall_mm": ev.rainfall_mm,
+        "affected_area": ev.affected_area,
+        "source": ev.source,
+        "source_url": ev.source_url,
+        "data_timestamp": ev.data_timestamp,
+        "confidence": ev.confidence,
+        "metadata": ev.metadata_json,
+    }
+
+
+def data_source_to_dict(src: DataSourceMeta) -> dict[str, Any]:
+    return {
+        "id": src.id,
+        "name": src.name,
+        "category": src.category,
+        "sourceOrg": src.source_org,
+        "sourceUrl": src.source_url,
+        "licence": src.licence,
+        "status": src.status,
+        "recordCount": src.record_count,
+        "lastUpdated": src.last_updated,
+        "coverageNotes": src.coverage_notes,
+        "isLive": src.is_live,
+        "isEstimated": src.is_estimated,
+    }

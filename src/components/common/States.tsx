@@ -48,15 +48,25 @@ export function ErrorState({ message, onRetry }: { message?: string; onRetry?: (
 export function Loader({ rows = 4, label }: { rows?: number; label?: string }) {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3 p-4" aria-busy="true" aria-label={label ?? t('app.loading')}>
+    <div className="space-y-4 p-2" aria-busy="true" aria-label={label ?? t('app.loading')}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Skeleton className="h-24 w-full rounded-3xl" />
-        <Skeleton className="h-24 w-full rounded-3xl" />
-        <Skeleton className="h-24 w-full rounded-3xl" />
+        {Array.from({ length: 3 }).map((_, idx) => (
+          <div
+            key={idx}
+            className="space-y-2.5 rounded-3xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl shadow-[0_10px_36px_rgba(0,0,0,0.28)] dark:border-white/15 dark:bg-slate-950/45"
+          >
+            <Skeleton className="h-3 w-24 rounded-full" />
+            <Skeleton className="h-8 w-32 rounded-xl" />
+            <Skeleton className="h-3 w-40 rounded-full" />
+          </div>
+        ))}
       </div>
-      {Array.from({ length: rows }).map((_, i) => (
-        <Skeleton key={i} className="h-12 w-full rounded-2xl" />
-      ))}
+      <div className="space-y-2.5 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl shadow-[0_10px_36px_rgba(0,0,0,0.28)] dark:border-white/15 dark:bg-slate-950/45">
+        <Skeleton className="h-4 w-48 rounded-full" />
+        {Array.from({ length: rows }).map((_, i) => (
+          <Skeleton key={i} className="h-11 w-full rounded-2xl" />
+        ))}
+      </div>
     </div>
   );
 }

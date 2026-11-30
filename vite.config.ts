@@ -48,13 +48,24 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/api\/(shelters|alerts|zones).*/i,
+            urlPattern: /\/api\/(shelters|alerts|zones|regions).*/i,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'suraksha-api-cache',
               expiration: {
                 maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24,
+              },
+            },
+          },
+          {
+            urlPattern: /\/geo\/.*\.geojson$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'suraksha-geo-cache',
+              expiration: {
+                maxEntries: 10,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },
           },

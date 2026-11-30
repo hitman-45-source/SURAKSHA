@@ -1278,5 +1278,325 @@
       "pregnant": 43,
       "lowIncomeHouseholds": 214
     }
+  },
+  {
+    "id": "HAB-081",
+    "name": "Thirunelli Forest Settlement",
+    "zoneId": "Z-KER-03",
+    "lat": 11.9112,
+    "lng": 75.9964,
+    "population": 1180,
+    "households": 285,
+    "vulnerableCounts": {
+      "elderly": 142,
+      "children": 215,
+      "disabled": 28,
+      "pregnant": 19,
+      "lowIncomeHouseholds": 164
+    }
+  },
+  {
+    "id": "HAB-082",
+    "name": "Panamaram Kabini Ferry Ward",
+    "zoneId": "Z-KER-03",
+    "lat": 11.7385,
+    "lng": 76.0732,
+    "population": 1460,
+    "households": 348,
+    "vulnerableCounts": {
+      "elderly": 168,
+      "children": 264,
+      "disabled": 31,
+      "pregnant": 24,
+      "lowIncomeHouseholds": 190
+    }
+  },
+  {
+    "id": "HAB-083",
+    "name": "Pulpally Agrarian Cluster",
+    "zoneId": "Z-KER-05",
+    "lat": 11.7918,
+    "lng": 76.1654,
+    "population": 1320,
+    "households": 318,
+    "vulnerableCounts": {
+      "elderly": 149,
+      "children": 230,
+      "disabled": 26,
+      "pregnant": 18,
+      "lowIncomeHouseholds": 152
+    }
+  },
+  {
+    "id": "HAB-084",
+    "name": "Ambalavayal Valley Hamlet",
+    "zoneId": "Z-KER-04",
+    "lat": 11.6194,
+    "lng": 76.2128,
+    "population": 1250,
+    "households": 296,
+    "vulnerableCounts": {
+      "elderly": 136,
+      "children": 218,
+      "disabled": 22,
+      "pregnant": 17,
+      "lowIncomeHouseholds": 140
+    }
+  },
+  {
+    "id": "HAB-085",
+    "name": "Sissiborgaon Embankment Village",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.5268,
+    "lng": 94.6412,
+    "population": 720,
+    "households": 168,
+    "vulnerableCounts": {
+      "elderly": 74,
+      "children": 148,
+      "disabled": 16,
+      "pregnant": 14,
+      "lowIncomeHouseholds": 112
+    }
+  },
+  {
+    "id": "HAB-086",
+    "name": "Gogamukh Subansiri Char",
+    "zoneId": "Z-ASM-01",
+    "lat": 27.4284,
+    "lng": 94.3162,
+    "population": 680,
+    "households": 156,
+    "vulnerableCounts": {
+      "elderly": 69,
+      "children": 142,
+      "disabled": 15,
+      "pregnant": 13,
+      "lowIncomeHouseholds": 105
+    }
+  },
+  {
+    "id": "HAB-087",
+    "name": "Kamalabari Satra Cluster",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.9425,
+    "lng": 94.1618,
+    "population": 740,
+    "households": 172,
+    "vulnerableCounts": {
+      "elderly": 82,
+      "children": 136,
+      "disabled": 18,
+      "pregnant": 12,
+      "lowIncomeHouseholds": 98
+    }
+  },
+  {
+    "id": "HAB-088",
+    "name": "Garmur Brahmaputra Ghat",
+    "zoneId": "Z-ASM-02",
+    "lat": 26.9762,
+    "lng": 94.2345,
+    "population": 690,
+    "households": 160,
+    "vulnerableCounts": {
+      "elderly": 76,
+      "children": 129,
+      "disabled": 14,
+      "pregnant": 11,
+      "lowIncomeHouseholds": 94
+    }
+  },
+  {
+    "id": "HAB-089",
+    "name": "Satapada Lagoon Fishing Village",
+    "zoneId": "Z-ODI-03",
+    "lat": 19.6714,
+    "lng": 85.4426,
+    "population": 760,
+    "households": 182,
+    "vulnerableCounts": {
+      "elderly": 86,
+      "children": 152,
+      "disabled": 19,
+      "pregnant": 15,
+      "lowIncomeHouseholds": 128
+    }
+  },
+  {
+    "id": "HAB-090",
+    "name": "Brahmagiri Coastal Palli",
+    "zoneId": "Z-ODI-03",
+    "lat": 19.7912,
+    "lng": 85.6438,
+    "population": 690,
+    "households": 164,
+    "vulnerableCounts": {
+      "elderly": 78,
+      "children": 138,
+      "disabled": 16,
+      "pregnant": 13,
+      "lowIncomeHouseholds": 110
+    }
+  },
+  {
+    "id": "HAB-091",
+    "name": "Sakhigopal Coconut Belt",
+    "zoneId": "Z-ODI-01",
+    "lat": 19.9514,
+    "lng": 85.8142,
+    "population": 710,
+    "households": 170,
+    "vulnerableCounts": {
+      "elderly": 81,
+      "children": 141,
+      "disabled": 17,
+      "pregnant": 12,
+      "lowIncomeHouseholds": 102
+    }
+  },
+  {
+    "id": "HAB-092",
+    "name": "Pipili Artisan Ward",
+    "zoneId": "Z-ODI-02",
+    "lat": 20.1118,
+    "lng": 85.8326,
+    "population": 680,
+    "households": 162,
+    "vulnerableCounts": {
+      "elderly": 74,
+      "children": 132,
+      "disabled": 14,
+      "pregnant": 11,
+      "lowIncomeHouseholds": 96
+    }
+  },
+  {
+    "id": "HAB-093",
+    "name": "Tapovan Thermal Spring Hamlet",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.4936,
+    "lng": 79.6278,
+    "population": 640,
+    "households": 158,
+    "vulnerableCounts": {
+      "elderly": 79,
+      "children": 118,
+      "disabled": 16,
+      "pregnant": 10,
+      "lowIncomeHouseholds": 88
+    }
+  },
+  {
+    "id": "HAB-094",
+    "name": "Marwari Lower Slope Ward",
+    "zoneId": "Z-UKH-01",
+    "lat": 30.5682,
+    "lng": 79.5468,
+    "population": 590,
+    "households": 145,
+    "vulnerableCounts": {
+      "elderly": 71,
+      "children": 108,
+      "disabled": 15,
+      "pregnant": 9,
+      "lowIncomeHouseholds": 79
+    }
+  },
+  {
+    "id": "HAB-095",
+    "name": "Pipalkoti Ridge Settlement",
+    "zoneId": "Z-UKH-02",
+    "lat": 30.4318,
+    "lng": 79.4284,
+    "population": 720,
+    "households": 176,
+    "vulnerableCounts": {
+      "elderly": 88,
+      "children": 131,
+      "disabled": 19,
+      "pregnant": 12,
+      "lowIncomeHouseholds": 94
+    }
+  },
+  {
+    "id": "HAB-096",
+    "name": "Gopeshwar Mandir Terrace",
+    "zoneId": "Z-UKH-02",
+    "lat": 30.4124,
+    "lng": 79.3196,
+    "population": 760,
+    "households": 184,
+    "vulnerableCounts": {
+      "elderly": 92,
+      "children": 139,
+      "disabled": 21,
+      "pregnant": 13,
+      "lowIncomeHouseholds": 98
+    }
+  },
+  {
+    "id": "HAB-097",
+    "name": "Somwarpet Coffee Estate Ward",
+    "zoneId": "Z-KAR-05",
+    "lat": 12.5964,
+    "lng": 75.8492,
+    "population": 1140,
+    "households": 274,
+    "vulnerableCounts": {
+      "elderly": 134,
+      "children": 198,
+      "disabled": 25,
+      "pregnant": 16,
+      "lowIncomeHouseholds": 142
+    }
+  },
+  {
+    "id": "HAB-098",
+    "name": "Suntikoppa Ridge Colony",
+    "zoneId": "Z-KAR-05",
+    "lat": 12.4638,
+    "lng": 75.8342,
+    "population": 1080,
+    "households": 258,
+    "vulnerableCounts": {
+      "elderly": 124,
+      "children": 186,
+      "disabled": 23,
+      "pregnant": 15,
+      "lowIncomeHouseholds": 136
+    }
+  },
+  {
+    "id": "HAB-099",
+    "name": "Napoklu Cauvery Basin",
+    "zoneId": "Z-KAR-03",
+    "lat": 12.3136,
+    "lng": 75.6914,
+    "population": 1260,
+    "households": 302,
+    "vulnerableCounts": {
+      "elderly": 148,
+      "children": 221,
+      "disabled": 28,
+      "pregnant": 19,
+      "lowIncomeHouseholds": 158
+    }
+  },
+  {
+    "id": "HAB-100",
+    "name": "Siddapura Estate Cluster",
+    "zoneId": "Z-KAR-03",
+    "lat": 12.2954,
+    "lng": 75.8758,
+    "population": 1190,
+    "households": 284,
+    "vulnerableCounts": {
+      "elderly": 139,
+      "children": 204,
+      "disabled": 24,
+      "pregnant": 18,
+      "lowIncomeHouseholds": 146
+    }
   }
 ]

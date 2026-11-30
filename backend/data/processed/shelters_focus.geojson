@@ -1,0 +1,3991 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-92384882",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-92384882",
+        "name": "Field Marshall K. M. Cariappa College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 40000,
+        "capacityIsEstimated": true,
+        "footprintSqm": 140000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.725113,
+          12.432176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1378701483",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1378701483",
+        "name": "Kodagu Institute of Medical Sciences",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 40000,
+        "capacityIsEstimated": true,
+        "footprintSqm": 140000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.73837,
+          12.442262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-488381759",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-488381759",
+        "name": "Javahar Navodaya Vidyalaya",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 17143,
+        "capacityIsEstimated": true,
+        "footprintSqm": 60000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.707169,
+          12.454682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-253642958",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-253642958",
+        "name": "St. Anne's College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.802117,
+          12.199747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-92384950",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-92384950",
+        "name": "Government Junior College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 11429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 40000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.741498,
+          12.425193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-342276955",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-342276955",
+        "name": "High School, Ammatti",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.851344,
+          12.241817
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-342276956",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-342276956",
+        "name": "Kodava Samaja, Ammatti",
+        "type": "community_hall",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.854711,
+          12.240224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1160647913",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1160647913",
+        "name": "Rotary Club",
+        "type": "community_hall",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.748671,
+          12.414934
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-8196805342",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-8196805342",
+        "name": "Government Pre University College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.949536,
+          12.493903
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-8196805567",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-8196805567",
+        "name": "Government Junior College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.952767,
+          12.45973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-8196805610",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-8196805610",
+        "name": "Government Polytechnic Kushalanagar",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.942037,
+          12.451249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-8196805615",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-8196805615",
+        "name": "Government Engineering College",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.940958,
+          12.448861
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1053230051",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1053230051",
+        "name": "Vokkaliga Samudaya Bhavana",
+        "type": "community_hall",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.845777,
+          12.601207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-3925814275",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-3925814275",
+        "name": "Goverment Higher Primary School, Arekadu",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.833546,
+          12.327858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-4447861490",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-4447861490",
+        "name": "General Thimmayya School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.742314,
+          12.421071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-6630526717",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-6630526717",
+        "name": "St. Anne's Convent School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.874498,
+          12.292721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-376194789",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-376194789",
+        "name": "Yavakapady Government School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.640936,
+          12.234621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-963325743",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-963325743",
+        "name": "St.George Upper Primary School Kacherikadavu",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.740718,
+          12.076785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1227720152",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1227720152",
+        "name": "Nusrathul Islam Madrasa",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.649261,
+          12.318971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-158669914",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-158669914",
+        "name": "Mahatma Phule Agriculture College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 157143,
+        "capacityIsEstimated": true,
+        "footprintSqm": 550000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.263411,
+          16.686203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-158811074",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-158811074",
+        "name": "Rajaram College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 80000,
+        "capacityIsEstimated": true,
+        "footprintSqm": 280000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.255351,
+          16.688085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-464262242",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-464262242",
+        "name": "Sanjeevan Knowledge City",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 31429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 110000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.100726,
+          16.807924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-158670363",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-158670363",
+        "name": "Government Plolytechnic",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 25714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 90000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.257337,
+          16.688754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-149605518",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-149605518",
+        "name": "Bhartividhyapeeths College Of engineering",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 17143,
+        "capacityIsEstimated": true,
+        "footprintSqm": 60000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.249278,
+          16.651517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-123170480",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-123170480",
+        "name": "St Xavier High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.234978,
+          16.715535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-123308570",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-123308570",
+        "name": "SIBER Institutes",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.25181,
+          16.68811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1491830181",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1491830181",
+        "name": "Kolhapur Film City",
+        "type": "community_hall",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.2568,
+          16.656942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-113139514",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-113139514",
+        "name": "Vivekanand College and New model english school",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 11429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 40000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.238593,
+          16.713508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-143613169",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-143613169",
+        "name": "shahu college",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 11429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 40000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.250568,
+          16.713277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-457133079",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-457133079",
+        "name": "Dr. AD SHinde Institute Of Technology",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 11429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 40000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.366438,
+          16.200199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-159945405",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-159945405",
+        "name": "Irwin Christian High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.233762,
+          16.698307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-170698301",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-170698301",
+        "name": "IAS Study Center",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.253946,
+          16.692242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1078273623",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1078273623",
+        "name": "Malu Highschool",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.55644,
+          16.774665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1078344239",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1078344239",
+        "name": "Dr.D.Y.Patil Jr.College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.256829,
+          16.713673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1271146643",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1271146643",
+        "name": "Warana college playground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.199067,
+          16.855244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-25406707",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-25406707",
+        "name": "DKTE Engineering college",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.470227,
+          16.682179
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-123168571",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-123168571",
+        "name": "Holy Cross High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.239515,
+          16.720322
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-456945030",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-456945030",
+        "name": "Mahavir College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.231406,
+          16.712109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1318965415",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1318965415",
+        "name": "New English School, A.lat",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.509403,
+          16.658464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-123170706",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-123170706",
+        "name": "Private High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.227547,
+          16.693038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-159832153",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-159832153",
+        "name": "Shahaji Law College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.241343,
+          16.699046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-164342618",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-164342618",
+        "name": "Jyotirlinga Vidya Mandir, Nigave",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.208028,
+          16.745871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-177662433",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-177662433",
+        "name": "Municipal High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.235442,
+          16.713715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-442726013",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-442726013",
+        "name": "Smt. Akkatai Ramgonda Patil Kanya Mahavidyalaya, Ichalkaranji",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.450685,
+          16.691406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-442746121",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-442746121",
+        "name": "M.S.E.B Power Station",
+        "type": "community_hall",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.459998,
+          16.713499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-442754567",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-442754567",
+        "name": "Kabnoor Highschool, Kabnoor",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.441872,
+          16.701822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-442878554",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-442878554",
+        "name": "Ratnadeep High School and Jr. College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.440495,
+          16.71133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-453966019",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-453966019",
+        "name": "Jagruti High school",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.348815,
+          16.219563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-456728618",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-456728618",
+        "name": "Gadhinglaj High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.350904,
+          16.229187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-459953115",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-459953115",
+        "name": "Kodoli High School Playground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.194495,
+          16.865737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-460683853",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-460683853",
+        "name": "Shahaji College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.228965,
+          16.704293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-460733295",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-460733295",
+        "name": "Ajara Highschool Ajara",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.208872,
+          16.114468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-493174960",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-493174960",
+        "name": "Tatyasaheb Kore English Academy",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.202544,
+          16.866659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-493179280",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-493179280",
+        "name": "Kodoli Highschool Playground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.192857,
+          16.866604
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-993116923",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-993116923",
+        "name": "Play Ground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.262888,
+          16.654816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1078344242",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1078344242",
+        "name": "Samata High School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.254889,
+          16.718601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1173157571",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1173157571",
+        "name": "Padmaraje School ground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.602761,
+          16.740917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1238782453",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1238782453",
+        "name": "Shri Shahu Highscool and Jr College School Ground",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.308571,
+          16.585362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-4403892789",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-4403892789",
+        "name": "Vivekanand Society's Dattajirao Kadam A.S.C. College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.451225,
+          16.691831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-4520203568",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-4520203568",
+        "name": "Late Kedari Redekar Ayurvedic Mahavidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.349966,
+          16.226428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-4529910816",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-4529910816",
+        "name": "Dr. Ghali College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.354767,
+          16.222584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-4579279073",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-4579279073",
+        "name": "Kolhapur Public School (BUDS)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.246394,
+          16.667695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9140981680",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9140981680",
+        "name": "Y.D.Mane Institute of Technology",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.325202,
+          16.581067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9140997671",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9140997671",
+        "name": "D. R. Mane Mahavidyalaya, Kagal",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.311128,
+          16.584871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9175209839",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9175209839",
+        "name": "KITCOEK",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.261724,
+          16.653924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-11062409118",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-11062409118",
+        "name": "सदाशिवराव मंडलिक महा विद्यालय शिंदेवाडी",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.20138,
+          16.39441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-11722297171",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-11722297171",
+        "name": "Mahatma Gandhi Vidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.038777,
+          16.871446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-12007780128",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-12007780128",
+        "name": "nursing college shindewadi",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.20134,
+          16.394685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-13671613338",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-13671613338",
+        "name": "Mahasainik darbar hall",
+        "type": "community_hall",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.244277,
+          16.722456
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-455659608",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-455659608",
+        "name": "S N College of Management and Catering Technology",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.341608,
+          16.227151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-455660414",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-455660414",
+        "name": "Sant Gajanan Maharaj Education Group",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.343136,
+          16.22783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-460733296",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-460733296",
+        "name": "Ajara Mahavidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.208176,
+          16.113047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-460741216",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-460741216",
+        "name": "Vyankatrao Highschool & Junior College, Ajara",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.209888,
+          16.120954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-462487508",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-462487508",
+        "name": "DRK College Of Commerce",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.228716,
+          16.695492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-462523579",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-462523579",
+        "name": "New Law College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.229052,
+          16.682458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-462523597",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-462523597",
+        "name": "Neharu Nagar Vidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.230894,
+          16.677371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1261416202",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1261416202",
+        "name": "Mahatma Gandhi Vidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.039364,
+          16.87152
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1261416528",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1261416528",
+        "name": "Mahatma Gandhi Vidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.038617,
+          16.871451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1271159352",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1271159352",
+        "name": "Basketball court",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.203552,
+          16.86439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1350362840",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1350362840",
+        "name": "D Y Patil Shantiniketan",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.257372,
+          16.666256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1614188939",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1614188939",
+        "name": "Bharti Vidyapeeth Institute of Management",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.255089,
+          16.714389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1619202271",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1619202271",
+        "name": "Dr.D.Y.Patil Medical College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.243715,
+          16.729463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1722450025",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1722450025",
+        "name": "Smt. A. N. Sardesai Highschool",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.209203,
+          16.670207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1801775388",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1801775388",
+        "name": "Mouni Gurukul",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.99386,
+          16.106696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-2318136766",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-2318136766",
+        "name": "ShivajI University  Language Department",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.253611,
+          16.674874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-3790485841",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-3790485841",
+        "name": "Dr.D.Y.Patil College Of Engg. & Tech.",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.240519,
+          16.732181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-3790964051",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-3790964051",
+        "name": "M.R.Highschool",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.34822,
+          16.227055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-4376831304",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-4376831304",
+        "name": "DEPARTMENT OF TECHNOLOGY",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.259833,
+          16.670304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-8794355780",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-8794355780",
+        "name": "Vidya Mandir Anur",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.26821,
+          16.454607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-8794355809",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-8794355809",
+        "name": "Mahatma Fule Madhyamik Vidyalay Anur",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.268804,
+          16.457832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9140349905",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9140349905",
+        "name": "Shrimant Jaysingrao Ghatage Highschool & junior college",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.301947,
+          16.584474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9140988676",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9140988676",
+        "name": "Shri Shahu High School and Junior College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.309091,
+          16.584913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9142734567",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9142734567",
+        "name": "Jawahar Navodaya Vidyalaya",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.331887,
+          16.579274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-9148187087",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-9148187087",
+        "name": "Vishwakarma International School",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.303537,
+          16.613142
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-10603422852",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-10603422852",
+        "name": "K.D.R Bhosale Vidya Mandir",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.277236,
+          16.439757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-10603432783",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-10603432783",
+        "name": "ITI Sadashivnagar",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.287722,
+          16.425908
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-10603454942",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-10603454942",
+        "name": "Ideal English Medium School Sadashivnagar",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.287641,
+          16.425582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-10603455708",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-10603455708",
+        "name": "New English School & Junior Collage , Sadashivnagar",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.287839,
+          16.424433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-10603532391",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-10603532391",
+        "name": "Vidya Mandir Sonage",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.263543,
+          16.427265
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-uk-rudraprayag-9841505478",
+      "properties": {
+        "id": "osm-sh-uk-rudraprayag-9841505478",
+        "name": "Rain shelter",
+        "type": "flood_shelter",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.072219,
+          30.716849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-uk-rudraprayag-12049303606",
+      "properties": {
+        "id": "osm-sh-uk-rudraprayag-12049303606",
+        "name": "Sacred Heart convent school",
+        "type": "school",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.102014,
+          30.301688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-841259205",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-841259205",
+        "name": "Government Engineering College Wayanad",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 28571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 100000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.969929,
+          11.834091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-681789228",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-681789228",
+        "name": "Jawahar Navodaya Vidyalaya, Lakkidi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 25714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 90000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.021268,
+          11.534464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-258581063",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-258581063",
+        "name": "Mary Matha Arts and Science College",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 22857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 80000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.031997,
+          11.824812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-717085353",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-717085353",
+        "name": "St. Mary's College sulthan bathery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 22857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 80000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.264885,
+          11.679263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-842384714",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-842384714",
+        "name": "Holy Face School Makkiyad",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 17143,
+        "capacityIsEstimated": true,
+        "footprintSqm": 60000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.897781,
+          11.739797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-840031489",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-840031489",
+        "name": "Government Vocational Higher Secondary School Mananthavady",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.002946,
+          11.789482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-425749883",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-425749883",
+        "name": "GHS, Anappara",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.250017,
+          11.600162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-762770930",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-762770930",
+        "name": "Gvhss Ambalavayal High School, Kerala",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.213097,
+          11.622187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-842965226",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-842965226",
+        "name": "Government Higher Secondary School Panamaram",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.069441,
+          11.738197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-857576969",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-857576969",
+        "name": "Government Higher Secondary School, Padinharathara",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.975577,
+          11.683986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-1083785951",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-1083785951",
+        "name": "Government Model Girls Residential School, Kaniyambetta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.089582,
+          11.693774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-1155412175",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-1155412175",
+        "name": "MRS Tribal School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.955139,
+          11.876684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-1347587326",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-1347587326",
+        "name": "Government Polytechnic College Meppadi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.138792,
+          11.526306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-389055735",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-389055735",
+        "name": "Oreintal School of Hotel Management, Lakkidi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.022734,
+          11.514711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-545842495",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-545842495",
+        "name": "St Thomas Higher Secondary School Nadavayal",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.118379,
+          11.738589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-795902825",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-795902825",
+        "name": "M T D M Higher Secondary School Thondernadu",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.88057,
+          11.75544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-802891212",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-802891212",
+        "name": "St.Marys Higher Secondary School Mullankolly",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.162051,
+          11.81931
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-804502267",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-804502267",
+        "name": "GHSS Thrissilery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.038005,
+          11.846872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-838803607",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-838803607",
+        "name": "Government High School, Achoor",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.015635,
+          11.599557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839053959",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839053959",
+        "name": "Government High School Kappiset",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.200705,
+          11.801928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839421627",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839421627",
+        "name": "J Higher Secondary School Kaluvayal",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.178229,
+          11.767134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839653727",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839653727",
+        "name": "Government Higher Secondary School Thalappuzha",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.945719,
+          11.843311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839859757",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839859757",
+        "name": "St. Catherine's Higher Secondary School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.057981,
+          11.806813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839870932",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839870932",
+        "name": "Government Upper Primary School, Kalinkkara",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.292445,
+          11.595781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839872065",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839872065",
+        "name": "St.Patricks School Mananthavady",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.016143,
+          11.812394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-840011592",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-840011592",
+        "name": "St Mary's Higher Secondary School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.264935,
+          11.681849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-840014526",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-840014526",
+        "name": "Technical High School Bathery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.274956,
+          11.666405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-840021808",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-840021808",
+        "name": "W M O English School Bathery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.258078,
+          11.66112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-841361290",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-841361290",
+        "name": "Government Higher Secondary school Valad",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.886646,
+          11.796924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-841976774",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-841976774",
+        "name": "Government Higher Secondary School Thariode",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.006186,
+          11.644935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-842423240",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-842423240",
+        "name": "Government Upper Primary School Tharuvana",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.983908,
+          11.736876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-843820978",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-843820978",
+        "name": "Government High School Odappallam",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.28693,
+          11.696432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-843820979",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-843820979",
+        "name": "Government High School Odappallam",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.286898,
+          11.696464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-257535827",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-257535827",
+        "name": "Hill Blooms Higher Secondary School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.992755,
+          11.792463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-258580162",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-258580162",
+        "name": "Little Flower U. P. School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.005148,
+          11.799576
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-258580171",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-258580171",
+        "name": "St Joseph's Higher Secondary School Ground",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.964191,
+          11.767717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-258580174",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-258580174",
+        "name": "St Joseph's Upper Primary School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.962207,
+          11.765821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-387009401",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-387009401",
+        "name": "Newman's college",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.001001,
+          11.796544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-425703248",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-425703248",
+        "name": "Rchss Ground",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.062278,
+          11.576906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-425704380",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-425704380",
+        "name": "WOHSS Pinangode",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.017932,
+          11.626272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-425744161",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-425744161",
+        "name": "Assumption A U P School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.252134,
+          11.66256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-467206619",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-467206619",
+        "name": "St. Mary's AUP School Kabanigiri",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.180166,
+          11.856517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-469348525",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-469348525",
+        "name": "Nirmala High School. Kabanigiri",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.179963,
+          11.855806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-545778805",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-545778805",
+        "name": "The Green Hils Public School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.289265,
+          11.672539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-545779847",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-545779847",
+        "name": "Government Higher Secondary School, Moolankavu",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.288847,
+          11.674513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-545842500",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-545842500",
+        "name": "St Thomas Lower Primary School Nadavayal",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.119838,
+          11.73974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-737777885",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-737777885",
+        "name": "Government Higher Secondary School Kaniyambetta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.083607,
+          11.699953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-737789315",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-737789315",
+        "name": "Government Polytechnic College Meenangadi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.154274,
+          11.665372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-741592057",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-741592057",
+        "name": "Kunthani School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.259561,
+          11.631373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-795889018",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-795889018",
+        "name": "vanhode AUPS",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.905714,
+          11.755705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-797523964",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-797523964",
+        "name": "Sree Narayana Higher Secondary School Poothadi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.117373,
+          11.713084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-797572639",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-797572639",
+        "name": "St Annes English Medium Public School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.941925,
+          11.733202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-797593748",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-797593748",
+        "name": "Government Higher Secondary School Koleri",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.168117,
+          11.713433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-797875572",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-797875572",
+        "name": "Vijaya Higher Secondary , High School Ground",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.167096,
+          11.790976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-797908051",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-797908051",
+        "name": "Amrita Vidyalayam Pulpally",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.164497,
+          11.781944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-798869716",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-798869716",
+        "name": "W.O Higher Secondary School, Muttil",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.118838,
+          11.633399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-799551953",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-799551953",
+        "name": "St.Sebastians Upper Primary School Padichira",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.177194,
+          11.837502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-802807533",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-802807533",
+        "name": "Government Lower Primary School Meenangadi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.166393,
+          11.663656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-802821251",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-802821251",
+        "name": "St.Peter'S And St.Paul'S English Medium School",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.173442,
+          11.659049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-802823395",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-802823395",
+        "name": "Mar Baselios AUP School Koliyadi",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.275327,
+          11.635442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803343632",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803343632",
+        "name": "Government High School, Kakkavayal",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.144517,
+          11.647136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803428249",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803428249",
+        "name": "Government Vocational Higher secondary School Kalpetta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.072702,
+          11.62397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803576841",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803576841",
+        "name": "G S V Higher Secondary School Bathery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.268455,
+          11.662745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803752861",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803752861",
+        "name": "SKMJ Ground",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.087269,
+          11.62167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803752862",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803752862",
+        "name": "S D M Lower Primary School Kalpetta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.088011,
+          11.623582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803754168",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803754168",
+        "name": "St. Joseph's Convent School, Kalpetta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.079187,
+          11.610443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-803803699",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-803803699",
+        "name": "Alphonsa Arts and Science College",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.281461,
+          11.659409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-804521310",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-804521310",
+        "name": "Government College Ground",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.000688,
+          11.77847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-804586161",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-804586161",
+        "name": "pazhassiraja college",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.178201,
+          11.788093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-805969230",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-805969230",
+        "name": "Fr.Tezzas Special school",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.981684,
+          11.828786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-836015002",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-836015002",
+        "name": "Holy Infant Mary's Upper Primary School,Chelode",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.040291,
+          11.560701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-836029238",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-836029238",
+        "name": "St. Claret Public School, Charity",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.040815,
+          11.537962
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-838056675",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-838056675",
+        "name": "Saint Sebastian Upper Primary School Kommayad",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.010467,
+          11.732893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839261534",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839261534",
+        "name": "Government High School Perikkallur",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.150604,
+          11.860972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839387814",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839387814",
+        "name": "Government Upper Primary School Bavali",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.109943,
+          11.848127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839412030",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839412030",
+        "name": "Devamatha Aided Lower Primary School Adikolly",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.189332,
+          11.780944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839432718",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839432718",
+        "name": "St.Thomas A Upper Primary School Mulankolly",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.162734,
+          11.818177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839458717",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839458717",
+        "name": "St.George Upper Primary School Pulpally",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.160441,
+          11.792967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839460488",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839460488",
+        "name": "St.George English Medium Pulpally",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.155493,
+          11.794276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839463655",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839463655",
+        "name": "DEVIVVILASAM VOCATIONALHIGHER SECONDARY SCHOOLVeliyambam",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.135573,
+          11.786344
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "source": "OpenStreetMap / Overpass (capacity ~3.5 m2/person where missing)",
+    "generatedAt": "2026-11-30T16:01:25Z"
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BellRing, Radio, Send, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
@@ -32,7 +32,13 @@ export function AuthorityAlertsPage() {
 
   const [hazard, setHazard] = useState<HazardType>('flood');
   const [severity, setSeverity] = useState<RiskLevel>('severe');
-  const [selectedZones, setSelectedZones] = useState<string[]>(['Z-KER-01']);
+  const [selectedZones, setSelectedZones] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (zones && zones.length > 0 && selectedZones.length === 0) {
+      setSelectedZones([zones[0].id]);
+    }
+  }, [zones, selectedZones.length]);
   const [title, setTitle] = useState('Urgent Flood Evacuation Order — Meppadi Sector');
   const [msgEn, setMsgEn] = useState(
     'Water levels rising rapidly. Move immediately to Kalpetta High School Relief Camp.',
@@ -51,6 +57,11 @@ export function AuthorityAlertsPage() {
 
   const handleBroadcast = (e: React.FormEvent) => {
     e.preventDefault();
+    const targetZones = selectedZones.length
+      ? selectedZones
+      : zones?.[0]?.id
+        ? [zones[0].id]
+        : ['kl-wayanad'];
     broadcastAlert.mutate(
       {
         hazard,
@@ -58,7 +69,7 @@ export function AuthorityAlertsPage() {
         title,
         message: msgEn,
         localizedMessages: { en: msgEn, hi: msgHi, kn: msgKn },
-        affectedZoneIds: selectedZones.length ? selectedZones : ['Z-KER-01'],
+        affectedZoneIds: targetZones,
         channels,
       },
       {

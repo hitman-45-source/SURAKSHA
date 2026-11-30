@@ -1,102 +1,215 @@
+import { USE_MOCK } from './env';
+
 export type AuthorityRegionKey =
-  'ALL' | 'Kerala' | 'Assam' | 'Odisha' | 'Uttarakhand' | 'Karnataka';
+  | 'ALL'
+  | 'ka-kodagu'
+  | 'mh-kolhapur'
+  | 'kl-wayanad'
+  | 'uk-rudraprayag'
+  | 'Kodagu'
+  | 'Kolhapur'
+  | 'Wayanad'
+  | 'Rudraprayag'
+  | 'Assam'
+  | 'Odisha';
 
 export interface AuthorityRegionMeta {
   key: AuthorityRegionKey;
+  backendId: string;
   label: string;
   shortLabel: string;
   stateLabel: string;
+  districtName?: string;
   districtsLabel: string;
   headerText: string;
   center: [number, number];
   zoom: number;
+  isSampleOnly?: boolean;
 }
 
-export const AUTHORITY_REGION_KEYS: AuthorityRegionKey[] = [
+export const BACKEND_DISTRICT_MAP: Record<string, string> = {
+  kodagu: 'ka-kodagu',
+  'ka-kodagu': 'ka-kodagu',
+  kolhapur: 'mh-kolhapur',
+  'mh-kolhapur': 'mh-kolhapur',
+  wayanad: 'kl-wayanad',
+  'kl-wayanad': 'kl-wayanad',
+  rudraprayag: 'uk-rudraprayag',
+  'uk-rudraprayag': 'uk-rudraprayag',
+};
+
+export function getBackendDistrictId(nameOrKey?: string | null): string {
+  if (!nameOrKey) return '';
+  const norm = nameOrKey.trim().toLowerCase();
+  if (norm === 'all') return 'ALL';
+  for (const [pattern, id] of Object.entries(BACKEND_DISTRICT_MAP)) {
+    if (norm.includes(pattern)) return id;
+  }
+  if (norm.includes('577') || norm.includes('kar')) return 'ka-kodagu';
+  if (norm.includes('530') || norm.includes('mah')) return 'mh-kolhapur';
+  if (norm.includes('589') || norm.includes('ker')) return 'kl-wayanad';
+  if (norm.includes('572') || norm.includes('utt')) return 'uk-rudraprayag';
+  return nameOrKey;
+}
+
+const REGION_KODAGU: AuthorityRegionMeta = {
+  key: 'ka-kodagu',
+  backendId: 'ka-kodagu',
+  label: 'Kodagu (KA) — Landslides & Flash Floods',
+  shortLabel: 'Kodagu (KA)',
+  stateLabel: 'Karnataka',
+  districtName: 'Kodagu',
+  districtsLabel: 'Kodagu',
+  headerText: 'Kodagu KSDMA · Karnataka',
+  center: [12.324, 75.803],
+  zoom: 9,
+};
+
+const REGION_KOLHAPUR: AuthorityRegionMeta = {
+  key: 'mh-kolhapur',
+  backendId: 'mh-kolhapur',
+  label: 'Kolhapur (MH) — Panchganga/Krishna Floods',
+  shortLabel: 'Kolhapur (MH)',
+  stateLabel: 'Maharashtra',
+  districtName: 'Kolhapur',
+  districtsLabel: 'Kolhapur',
+  headerText: 'Kolhapur DDMA · Maharashtra',
+  center: [16.47, 74.16],
+  zoom: 9,
+};
+
+const REGION_WAYANAD: AuthorityRegionMeta = {
+  key: 'kl-wayanad',
+  backendId: 'kl-wayanad',
+  label: 'Wayanad (KL) — Landslides & Heavy Rain',
+  shortLabel: 'Wayanad (KL)',
+  stateLabel: 'Kerala',
+  districtName: 'Wayanad',
+  districtsLabel: 'Wayanad',
+  headerText: 'Wayanad DDMA · Kerala',
+  center: [11.711, 76.098],
+  zoom: 10,
+};
+
+const REGION_RUDRAPRAYAG: AuthorityRegionMeta = {
+  key: 'uk-rudraprayag',
+  backendId: 'uk-rudraprayag',
+  label: 'Rudraprayag (UK) — Cloudbursts & Landslides',
+  shortLabel: 'Rudraprayag (UK)',
+  stateLabel: 'Uttarakhand',
+  districtName: 'Rudraprayag',
+  districtsLabel: 'Rudraprayag',
+  headerText: 'Rudraprayag USDMA · Uttarakhand',
+  center: [30.53, 79.059],
+  zoom: 10,
+};
+
+export const PRIMARY_FOCUS_REGION_KEYS: AuthorityRegionKey[] = [
   'ALL',
-  'Kerala',
-  'Assam',
-  'Odisha',
-  'Uttarakhand',
-  'Karnataka',
+  'ka-kodagu',
+  'mh-kolhapur',
+  'kl-wayanad',
+  'uk-rudraprayag',
 ];
+
+export const AUTHORITY_REGION_KEYS: AuthorityRegionKey[] = USE_MOCK
+  ? ['ALL', 'ka-kodagu', 'mh-kolhapur', 'kl-wayanad', 'uk-rudraprayag', 'Assam', 'Odisha']
+  : PRIMARY_FOCUS_REGION_KEYS;
 
 export const AUTHORITY_REGIONS: Record<AuthorityRegionKey, AuthorityRegionMeta> = {
   ALL: {
     key: 'ALL',
-    label: 'All India',
+    backendId: 'ALL',
+    label: 'All India (4 Focus Districts)',
     shortLabel: 'All India',
-    stateLabel: 'All 5 Pilot States',
-    districtsLabel: 'Wayanad, Dhemaji, Majuli, Puri, Chamoli, Kodagu',
+    stateLabel: '4 Primary Focus Districts',
+    districtsLabel: 'Kodagu (KA), Kolhapur (MH), Wayanad (KL), Rudraprayag (UK)',
     headerText: 'National Command · NDMA',
-    center: [21.5, 82.0],
+    center: [20.5, 77.5],
     zoom: 5,
   },
-  Kerala: {
-    key: 'Kerala',
-    label: 'Kerala (Wayanad)',
-    shortLabel: 'Wayanad (KL)',
-    stateLabel: 'Kerala',
-    districtsLabel: 'Wayanad',
-    headerText: 'Wayanad DDMA · Kerala',
-    center: [11.61, 76.11],
-    zoom: 10,
-  },
+  'ka-kodagu': REGION_KODAGU,
+  'mh-kolhapur': REGION_KOLHAPUR,
+  'kl-wayanad': REGION_WAYANAD,
+  'uk-rudraprayag': REGION_RUDRAPRAYAG,
+  Kodagu: { ...REGION_KODAGU, key: 'Kodagu' },
+  Kolhapur: { ...REGION_KOLHAPUR, key: 'Kolhapur' },
+  Wayanad: { ...REGION_WAYANAD, key: 'Wayanad' },
+  Rudraprayag: { ...REGION_RUDRAPRAYAG, key: 'Rudraprayag' },
   Assam: {
     key: 'Assam',
-    label: 'Assam (Brahmaputra)',
-    shortLabel: 'Brahmaputra (AS)',
+    backendId: 'Assam',
+    label: 'Assam (Brahmaputra) — Sample data',
+    shortLabel: 'Assam (Sample)',
     stateLabel: 'Assam',
     districtsLabel: 'Dhemaji, Majuli, Golaghat, Barpeta, Jorhat, Dibrugarh',
-    headerText: 'Dhemaji & Majuli DDMA · Assam',
+    headerText: 'Dhemaji & Majuli DDMA · Assam (Sample data)',
     center: [26.95, 93.1],
     zoom: 7,
+    isSampleOnly: true,
   },
   Odisha: {
     key: 'Odisha',
-    label: 'Odisha (Puri / Ganjam)',
-    shortLabel: 'Puri / Chilika (OD)',
+    backendId: 'Odisha',
+    label: 'Odisha (Puri / Ganjam) — Sample data',
+    shortLabel: 'Odisha (Sample)',
     stateLabel: 'Odisha',
     districtsLabel: 'Puri, Khordha, Ganjam, Jagatsinghpur',
-    headerText: 'Puri & Ganjam OSDMA · Odisha',
+    headerText: 'Puri & Ganjam OSDMA · Odisha (Sample data)',
     center: [19.86, 85.82],
     zoom: 9,
-  },
-  Uttarakhand: {
-    key: 'Uttarakhand',
-    label: 'Uttarakhand (Chamoli)',
-    shortLabel: 'Joshimath (UK)',
-    stateLabel: 'Uttarakhand',
-    districtsLabel: 'Chamoli, Rudraprayag, Tehri Garhwal, Uttarkashi',
-    headerText: 'Chamoli USDMA · Uttarakhand',
-    center: [30.45, 79.05],
-    zoom: 9,
-  },
-  Karnataka: {
-    key: 'Karnataka',
-    label: 'Karnataka (Kodagu)',
-    shortLabel: 'Kodagu (KA)',
-    stateLabel: 'Karnataka',
-    districtsLabel: 'Kodagu, Dakshina Kannada',
-    headerText: 'Kodagu KSDMA · Karnataka',
-    center: [12.42, 75.55],
-    zoom: 9,
+    isSampleOnly: true,
   },
 };
 
-export function isAuthorityRegionKey(value: string): value is AuthorityRegionKey {
+export function isAuthorityRegionKey(value: unknown): value is AuthorityRegionKey {
+  if (typeof value !== 'string') return false;
   return value in AUTHORITY_REGIONS;
 }
 
-export function formatAuthorityHeaderLocation(
-  selectedRegion: AuthorityRegionKey,
-  officerName: string,
-): string {
-  if (selectedRegion === 'ALL') {
-    return AUTHORITY_REGIONS.ALL.headerText;
+export function matchesAuthorityRegion(
+  item: { district?: string | null; state?: string | null; zoneId?: string | null; id?: string | null },
+  region?: AuthorityRegionKey | string | null,
+): boolean {
+  if (!region || region === 'ALL' || region.toLowerCase() === 'all') return true;
+  const canonicalId = getBackendDistrictId(region);
+  const meta = isAuthorityRegionKey(region)
+    ? AUTHORITY_REGIONS[region]
+    : isAuthorityRegionKey(canonicalId)
+      ? AUTHORITY_REGIONS[canonicalId]
+      : undefined;
+  if (!meta) return true;
+
+  if (item.zoneId && getBackendDistrictId(item.zoneId) === canonicalId) return true;
+  if (item.id && getBackendDistrictId(item.id) === canonicalId) return true;
+
+  if (meta.districtName && item.district) {
+    return item.district.toLowerCase() === meta.districtName.toLowerCase();
   }
-  const meta = AUTHORITY_REGIONS[selectedRegion];
-  const baseOfficer = officerName.split('·')[0].trim();
+  if (meta.stateLabel && item.state) {
+    return item.state.toLowerCase() === meta.stateLabel.toLowerCase();
+  }
+  return false;
+}
+
+export function formatAuthorityHeaderLocation(
+  selectedRegion?: AuthorityRegionKey | string | null,
+  officerName?: string,
+): string {
+  const fallback = AUTHORITY_REGIONS.ALL?.headerText ?? 'National Command · NDMA';
+  if (!selectedRegion || selectedRegion === 'ALL' || selectedRegion.toLowerCase() === 'all') {
+    return fallback;
+  }
+  const canonicalId = getBackendDistrictId(selectedRegion);
+  const meta = isAuthorityRegionKey(selectedRegion)
+    ? AUTHORITY_REGIONS[selectedRegion]
+    : isAuthorityRegionKey(canonicalId)
+      ? AUTHORITY_REGIONS[canonicalId]
+      : undefined;
+  if (!meta) {
+    return fallback;
+  }
+  const baseOfficer = (officerName ?? '').split('·')[0].trim();
   if (!baseOfficer || baseOfficer === 'District Disaster Officer') {
     return `${meta.headerText} · District Disaster Officer`;
   }

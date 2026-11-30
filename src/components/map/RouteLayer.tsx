@@ -1,13 +1,32 @@
-import { memo, useMemo } from 'react';
+import { Fragment, memo, useMemo } from 'react';
 import { Circle, Polyline, Tooltip } from 'react-leaflet';
-import type { Allocation, Habitation, Route, Shelter } from '@/types';
+import { ROUTE_OUTLINE_COLOR, TRANSPORT_COLORS } from '@/config/transportColors';
+import type { Allocation, Habitation, Route, Shelter, TransportMode } from '@/types';
 import { formatIndianNumber } from '@/utils/format';
 import { MapStatusOverlay } from './MapStatusOverlay';
 
-const ROUTE_STYLES = {
-  land: { color: '#334155', dashArray: undefined, weight: 3.5 },
-  water: { color: '#2563eb', dashArray: '8 6', weight: 3.5 },
-  air: { color: '#7c3aed', dashArray: '2 6', weight: 3.5 },
+const ROUTE_STYLES: Record<
+  TransportMode,
+  { color: string; dashArray?: string; weight: number; flowClass: string }
+> = {
+  land: {
+    color: TRANSPORT_COLORS.land.darkContrastColor,
+    dashArray: TRANSPORT_COLORS.land.dashArray,
+    weight: TRANSPORT_COLORS.land.weight,
+    flowClass: TRANSPORT_COLORS.land.flowClass,
+  },
+  water: {
+    color: TRANSPORT_COLORS.water.darkContrastColor,
+    dashArray: TRANSPORT_COLORS.water.dashArray,
+    weight: TRANSPORT_COLORS.water.weight,
+    flowClass: TRANSPORT_COLORS.water.flowClass,
+  },
+  air: {
+    color: TRANSPORT_COLORS.air.darkContrastColor,
+    dashArray: TRANSPORT_COLORS.air.dashArray,
+    weight: TRANSPORT_COLORS.air.weight,
+    flowClass: TRANSPORT_COLORS.air.flowClass,
+  },
 };
 
 export const RouteLayer = memo(function RouteLayer({
@@ -45,29 +64,60 @@ export const RouteLayer = memo(function RouteLayer({
 
       {routes.map((route, idx) => {
         const base = ROUTE_STYLES[route.mode];
+        const isLandFlow = !route.blocked && route.mode === 'land';
         return (
-          <Polyline
-            key={`${route.mode}-${idx}`}
-            positions={route.path}
-            pathOptions={{
-              color: route.blocked ? '#dc2626' : base.color,
-              dashArray: route.blocked ? '6 6' : base.dashArray,
-              weight: base.weight,
-              opacity: route.blocked ? 0.65 : 0.9,
-            }}
-          >
-            <Tooltip sticky>
-              <div className="text-xs">
-                <p className="font-bold uppercase">
-                  {route.mode} route {route.blocked ? '(BLOCKED)' : ''}
-                </p>
-                <p>
-                  {route.distanceKm} km · ETA {route.etaMinutes}m · {route.vehicleType}
-                </p>
-                {route.riskNotes && <p className="text-slate-600">{route.riskNotes}</p>}
-              </div>
-            </Tooltip>
-          </Polyline>
+          <Fragment key={`${route.mode}-${idx}`}>
+            {/* White outline/glow so route line stands out with high contrast */}
+            <Polyline
+              positions={route.path}
+              pathOptions={{
+                color: ROUTE_OUTLINE_COLOR,
+                weight: base.weight + 3,
+                opacity: 0.95,
+                lineCap: 'round',
+                lineJoin: 'round',
+                interactive: false,
+              }}
+            />
+            {/* Colored route line in Indian Flag palette */}
+            <Polyline
+              positions={route.path}
+              pathOptions={{
+                color: route.blocked ? '#dc2626' : base.color,
+                dashArray: route.blocked ? '6 6' : base.dashArray,
+                weight: base.weight,
+                opacity: route.blocked ? 0.75 : 0.95,
+                lineCap: 'round',
+                lineJoin: 'round',
+                className: route.blocked || isLandFlow ? undefined : base.flowClass,
+              }}
+            >
+              <Tooltip sticky>
+                <div className="text-xs">
+                  <p className="font-bold uppercase">
+                    {route.mode} route {route.blocked ? '(BLOCKED)' : ''}
+                  </p>
+                  <p>
+                    {route.distanceKm} km · ETA {route.etaMinutes}m · {route.vehicleType}
+                  </p>
+                  {route.riskNotes && <p className="text-slate-600">{route.riskNotes}</p>}
+                </div>
+              </Tooltip>
+            </Polyline>
+            {isLandFlow && (
+              <Polyline
+                positions={route.path}
+                pathOptions={{
+                  color: '#e2e8f0',
+                  dashArray: '8 14',
+                  weight: 1.8,
+                  opacity: 0.85,
+                  className: base.flowClass,
+                  interactive: false,
+                }}
+              />
+            )}
+          </Fragment>
         );
       })}
     </>
@@ -156,31 +206,64 @@ export const AllocationLinesLayer = memo(function AllocationLinesLayer({
         />
       )}
 
-      {renderedLines.map(({ alloc, hab, shelter, positions, style }) => (
-        <Polyline
-          key={alloc.habitationId}
-          positions={positions}
-          pathOptions={{
-            color: style.color,
-            dashArray: style.dashArray,
-            weight: style.weight,
-            opacity: 0.85,
-          }}
-        >
-          <Tooltip sticky>
-            <div className="text-xs">
-              <p className="font-semibold">
-                {hab.name} → {shelter.name}
-              </p>
-              <p>
-                {formatIndianNumber(alloc.people)} people · {alloc.distanceKm} km ·{' '}
-                {alloc.mode.toUpperCase()}
-                {alloc.vulnerableFirst ? ' · Priority: Vulnerable First' : ''}
-              </p>
-            </div>
-          </Tooltip>
-        </Polyline>
-      ))}
+      {renderedLines.map(({ alloc, hab, shelter, positions, style }) => {
+        const isLandFlow = alloc.mode === 'land';
+        return (
+          <Fragment key={alloc.habitationId}>
+            {/* White outline/glow underneath */}
+            <Polyline
+              positions={positions}
+              pathOptions={{
+                color: ROUTE_OUTLINE_COLOR,
+                weight: style.weight + 3,
+                opacity: 0.95,
+                lineCap: 'round',
+                lineJoin: 'round',
+                interactive: false,
+              }}
+            />
+            {/* Colored route line in Indian Flag palette */}
+            <Polyline
+              positions={positions}
+              pathOptions={{
+                color: style.color,
+                dashArray: style.dashArray,
+                weight: style.weight,
+                opacity: 0.95,
+                lineCap: 'round',
+                lineJoin: 'round',
+                className: isLandFlow ? undefined : style.flowClass,
+              }}
+            >
+              <Tooltip sticky>
+                <div className="text-xs">
+                  <p className="font-semibold">
+                    {hab.name} → {shelter.name}
+                  </p>
+                  <p>
+                    {formatIndianNumber(alloc.people)} people · {alloc.distanceKm} km ·{' '}
+                    {alloc.mode.toUpperCase()}
+                    {alloc.vulnerableFirst ? ' · Priority: Vulnerable First' : ''}
+                  </p>
+                </div>
+              </Tooltip>
+            </Polyline>
+            {isLandFlow && (
+              <Polyline
+                positions={positions}
+                pathOptions={{
+                  color: '#e2e8f0',
+                  dashArray: '8 14',
+                  weight: 1.8,
+                  opacity: 0.82,
+                  className: style.flowClass,
+                  interactive: false,
+                }}
+              />
+            )}
+          </Fragment>
+        );
+      })}
     </>
   );
 });

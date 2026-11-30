@@ -124,16 +124,18 @@ export function runGreedyShelterAllocation(
     const riskDiff = (zoneB?.compositeRiskScore ?? 0) - (zoneA?.compositeRiskScore ?? 0);
     if (Math.abs(riskDiff) > 5) return riskDiff;
 
-    const vulnA =
-      a.vulnerableCounts.elderly +
-      a.vulnerableCounts.children +
-      a.vulnerableCounts.disabled +
-      a.vulnerableCounts.pregnant;
-    const vulnB =
-      b.vulnerableCounts.elderly +
-      b.vulnerableCounts.children +
-      b.vulnerableCounts.disabled +
-      b.vulnerableCounts.pregnant;
+    const vulnA = a.vulnerableCounts
+      ? a.vulnerableCounts.elderly +
+        a.vulnerableCounts.children +
+        a.vulnerableCounts.disabled +
+        a.vulnerableCounts.pregnant
+      : 0;
+    const vulnB = b.vulnerableCounts
+      ? b.vulnerableCounts.elderly +
+        b.vulnerableCounts.children +
+        b.vulnerableCounts.disabled +
+        b.vulnerableCounts.pregnant
+      : 0;
     return vulnB / Math.max(1, b.population) - vulnA / Math.max(1, a.population);
   });
 
@@ -144,11 +146,12 @@ export function runGreedyShelterAllocation(
     if (!zone) continue;
 
     const activeHazards = zone.hazards.filter((h) => h.score >= 55).map((h) => h.type);
-    const vulnerableCount =
-      hab.vulnerableCounts.elderly +
-      hab.vulnerableCounts.children +
-      hab.vulnerableCounts.disabled +
-      hab.vulnerableCounts.pregnant;
+    const vulnerableCount = hab.vulnerableCounts
+      ? hab.vulnerableCounts.elderly +
+        hab.vulnerableCounts.children +
+        hab.vulnerableCounts.disabled +
+        hab.vulnerableCounts.pregnant
+      : 0;
 
     // Candidate shelters: same state, hazard-safe, remaining capacity > 0, and within range
     const candidates = shelterState

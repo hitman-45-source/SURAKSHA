@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { useAppStore } from '@/store/useAppStore';
+import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { AuthorityLayout } from '@/components/layout/AuthorityLayout';
 import { CitizenLayout } from '@/components/layout/CitizenLayout';
 import { LandingPage } from '@/pages/LandingPage';
@@ -60,39 +62,45 @@ function GlobalRuntimeSync() {
 
 export function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <GlobalRuntimeSync />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <QueryClientProvider client={queryClient}>
+          <GlobalRuntimeSync />
+          <BrowserRouter>
+            <ErrorBoundary>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
 
-          {/* Citizen Mobile-First Portal */}
-          <Route path="/citizen" element={<CitizenLayout />}>
-            <Route index element={<CitizenRiskPage />} />
-            <Route path="alerts" element={<CitizenAlertsPage />} />
-            <Route path="shelters" element={<CitizenSheltersPage />} />
-            <Route path="sos" element={<CitizenSosPage />} />
-            <Route path="kit" element={<CitizenKitPage />} />
-          </Route>
+                {/* Citizen Mobile-First Portal */}
+                <Route path="/citizen" element={<CitizenLayout />}>
+                  <Route index element={<CitizenRiskPage />} />
+                  <Route path="alerts" element={<CitizenAlertsPage />} />
+                  <Route path="shelters" element={<CitizenSheltersPage />} />
+                  <Route path="sos" element={<CitizenSosPage />} />
+                  <Route path="kit" element={<CitizenKitPage />} />
+                </Route>
 
-          {/* Authority Desktop-First Command Portal */}
-          <Route path="/authority" element={<AuthorityLayout />}>
-            <Route index element={<AuthorityCommandMapPage />} />
-            <Route path="priority" element={<AuthorityPriorityPage />} />
-            <Route path="capacity" element={<AuthorityCapacityPage />} />
-            <Route path="allocation" element={<AuthorityAllocationPage />} />
-            <Route path="evacuation" element={<AuthorityEvacuationPage />} />
-            <Route path="simulator" element={<AuthoritySimulatorPage />} />
-            <Route path="alerts" element={<AuthorityAlertsPage />} />
-            <Route path="resources" element={<AuthorityResourcesPage />} />
-            <Route path="rehab" element={<AuthorityRehabPage />} />
-            <Route path="reports" element={<AuthorityReportsPage />} />
-          </Route>
+                {/* Authority Desktop-First Command Portal */}
+                <Route path="/authority" element={<AuthorityLayout />}>
+                  <Route index element={<AuthorityCommandMapPage />} />
+                  <Route path="priority" element={<AuthorityPriorityPage />} />
+                  <Route path="capacity" element={<AuthorityCapacityPage />} />
+                  <Route path="allocation" element={<AuthorityAllocationPage />} />
+                  <Route path="evacuation" element={<AuthorityEvacuationPage />} />
+                  <Route path="simulator" element={<AuthoritySimulatorPage />} />
+                  <Route path="alerts" element={<AuthorityAlertsPage />} />
+                  <Route path="resources" element={<AuthorityResourcesPage />} />
+                  <Route path="rehab" element={<AuthorityRehabPage />} />
+                  <Route path="reports" element={<AuthorityReportsPage />} />
+                </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </ErrorBoundary>
+          </BrowserRouter>
+        </QueryClientProvider>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }
 

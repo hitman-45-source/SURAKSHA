@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -11,7 +12,7 @@ export function StatCard({
   className,
 }: {
   title: string;
-  value: string | number;
+  value: ReactNode;
   subtitle?: string;
   icon: LucideIcon;
   tone?: 'neutral' | 'danger' | 'warning' | 'success';

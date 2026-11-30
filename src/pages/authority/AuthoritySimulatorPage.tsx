@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Activity, Play, Route as RouteIcon } from 'lucide-react';
+import { Activity, Route as RouteIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
 import { useSimulation } from '@/hooks/useOperations';
@@ -8,7 +8,9 @@ import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import { useAppStore } from '@/store/useAppStore';
 import type { HazardType } from '@/types';
-import { formatCompactIndian, formatIndianNumber } from '@/utils/format';
+import { formatIndianNumber } from '@/utils/format';
+import { ComputeButton } from '@/components/common/ComputeButton';
+import { CountUpValue } from '@/components/common/CountUpValue';
 import { HazardIcon } from '@/components/common/HazardIcon';
 import { RiskBadge } from '@/components/common/RiskBadge';
 import { EmptyState, ErrorState, Loader } from '@/components/common/States';
@@ -59,18 +61,41 @@ export function AuthoritySimulatorPage() {
   const [metricValue, setMetricValue] = useState(240);
   const [radiusKm, setRadiusKm] = useState(35);
   const [epicenter, setEpicenter] = useState<[number, number]>([11.552, 76.135]);
+  const [simSuccessFlash, setSimSuccessFlash] = useState(false);
+  const successTimerRef = useRef<number | null>(null);
 
   const metricMeta = getMetricMeta(hazard);
 
-  const runSim = (ep: [number, number] = epicenter) => {
-    simMutation.mutate({
-      hazard,
-      intensity,
-      metricValue,
-      epicenterLat: ep[0],
-      epicenterLng: ep[1],
-      radiusKm,
-    });
+  const triggerSuccessCheck = () => {
+    setSimSuccessFlash(true);
+    if (successTimerRef.current !== null) {
+      window.clearTimeout(successTimerRef.current);
+    }
+    successTimerRef.current = window.setTimeout(() => setSimSuccessFlash(false), 2200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current !== null) window.clearTimeout(successTimerRef.current);
+    };
+  }, []);
+
+  const runSim = (ep: [number, number] = epicenter, notifyButton = false) => {
+    simMutation.mutate(
+      {
+        hazard,
+        intensity,
+        metricValue,
+        epicenterLat: ep[0],
+        epicenterLng: ep[1],
+        radiusKm,
+      },
+      {
+        onSuccess: () => {
+          if (notifyButton) triggerSuccessCheck();
+        },
+      },
+    );
   };
 
   useEffect(() => {
@@ -106,10 +131,13 @@ export function AuthoritySimulatorPage() {
             <CardDescription>{t('authority.simulatorHint')}</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => runSim()} disabled={simMutation.isPending}>
-              <Play className="h-4 w-4" />
-              {simMutation.isPending ? 'Simulating...' : t('authority.runSimulation')}
-            </Button>
+            <ComputeButton
+              isComputing={simMutation.isPending}
+              isSuccess={simSuccessFlash}
+              idleLabel={t('authority.runSimulation')}
+              computingLabel="Simulating..."
+              onClick={() => runSim(epicenter, true)}
+            />
             {result?.primaryZoneId && (
               <Button
                 variant="outline"
@@ -277,10 +305,12 @@ export function AuthoritySimulatorPage() {
                     className="mt-1 text-3xl font-light tracking-tight text-red-100"
                     title={formatIndianNumber(result.peopleAtRisk)}
                   >
-                    {formatCompactIndian(result.peopleAtRisk)}
+                    <CountUpValue value={result.peopleAtRisk} compact />
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/70">
-                    {formatIndianNumber(result.vulnerableAtRisk)} vulnerable
+                    {result.vulnerableAtRisk != null
+                      ? `${formatIndianNumber(result.vulnerableAtRisk)} vulnerable`
+                      : 'Vulnerable breakdown unavailable'}
                   </p>
                 </CardContent>
               </Card>
@@ -291,7 +321,8 @@ export function AuthoritySimulatorPage() {
                     Impacted Zones / Habs
                   </p>
                   <p className="mt-1 text-3xl font-light tracking-tight text-white">
-                    {result.impactedZones.length} / {result.impactedHabitationsCount}
+                    <CountUpValue value={result.impactedZones.length} /> /{' '}
+                    <CountUpValue value={result.impactedHabitationsCount} />
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/70">Inside {radiusKm}km radius</p>
                 </CardContent>
@@ -303,9 +334,13 @@ export function AuthoritySimulatorPage() {
                     Shelter Capacity Gap
                   </p>
                   <p className="mt-1 text-3xl font-light tracking-tight text-white">
-                    {result.shelterCapacityGap > 0
-                      ? `-${formatCompactIndian(result.shelterCapacityGap)}`
-                      : 'Sufficient'}
+                    {result.shelterCapacityGap > 0 ? (
+                      <>
+                        -<CountUpValue value={result.shelterCapacityGap} compact />
+                      </>
+                    ) : (
+                      'Sufficient'
+                    )}
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/70">
                     {result.sheltersNeeded} shelters needed

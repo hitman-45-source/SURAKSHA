@@ -2,6 +2,7 @@ import { Layers } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
 import { RISK_LEVELS, RISK_ORDER } from '@/config/riskLevels';
+import { TRANSPORT_COLORS } from '@/config/transportColors';
 import { useAppStore } from '@/store/useAppStore';
 import { Switch } from '@/components/ui/controls';
 import { cn } from '@/lib/utils';
@@ -12,6 +13,9 @@ export function LayerToggle() {
   const toggleLayer = useAppStore((s) => s.toggleLayer);
 
   const items: { key: keyof typeof layerVisibility; labelKey: string }[] = [
+    { key: 'districts', labelKey: 'map.districts' },
+    { key: 'states', labelKey: 'map.states' },
+    { key: 'villages', labelKey: 'map.villages' },
     { key: 'zones', labelKey: 'map.hazardZones' },
     { key: 'hazardIcons', labelKey: 'map.hazardIcons' },
     { key: 'heatmap', labelKey: 'map.heatmap' },
@@ -26,11 +30,11 @@ export function LayerToggle() {
       role="region"
       aria-label={t('map.layers')}
     >
-      <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/75">
+      <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/75">
         <Layers className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{t('map.layers')}</span>
       </div>
-      <div className="space-y-2">
+      <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
         {items.map((item) => (
           <label
             key={item.key}
@@ -90,17 +94,35 @@ export function LegendPanel() {
         </div>
       </div>
 
-      <div className="mt-3 space-y-1 border-t border-white/15 pt-2 text-white/85">
+      <div className="mt-3 space-y-1.5 border-t border-white/15 pt-2 text-white/85">
         <div className="flex items-center gap-2">
-          <span className="h-0.5 w-5 bg-slate-300" />
+          <span
+            className="h-1 w-5 rounded-full"
+            style={{
+              backgroundColor: TRANSPORT_COLORS.land.darkContrastColor,
+              boxShadow: `0 0 6px ${TRANSPORT_COLORS.land.darkContrastColor}90`,
+            }}
+          />
           <span>{t('modes.land')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-0.5 w-5 border-b-2 border-dashed border-blue-400" />
+          <span
+            className="h-1 w-5 rounded-full border-b-2 border-dashed"
+            style={{
+              borderColor: TRANSPORT_COLORS.water.darkContrastColor,
+              boxShadow: `0 0 6px ${TRANSPORT_COLORS.water.darkContrastColor}90`,
+            }}
+          />
           <span>{t('modes.water')}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-0.5 w-5 border-b-2 border-dotted border-violet-400" />
+          <span
+            className="h-1 w-5 rounded-full border-b-2 border-dotted"
+            style={{
+              borderColor: TRANSPORT_COLORS.air.darkContrastColor,
+              boxShadow: `0 0 6px ${TRANSPORT_COLORS.air.darkContrastColor}90`,
+            }}
+          />
           <span>{t('modes.air')}</span>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import type { Polygon } from 'geojson';
+import type { MultiPolygon, Polygon } from 'geojson';
 
 export type HazardType =
   'flood' | 'landslide' | 'earthquake' | 'cyclone' | 'forest_fire' | 'heatwave' | 'tsunami';
@@ -52,12 +52,12 @@ export interface HazardZone {
   hazards: ZoneHazard[];
   compositeRiskScore: number;
   riskLevel: RiskLevel;
-  geometry: Polygon;
+  geometry: Polygon | MultiPolygon;
   population: number;
-  areaSqKm: number;
+  areaSqKm?: number;
   densityPerSqKm: number;
-  vulnerableCounts: VulnerableCounts;
-  infrastructure: ZoneInfrastructure;
+  vulnerableCounts: VulnerableCounts | null;
+  infrastructure: ZoneInfrastructure | null;
   carryingCapacity: number;
   capacityStatus: 'under' | 'near' | 'over';
   recommendedAction: RecommendedAction;
@@ -65,6 +65,15 @@ export interface HazardZone {
   priorityScore?: number;
   priorityFactors?: PriorityFactor[];
   roadsBlocked?: boolean;
+  rain24hMm?: number | null;
+  rain48hMm?: number | null;
+  rain72hMm?: number | null;
+  elevationMeanM?: number | null;
+  slopeMeanDeg?: number | null;
+  dataSource?: string;
+  disclaimer?: string;
+  isEstimated?: boolean;
+  lastUpdated?: string;
 }
 
 export interface Habitation {
@@ -75,7 +84,13 @@ export interface Habitation {
   lng: number;
   population: number;
   households: number;
-  vulnerableCounts: VulnerableCounts;
+  vulnerableCounts: VulnerableCounts | null;
+  elevationM?: number | null;
+  slopeDeg?: number | null;
+  riverDistanceKm?: number | null;
+  riskScore?: number | null;
+  riskLevel?: RiskLevel | null;
+  source?: string;
 }
 
 export type ShelterFacility =
@@ -164,7 +179,7 @@ export interface Allocation {
   zoneId?: string;
   people: number;
   vulnerableFirst: boolean;
-  vulnerableCount?: number;
+  vulnerableCount?: number | null;
   shelterId: string;
   shelterName?: string;
   distanceKm: number;
@@ -226,7 +241,7 @@ export interface SimulationResult {
   }[];
   impactedHabitationsCount: number;
   peopleAtRisk: number;
-  vulnerableAtRisk: number;
+  vulnerableAtRisk: number | null;
   sheltersNeeded: number;
   availableShelterSpaces: number;
   shelterCapacityGap: number;
@@ -249,13 +264,13 @@ export interface RehabilitationRecord {
   zoneId: string;
   district: string;
   state: string;
-  peopleCount: number;
+  peopleCount: number | null;
   shelterId: string;
   shelterName: string;
   stage: RehabStage;
-  daysInCamp: number;
+  daysInCamp: number | null;
   needs: ReliefNeed[];
-  missingPersonsCount: number;
+  missingPersonsCount: number | null;
   lastUpdated: string;
 }
 
@@ -277,3 +292,143 @@ export interface CitizenSafetySubmission {
 export type AppLanguage = 'en' | 'hi' | 'kn';
 export type UserRole = 'citizen' | 'authority' | null;
 export type ThemeMode = 'light' | 'dark';
+
+export type ProbabilityLevel = 'High' | 'Medium' | 'Low';
+
+export interface RegionHazardDetail {
+  type: HazardType;
+  probability: ProbabilityLevel;
+  level: RiskLevel;
+  score: number;
+  seasonalMonths: string;
+  historicalEvents: number;
+  lastEvent?: string;
+}
+
+export interface RegionShelterSummary {
+  shelter: Shelter;
+  distanceKm: number;
+  occupancyPct: number;
+  availableSpaces: number;
+}
+
+export interface RegionResourceSummary {
+  vehiclesAndTeams: Resource[];
+  countsByType: Record<ResourceType, { total: number; available: number }>;
+  hospitalsNearby: number;
+  schoolsCount: number;
+  bridgesCount: number;
+}
+
+export interface RegionSummary {
+  id: string;
+  kind: 'district' | 'village' | 'zone';
+  name: string;
+  district: string;
+  state: string;
+  center: [number, number];
+  population: number;
+  areaSqKm: number;
+  densityPerSqKm: number;
+  carryingCapacity: number;
+  capacityStatus: 'under' | 'near' | 'over';
+  riskLevel: RiskLevel;
+  compositeRiskScore: number;
+  isEstimated: boolean;
+  hazards: RegionHazardDetail[];
+  priority: {
+    score: number;
+    stateRank: number;
+    stateTotalDistricts: number;
+    recommendedAction: RecommendedAction;
+    reasons: string[];
+    factors?: PriorityFactor[];
+  };
+  shelters: RegionShelterSummary[];
+  resources: RegionResourceSummary;
+  vulnerableCounts: VulnerableCounts | null;
+  zoneId?: string;
+  roadsBlocked?: boolean;
+  dataSource?: string;
+  disclaimer?: string;
+  lastUpdated?: string;
+}
+
+export interface DataSourceItem {
+  id: string;
+  name: string;
+  category: 'live' | 'historical' | 'estimated' | 'boundary';
+  sourceOrg: string;
+  sourceUrl: string;
+  licence: string;
+  status: string;
+  recordCount: number;
+  lastUpdated: string | null;
+  coverageNotes: string | null;
+  isLive: boolean;
+  isEstimated: boolean;
+}
+
+export interface DisasterEventRecord {
+  id: string;
+  district: string;
+  state: string;
+  disaster_type: string;
+  event_date: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  severity: string | null;
+  rainfall_mm: number | null;
+  affected_area: number | null;
+  source: string;
+  source_url: string;
+  data_timestamp: string;
+  confidence: string | null;
+  metadata?: Record<string, unknown> | null;
+}
+
+export interface DistrictGeoProperties {
+  id: string;
+  district: string;
+  state: string;
+  center: [number, number];
+  riskScore: number;
+  riskLevel: RiskLevel;
+  hasDetailedMock: boolean;
+}
+
+export interface DistrictGeoFeature {
+  type: 'Feature';
+  properties: DistrictGeoProperties;
+  geometry: Polygon | MultiPolygon;
+}
+
+export interface DistrictGeoCollection {
+  type: 'FeatureCollection';
+  features: DistrictGeoFeature[];
+}
+
+export interface StateGeoFeature {
+  type: 'Feature';
+  properties: {
+    state: string;
+    center: [number, number];
+  };
+  geometry: Polygon | MultiPolygon;
+}
+
+export interface StateGeoCollection {
+  type: 'FeatureCollection';
+  features: StateGeoFeature[];
+}
+
+export interface RegionSearchItem {
+  id: string;
+  kind: 'district' | 'village' | 'zone';
+  name: string;
+  district: string;
+  state: string;
+  center: [number, number];
+  riskLevel: RiskLevel;
+  riskScore: number;
+}

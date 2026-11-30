@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "metadata": {
+    "source": "IIT Delhi India Flood Inventory v3 (Zenodo 16994648)",
+    "totalDistrictEvents": 262,
+    "geolocatedFeatures": 0,
+    "generatedAt": "2026-11-30T16:01:24Z"
+  }
+}

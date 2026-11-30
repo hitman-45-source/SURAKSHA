@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, CheckCircle2, MapPin, Play, ShieldCheck, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AlertTriangle, CheckCircle2, MapPin, ShieldCheck, X } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -17,8 +18,10 @@ import { haversineKm } from '@/algorithms/haversine';
 import {
   AUTHORITY_REGIONS,
   AUTHORITY_REGION_KEYS,
+  matchesAuthorityRegion,
   type AuthorityRegionKey,
 } from '@/config/regions';
+import { TRANSPORT_COLORS } from '@/config/transportColors';
 import { useHabitations } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
@@ -27,13 +30,14 @@ import { useAppStore } from '@/store/useAppStore';
 import type { Allocation, Shelter } from '@/types';
 import { formatCompactIndian, formatIndianAxisTick, formatIndianNumber } from '@/utils/format';
 import { cn } from '@/lib/utils';
+import { ComputeButton } from '@/components/common/ComputeButton';
+import { CountUpValue } from '@/components/common/CountUpValue';
 import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { BaseMap } from '@/components/map/BaseMap';
 import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
 import { AllocationLinesLayer } from '@/components/map/RouteLayer';
 import { ShelterMarkers, type ShelterProjectedStat } from '@/components/map/ShelterMarkers';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/controls';
 
@@ -44,6 +48,7 @@ interface ToastMessage {
 
 export function AuthorityAllocationPage() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const zonesQuery = useZones();
@@ -52,7 +57,15 @@ export function AuthorityAllocationPage() {
 
   const [allocations, setAllocations] = useState<Allocation[]>([]);
   const [isRunning, setIsRunning] = useState(false);
+  const [allocSuccessFlash, setAllocSuccessFlash] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const successTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current !== null) window.clearTimeout(successTimerRef.current);
+    };
+  }, []);
 
   const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
   const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
@@ -65,7 +78,7 @@ export function AuthorityAllocationPage() {
     () =>
       zones.filter(
         (z) =>
-          (selectedRegion === 'ALL' || z.state === selectedRegion) &&
+          matchesAuthorityRegion(z, selectedRegion) &&
           (z.riskLevel === 'severe' || z.riskLevel === 'high'),
       ),
     [zones, selectedRegion],
@@ -80,8 +93,7 @@ export function AuthorityAllocationPage() {
   );
 
   const regionShelters = useMemo(
-    () =>
-      selectedRegion === 'ALL' ? shelters : shelters.filter((s) => s.state === selectedRegion),
+    () => shelters.filter((s) => matchesAuthorityRegion(s, selectedRegion)),
     [shelters, selectedRegion],
   );
 
@@ -123,6 +135,9 @@ export function AuthorityAllocationPage() {
         setAllocations(result);
         if (notifySuccess) {
           const totalPax = result.reduce((s, a) => s + a.people, 0);
+          setAllocSuccessFlash(true);
+          if (successTimerRef.current !== null) window.clearTimeout(successTimerRef.current);
+          successTimerRef.current = window.setTimeout(() => setAllocSuccessFlash(false), 2200);
           showToast({
             type: 'success',
             text: `Allocation complete: ${result.length} groups (${formatIndianNumber(totalPax)} evacuees) assigned.`,
@@ -333,21 +348,27 @@ export function AuthorityAllocationPage() {
                   </option>
                 ))}
               </select>
-              <Button onClick={handleRunClick} disabled={isRunning}>
-                <Play className="h-4 w-4" />
-                {isRunning ? 'Computing...' : t('authority.runAllocation')}
-              </Button>
+              <ComputeButton
+                isComputing={isRunning}
+                isSuccess={allocSuccessFlash}
+                idleLabel={t('authority.runAllocation')}
+                computingLabel="Computing..."
+                onClick={handleRunClick}
+              />
             </div>
           </CardHeader>
 
           <CardContent className="flex flex-wrap items-center gap-3 text-xs">
             <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
-              Groups Allocated: <strong>{regionAllocations.length}</strong>
+              Groups Allocated:{' '}
+              <strong>
+                <CountUpValue value={regionAllocations.length} duration={0.45} />
+              </strong>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
               Total Evacuees Assigned:{' '}
               <strong title={formatIndianNumber(totalAllocatedPeople)}>
-                {formatCompactIndian(totalAllocatedPeople)}
+                <CountUpValue value={totalAllocatedPeople} compact duration={0.55} />
               </strong>
               <span className="text-white/65" title={formatIndianNumber(totalRegionPop)}>
                 {' '}
@@ -442,15 +463,33 @@ export function AuthorityAllocationPage() {
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white/90">
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-0.5 w-5 bg-slate-200" />
+                    <span
+                      className="h-1 w-5 rounded-full"
+                      style={{
+                        backgroundColor: TRANSPORT_COLORS.land.darkContrastColor,
+                        boxShadow: `0 0 6px ${TRANSPORT_COLORS.land.darkContrastColor}90`,
+                      }}
+                    />
                     <span>Land (≤ 50 km)</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-0.5 w-5 border-b-2 border-dashed border-blue-400" />
+                    <span
+                      className="h-1 w-5 rounded-full border-b-2 border-dashed"
+                      style={{
+                        borderColor: TRANSPORT_COLORS.water.darkContrastColor,
+                        boxShadow: `0 0 6px ${TRANSPORT_COLORS.water.darkContrastColor}90`,
+                      }}
+                    />
                     <span>Water (≤ 80 km)</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-0.5 w-5 border-b-2 border-dotted border-violet-400" />
+                    <span
+                      className="h-1 w-5 rounded-full border-b-2 border-dotted"
+                      style={{
+                        borderColor: TRANSPORT_COLORS.air.darkContrastColor,
+                        boxShadow: `0 0 6px ${TRANSPORT_COLORS.air.darkContrastColor}90`,
+                      }}
+                    />
                     <span>Air (≤ 80 km)</span>
                   </span>
                 </div>
@@ -515,18 +554,26 @@ export function AuthorityAllocationPage() {
                       stackId="a"
                       name="Existing Occupancy"
                       fill="rgba(255,255,255,0.35)"
+                      isAnimationActive={!shouldReduceMotion}
+                      animationDuration={750}
                     />
                     <Bar
                       dataKey="allocated"
                       stackId="a"
                       name="Newly Allocated"
                       fill="rgba(56, 189, 248, 0.88)"
+                      isAnimationActive={!shouldReduceMotion}
+                      animationDuration={750}
+                      animationBegin={100}
                     />
                     <Bar
                       dataKey="safeLimit90"
                       name="90% Safe Cap"
                       fill="rgba(52, 211, 153, 0.85)"
                       radius={[4, 4, 0, 0]}
+                      isAnimationActive={!shouldReduceMotion}
+                      animationDuration={750}
+                      animationBegin={200}
                     />
                   </BarChart>
                 </ResponsiveContainer>
@@ -612,8 +659,24 @@ export function AuthorityAllocationPage() {
                               <Badge variant="outline">Standard</Badge>
                             )}
                           </td>
-                          <td className="whitespace-nowrap p-2.5 capitalize">
-                            {alloc.mode} · {alloc.distanceKm} km ({alloc.etaMinutes}m)
+                          <td className="whitespace-nowrap p-2.5">
+                            <span
+                              className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase"
+                              style={{
+                                borderColor: `${TRANSPORT_COLORS[alloc.mode].darkContrastColor}90`,
+                                backgroundColor: `${TRANSPORT_COLORS[alloc.mode].darkContrastColor}25`,
+                                color: TRANSPORT_COLORS[alloc.mode].darkContrastColor,
+                              }}
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: TRANSPORT_COLORS[alloc.mode].darkContrastColor }}
+                              />
+                              {alloc.mode}
+                            </span>
+                            <span className="ml-1.5 text-xs text-white/75">
+                              {alloc.distanceKm} km ({alloc.etaMinutes}m)
+                            </span>
                           </td>
                           <td className="min-w-[360px] p-2.5">
                             <div className="space-y-1">
@@ -687,33 +750,44 @@ export function AuthorityAllocationPage() {
         </Card>
 
         {/* Success / Error Toast */}
-        {toast && (
-          <div
-            role="status"
-            aria-live="polite"
-            className={cn(
-              'fixed bottom-5 right-5 z-[1250] flex max-w-md items-start gap-2.5 rounded-3xl border px-4 py-3 text-xs font-medium backdrop-blur-2xl shadow-2xl',
-              toast.type === 'success'
-                ? 'border-emerald-400/60 bg-slate-950/90 text-emerald-100'
-                : 'border-red-400/60 bg-slate-950/90 text-red-100',
-            )}
-          >
-            {toast.type === 'success' ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-            ) : (
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-            )}
-            <span className="flex-1">{toast.text}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="Close toast"
-              className="rounded-full p-0.5 hover:bg-white/15"
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              key={toast.text}
+              role="status"
+              aria-live="polite"
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 80 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 80 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0.1 }
+                  : { type: 'spring', stiffness: 320, damping: 28 }
+              }
+              className={cn(
+                'fixed bottom-5 right-5 z-[1250] flex max-w-md items-start gap-2.5 rounded-3xl border px-4 py-3 text-xs font-medium backdrop-blur-2xl shadow-2xl will-change-transform',
+                toast.type === 'success'
+                  ? 'border-emerald-400/60 bg-slate-950/90 text-emerald-100'
+                  : 'border-red-400/60 bg-slate-950/90 text-red-100',
+              )}
             >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        )}
+              {toast.type === 'success' ? (
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              ) : (
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+              )}
+              <span className="flex-1">{toast.text}</span>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                aria-label="Close toast"
+                className="rounded-full p-0.5 hover:bg-white/15"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </TooltipProvider>
   );

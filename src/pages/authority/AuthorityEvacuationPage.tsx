@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Zap } from 'lucide-react';
 import {
   Bar,
@@ -14,7 +15,8 @@ import { useTranslation } from 'react-i18next';
 import { useEvacuationPlan } from '@/hooks/useEvacuationPlan';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
-import { isAuthorityRegionKey } from '@/config/regions';
+import { getBackendDistrictId, isAuthorityRegionKey, matchesAuthorityRegion } from '@/config/regions';
+import { TRANSPORT_COLORS } from '@/config/transportColors';
 import { useAppStore } from '@/store/useAppStore';
 import type { TransportMode } from '@/types';
 import { formatIndianNumber, formatMinutesAsDuration } from '@/utils/format';
@@ -33,8 +35,10 @@ const ALL_MODES: TransportMode[] = ['land', 'water', 'air'];
 
 export function AuthorityEvacuationPage() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const activeEvacZoneId = useAppStore((s) => s.activeEvacZoneId);
   const setActiveEvacZoneId = useAppStore((s) => s.setActiveEvacZoneId);
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
 
   const [enabledModes, setEnabledModes] = useState<TransportMode[]>(['land', 'water', 'air']);
@@ -45,10 +49,23 @@ export function AuthorityEvacuationPage() {
   const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
   const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
 
-  const selectedZone = useMemo(
-    () => zones.find((z) => z.id === activeEvacZoneId) ?? zones[0] ?? null,
-    [zones, activeEvacZoneId],
-  );
+  const filteredZones = useMemo(() => {
+    if (!selectedRegion || selectedRegion === 'ALL' || selectedRegion.toLowerCase() === 'all') {
+      return zones;
+    }
+    const matching = zones.filter((z) => matchesAuthorityRegion(z, selectedRegion));
+    return matching.length > 0 ? matching : zones;
+  }, [zones, selectedRegion]);
+
+  const selectedZone = useMemo(() => {
+    const list = filteredZones.length > 0 ? filteredZones : zones;
+    if (activeEvacZoneId) {
+      const found = list.find((z) => z.id === activeEvacZoneId);
+      if (found) return found;
+    }
+    if (list.length === 0) return null;
+    return [...list].sort((a, b) => b.compositeRiskScore - a.compositeRiskScore)[0];
+  }, [filteredZones, zones, activeEvacZoneId]);
 
   const evacQuery = useEvacuationPlan(selectedZone?.id ?? null, enabledModes);
 
@@ -98,9 +115,9 @@ export function AuthorityEvacuationPage() {
   }));
 
   const modeColors: Record<TransportMode, string> = {
-    land: 'rgba(226, 232, 240, 0.85)',
-    water: 'rgba(56, 189, 248, 0.9)',
-    air: 'rgba(167, 139, 250, 0.9)',
+    land: TRANSPORT_COLORS.land.darkContrastColor,
+    water: TRANSPORT_COLORS.water.darkContrastColor,
+    air: TRANSPORT_COLORS.air.darkContrastColor,
   };
 
   return (
@@ -146,13 +163,16 @@ export function AuthorityEvacuationPage() {
                 const nextId = e.target.value;
                 setActiveEvacZoneId(nextId);
                 const nextZone = zones.find((z) => z.id === nextId);
-                if (nextZone && isAuthorityRegionKey(nextZone.state)) {
-                  setSelectedRegion(nextZone.state);
+                if (nextZone) {
+                  const canonicalDistrict = getBackendDistrictId(nextZone.district);
+                  if (isAuthorityRegionKey(canonicalDistrict)) {
+                    setSelectedRegion(canonicalDistrict);
+                  }
                 }
               }}
               className="h-10 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white backdrop-blur-md"
             >
-              {zones.map((z) => (
+              {filteredZones.map((z) => (
                 <option key={z.id} value={z.id}>
                   {z.riskLevel === 'severe' ? '[RED] ' : ''}
                   {z.name} ({z.district})
@@ -163,19 +183,34 @@ export function AuthorityEvacuationPage() {
             <div className="flex items-center gap-1.5">
               {ALL_MODES.map((m) => {
                 const active = enabledModes.includes(m);
+                const cfg = TRANSPORT_COLORS[m];
                 return (
                   <button
                     key={m}
                     type="button"
                     onClick={() => toggleMode(m)}
                     aria-pressed={active}
-                    className={cn(
-                      'rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase transition-colors',
+                    style={
                       active
-                        ? 'border-white bg-white text-slate-950 shadow-sm'
+                        ? {
+                            borderColor: cfg.darkContrastColor,
+                            backgroundColor: `${cfg.darkContrastColor}28`,
+                            color: '#FFFFFF',
+                            boxShadow: `0 0 10px ${cfg.darkContrastColor}40`,
+                          }
+                        : undefined
+                    }
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase transition-colors',
+                      active
+                        ? 'border-white font-bold'
                         : 'border-white/20 bg-white/10 text-white/75 hover:bg-white/20',
                     )}
                   >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: cfg.darkContrastColor }}
+                    />
                     {m}
                   </button>
                 );
@@ -242,7 +277,10 @@ export function AuthorityEvacuationPage() {
                     <div className="flex items-center gap-2">
                       <span
                         className="h-3 w-3 rounded-full"
-                        style={{ backgroundColor: modeColors[route.mode] }}
+                        style={{
+                          backgroundColor: modeColors[route.mode],
+                          boxShadow: `0 0 6px ${modeColors[route.mode]}90`,
+                        }}
                       />
                       <span className="text-sm font-bold uppercase text-white">
                         {t(`modes.${route.mode}`)}
@@ -346,8 +384,19 @@ export function AuthorityEvacuationPage() {
                     name === 'startAt' ? [`T+${value} min`, 'Start'] : [`${value} min`, 'Duration']
                   }
                 />
-                <Bar dataKey="startAt" stackId="gantt" fill="transparent" />
-                <Bar dataKey="duration" stackId="gantt" radius={[6, 6, 6, 6]}>
+                <Bar
+                  dataKey="startAt"
+                  stackId="gantt"
+                  fill="transparent"
+                  isAnimationActive={false}
+                />
+                <Bar
+                  dataKey="duration"
+                  stackId="gantt"
+                  radius={[6, 6, 6, 6]}
+                  isAnimationActive={!shouldReduceMotion}
+                  animationDuration={750}
+                >
                   {ganttData.map((entry, idx) => (
                     <Cell key={idx} fill={modeColors[entry.mode]} />
                   ))}
@@ -364,7 +413,19 @@ export function AuthorityEvacuationPage() {
               >
                 <div className="flex items-center justify-between font-bold">
                   <span>{p.group}</span>
-                  <Badge variant="outline" className="uppercase">
+                  <Badge
+                    variant="outline"
+                    className="uppercase font-bold"
+                    style={{
+                      borderColor: `${modeColors[p.mode]}90`,
+                      backgroundColor: `${modeColors[p.mode]}25`,
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    <span
+                      className="mr-1 h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: modeColors[p.mode] }}
+                    />
                     {p.mode}
                   </Badge>
                 </div>

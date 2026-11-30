@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import {
   Bar,
   BarChart,
@@ -13,7 +14,11 @@ import { useTranslation } from 'react-i18next';
 import { useHabitations } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
-import { isAuthorityRegionKey, type AuthorityRegionKey } from '@/config/regions';
+import {
+  isAuthorityRegionKey,
+  matchesAuthorityRegion,
+  type AuthorityRegionKey,
+} from '@/config/regions';
 import { useAppStore } from '@/store/useAppStore';
 import { formatCompactIndian, formatIndianAxisTick, formatIndianNumber } from '@/utils/format';
 import { CapacityBar } from '@/components/common/CapacityBar';
@@ -24,6 +29,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 export function AuthorityCapacityPage() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const [selectedZoneFilter, setSelectedZoneFilter] = useState<string>('ALL');
@@ -41,7 +47,7 @@ export function AuthorityCapacityPage() {
   const states = useMemo(() => Array.from(new Set(zones.map((z) => z.state))), [zones]);
 
   const filteredZones = useMemo(
-    () => (selectedRegion === 'ALL' ? zones : zones.filter((z) => z.state === selectedRegion)),
+    () => zones.filter((z) => matchesAuthorityRegion(z, selectedRegion)),
     [zones, selectedRegion],
   );
 
@@ -58,8 +64,7 @@ export function AuthorityCapacityPage() {
   );
 
   const filteredShelters = useMemo(
-    () =>
-      selectedRegion === 'ALL' ? shelters : shelters.filter((s) => s.state === selectedRegion),
+    () => shelters.filter((s) => matchesAuthorityRegion(s, selectedRegion)),
     [shelters, selectedRegion],
   );
 
@@ -169,12 +174,17 @@ export function AuthorityCapacityPage() {
                   name="Current Population"
                   fill="rgba(248, 113, 113, 0.88)"
                   radius={[6, 6, 0, 0]}
+                  isAnimationActive={!shouldReduceMotion}
+                  animationDuration={750}
                 />
                 <Bar
                   dataKey="carryingCapacity"
                   name="Safe Carrying Capacity"
                   fill="rgba(255, 255, 255, 0.45)"
                   radius={[6, 6, 0, 0]}
+                  isAnimationActive={!shouldReduceMotion}
+                  animationDuration={750}
+                  animationBegin={120}
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -215,11 +225,10 @@ export function AuthorityCapacityPage() {
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
               {filteredHabs.map((hab) => {
                 const parentZone = zoneById.get(hab.zoneId);
-                const vuln =
-                  hab.vulnerableCounts.elderly +
-                  hab.vulnerableCounts.children +
-                  hab.vulnerableCounts.disabled +
-                  hab.vulnerableCounts.pregnant;
+                const vc = hab.vulnerableCounts;
+                const vuln = vc
+                  ? vc.elderly + vc.children + vc.disabled + vc.pregnant
+                  : null;
                 return (
                   <div
                     key={hab.id}
@@ -239,7 +248,7 @@ export function AuthorityCapacityPage() {
                       <span>Households: {formatIndianNumber(hab.households)}</span>
                     </div>
                     <p className="mt-1 text-[11px] text-amber-300">
-                      Vulnerable: {formatIndianNumber(vuln)}
+                      Vulnerable: {vuln !== null ? formatIndianNumber(vuln) : 'Unavailable (no public census)'}
                     </p>
                   </div>
                 );

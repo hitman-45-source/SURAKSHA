@@ -47,7 +47,13 @@ export function CitizenRiskPage() {
         const lng = pos.coords.longitude;
         setCitizenLocation({ lat, lng });
 
-        const exactMatch = zones.find((z) => isPointInPolygon(lat, lng, z.geometry.coordinates[0]));
+        const exactMatch = zones.find((z) => {
+          const ring =
+            z.geometry.type === 'MultiPolygon'
+              ? (z.geometry.coordinates as number[][][][])[0]?.[0]
+              : (z.geometry.coordinates as number[][][])[0];
+          return ring ? isPointInPolygon(lat, lng, ring) : false;
+        });
         if (exactMatch) {
           setCitizenZoneId(exactMatch.id);
           setGeoMessage(`GPS verified inside ${exactMatch.name}, ${exactMatch.district}.`);

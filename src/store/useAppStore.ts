@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AuthorityRegionKey } from '@/config/regions';
+import { isAuthorityRegionKey, type AuthorityRegionKey } from '@/config/regions';
 import type {
   Alert,
   AppLanguage,
@@ -13,6 +13,9 @@ import type {
 } from '@/types';
 
 interface LayerVisibility {
+  districts: boolean;
+  states: boolean;
+  villages: boolean;
   zones: boolean;
   hazardIcons: boolean;
   heatmap: boolean;
@@ -72,10 +75,13 @@ export const useAppStore = create<AppState>()(
       selectedRiskFilters: [],
       selectedZoneId: null,
       selectedRegion: 'ALL',
-      activeEvacZoneId: 'Z-KER-01',
-      citizenZoneId: 'Z-KER-01',
+      activeEvacZoneId: null,
+      citizenZoneId: 'kl-wayanad',
       citizenLocation: null,
       layerVisibility: {
+        districts: true,
+        states: true,
+        villages: true,
         zones: true,
         hazardIcons: true,
         heatmap: false,
@@ -117,7 +123,15 @@ export const useAppStore = create<AppState>()(
           };
         }),
       setSelectedZoneId: (selectedZoneId) => set({ selectedZoneId }),
-      setSelectedRegion: (selectedRegion) => set({ selectedRegion }),
+      setSelectedRegion: (selectedRegion) => {
+        const normalized: AuthorityRegionKey =
+          typeof selectedRegion === 'string' && selectedRegion.toLowerCase() === 'all'
+            ? 'ALL'
+            : isAuthorityRegionKey(selectedRegion)
+              ? selectedRegion
+              : 'ALL';
+        set({ selectedRegion: normalized, activeEvacZoneId: null });
+      },
       setActiveEvacZoneId: (activeEvacZoneId) => set({ activeEvacZoneId }),
       setCitizenZoneId: (citizenZoneId) => set({ citizenZoneId }),
       setCitizenLocation: (citizenLocation) => set({ citizenLocation }),
@@ -138,6 +152,41 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'suraksha-app-store',
+      version: 3,
+      migrate: (persistedState: unknown) => {
+        const state = (persistedState ?? {}) as Partial<AppState>;
+        const reg = state.selectedRegion;
+        if (!reg || (typeof reg === 'string' && reg.toLowerCase() === 'all') || !isAuthorityRegionKey(reg)) {
+          state.selectedRegion = 'ALL';
+        }
+        if (state.citizenZoneId === 'Z-KER-01' || (state.citizenZoneId && state.citizenZoneId.startsWith('Z-'))) {
+          state.citizenZoneId = 'kl-wayanad';
+        }
+        if (state.activeEvacZoneId === 'Z-KER-01' || (state.activeEvacZoneId && state.activeEvacZoneId.startsWith('Z-'))) {
+          state.activeEvacZoneId = null;
+        }
+        if (state.selectedZoneId && state.selectedZoneId.startsWith('Z-')) {
+          state.selectedZoneId = null;
+        }
+        return state;
+      },
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          const reg = state.selectedRegion;
+          if (!reg || (typeof reg === 'string' && reg.toLowerCase() === 'all') || !isAuthorityRegionKey(reg)) {
+            state.selectedRegion = 'ALL';
+          }
+          if (state.citizenZoneId === 'Z-KER-01' || (state.citizenZoneId && state.citizenZoneId.startsWith('Z-'))) {
+            state.citizenZoneId = 'kl-wayanad';
+          }
+          if (state.activeEvacZoneId === 'Z-KER-01' || (state.activeEvacZoneId && state.activeEvacZoneId.startsWith('Z-'))) {
+            state.activeEvacZoneId = null;
+          }
+          if (state.selectedZoneId && state.selectedZoneId.startsWith('Z-')) {
+            state.selectedZoneId = null;
+          }
+        }
+      },
       partialize: (state) => ({
         role: state.role,
         officerName: state.officerName,

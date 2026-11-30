@@ -75,11 +75,8 @@ function buildDynamicPlan(zone: HazardZone, modes: TransportMode[]): EvacuationP
   const bestMode = bestRoute?.mode ?? 'land';
   const totalTime = bestRoute?.totalTimeMinutes ?? 120;
 
-  const vCount =
-    zone.vulnerableCounts.elderly +
-    zone.vulnerableCounts.disabled +
-    zone.vulnerableCounts.pregnant +
-    zone.vulnerableCounts.children;
+  const vc = zone.vulnerableCounts;
+  const vCount = vc ? vc.elderly + vc.disabled + vc.pregnant + vc.children : Math.round(zone.population * 0.25);
   const g1 = Math.min(zone.population, vCount);
   const g2 = Math.round((zone.population - g1) * 0.5);
   const g3 = Math.max(0, zone.population - g1 - g2);

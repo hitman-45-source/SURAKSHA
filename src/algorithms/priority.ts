@@ -14,14 +14,14 @@ export function computePriorityScore(zone: HazardZone): {
   // Normalize density against 3,500 / sqKm benchmark (typical dense town/floodplain cluster)
   const densityScore = Math.min(100, Math.round((zone.densityPerSqKm / 3500) * 100));
 
-  const vulnerableTotal =
-    zone.vulnerableCounts.elderly +
-    zone.vulnerableCounts.children +
-    zone.vulnerableCounts.disabled +
-    zone.vulnerableCounts.pregnant;
-  const vulnerablePct = zone.population > 0 ? (vulnerableTotal / zone.population) * 100 : 0;
+  const vc = zone.vulnerableCounts;
+  const vulnerableTotal = vc
+    ? vc.elderly + vc.children + vc.disabled + vc.pregnant
+    : 0;
+  const vulnerablePct =
+    vc && zone.population > 0 ? (vulnerableTotal / zone.population) * 100 : 0;
   // 40% vulnerable is treated as 100/100 vulnerability index
-  const vulnerabilityScore = Math.min(100, Math.round((vulnerablePct / 40) * 100));
+  const vulnerabilityScore = vc ? Math.min(100, Math.round((vulnerablePct / 40) * 100)) : 0;
 
   const capacityGapRatio =
     zone.population > zone.carryingCapacity
@@ -30,12 +30,14 @@ export function computePriorityScore(zone: HazardZone): {
   const capacityGapScore = Math.min(100, Math.round(capacityGapRatio * 200));
 
   // Infrastructure resilience score (0-100): hospitals, bridges, power stations, roads per population
-  const rawInfra =
-    zone.infrastructure.hospitals * 18 +
-    zone.infrastructure.schools * 4 +
-    zone.infrastructure.bridges * 5 +
-    zone.infrastructure.powerStations * 15 +
-    Math.min(25, zone.infrastructure.roadsKm * 0.4);
+  const infra = zone.infrastructure;
+  const rawInfra = infra
+    ? infra.hospitals * 18 +
+      infra.schools * 4 +
+      infra.bridges * 5 +
+      infra.powerStations * 15 +
+      Math.min(25, infra.roadsKm * 0.4)
+    : 40;
   const infraResilience = Math.min(100, Math.round(rawInfra));
   const infraDeficitScore = Math.max(0, 100 - infraResilience);
 

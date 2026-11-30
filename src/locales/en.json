@@ -95,7 +95,10 @@
   "map": {
     "layers": "Map Layers",
     "legend": "Legend",
-    "hazardZones": "Hazard Risk Zones",
+    "districts": "India Districts (Risk Shaded)",
+    "states": "State Borders",
+    "villages": "Villages (Zoom ≥ 10)",
+    "hazardZones": "Monitored Red/Focus Zones",
     "hazardIcons": "Hazard Symbols",
     "heatmap": "Population Density Heatmap",
     "shelters": "Safe Shelters (Clustered)",

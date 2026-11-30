@@ -2,8 +2,9 @@ import { AlertCircle, CheckCircle2, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useRehabilitation } from '@/hooks/useOperations';
 import type { RehabStage } from '@/types';
-import { formatCompactIndian, formatIndianNumber } from '@/utils/format';
+import { formatIndianNumber } from '@/utils/format';
 import { cn } from '@/lib/utils';
+import { CountUpValue } from '@/components/common/CountUpValue';
 import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -39,16 +40,16 @@ export function AuthorityRehabPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {STAGES.map((st) => {
           const matching = list.filter((r) => r.stage === st.key);
-          const pax = matching.reduce((s, r) => s + r.peopleCount, 0);
+          const pax = matching.reduce((s, r) => s + (r.peopleCount ?? 0), 0);
           return (
             <Card key={st.key}>
               <CardContent className="p-4">
                 <p className="text-xs font-medium text-white/70">{st.label}</p>
                 <p className="mt-1 text-3xl font-light tracking-tight text-white">
-                  {matching.length} groups
+                  <CountUpValue value={matching.length} /> groups
                 </p>
                 <p className="text-xs text-white/70" title={formatIndianNumber(pax)}>
-                  {formatCompactIndian(pax)} people
+                  <CountUpValue value={pax} compact /> people
                 </p>
               </CardContent>
             </Card>
@@ -78,10 +79,15 @@ export function AuthorityRehabPage() {
                     </div>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <Badge variant="outline">
-                        <Users className="h-3 w-3" /> {formatIndianNumber(rec.peopleCount)} people
+                        <Users className="h-3 w-3" />{' '}
+                        {rec.peopleCount != null ? `${formatIndianNumber(rec.peopleCount)} people` : 'Headcount unavailable'}
                       </Badge>
-                      <Badge variant="secondary">{rec.daysInCamp} days in camp</Badge>
-                      {rec.missingPersonsCount > 0 ? (
+                      <Badge variant="secondary">
+                        {rec.daysInCamp != null ? `${rec.daysInCamp} days in camp` : 'Camp days unavailable'}
+                      </Badge>
+                      {rec.missingPersonsCount == null ? (
+                        <Badge variant="outline">Missing count unavailable</Badge>
+                      ) : rec.missingPersonsCount > 0 ? (
                         <Badge variant="destructive">
                           <AlertCircle className="h-3 w-3" /> {rec.missingPersonsCount} missing
                         </Badge>

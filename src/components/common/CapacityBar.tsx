@@ -17,12 +17,12 @@ export function CapacityBar({
 }) {
   const safeCap = Math.max(1, capacity);
   const pct = Math.round((current / safeCap) * 100);
-  const barColor = pct > 90 ? 'bg-red-500' : pct >= 70 ? 'bg-amber-400' : 'bg-emerald-400';
+  const barColor = pct > 90 ? 'bg-red-500' : pct >= 70 ? 'bg-orange-400' : 'bg-emerald-400';
   const textTone =
     pct > 90
       ? 'text-red-200 font-semibold'
       : pct >= 70
-        ? 'text-amber-200 font-medium'
+        ? 'text-orange-200 font-medium'
         : 'text-emerald-200 font-medium';
 
   return (

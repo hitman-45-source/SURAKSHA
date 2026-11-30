@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getResourceModeColor } from '@/config/transportColors';
 import { useResources } from '@/hooks/useOperations';
 import { useZones } from '@/hooks/useZones';
+import { cn } from '@/lib/utils';
 import type { ResourceType } from '@/types';
 import { formatIndianNumber } from '@/utils/format';
 import { EmptyState, ErrorState, Loader } from '@/components/common/States';
@@ -54,20 +56,43 @@ export function AuthorityResourcesPage() {
           {t('authority.resourcesTitle')}
         </h1>
         <div className="flex flex-wrap gap-1.5">
-          {TYPES.map((tp) => (
-            <button
-              key={tp}
-              type="button"
-              onClick={() => setTypeFilter(tp)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium uppercase transition-colors ${
-                typeFilter === tp
-                  ? 'border-white bg-white text-slate-950'
-                  : 'border-white/20 bg-white/10 text-white hover:bg-white/20'
-              }`}
-            >
-              {tp.replace('_', ' ')}
-            </button>
-          ))}
+          {TYPES.map((tp) => {
+            const active = typeFilter === tp;
+            const modeColor = tp !== 'ALL' ? getResourceModeColor(tp) : null;
+            return (
+              <button
+                key={tp}
+                type="button"
+                onClick={() => setTypeFilter(tp)}
+                style={
+                  active && modeColor
+                    ? {
+                        borderColor: modeColor.darkContrastColor,
+                        backgroundColor: `${modeColor.darkContrastColor}28`,
+                        color: '#FFFFFF',
+                        boxShadow: `0 0 10px ${modeColor.darkContrastColor}40`,
+                      }
+                    : undefined
+                }
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium uppercase transition-colors',
+                  active && !modeColor
+                    ? 'border-white bg-white text-slate-950 font-bold'
+                    : !active
+                      ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                      : 'font-bold',
+                )}
+              >
+                {modeColor && (
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: modeColor.darkContrastColor }}
+                  />
+                )}
+                {tp.replace('_', ' ')}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -126,7 +151,19 @@ export function AuthorityResourcesPage() {
                     <tr key={res.id} className="transition-colors hover:bg-white/10">
                       <td className="p-2.5 font-semibold">{res.name}</td>
                       <td className="p-2.5">
-                        <Badge variant="outline" className="text-[10px] uppercase">
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] uppercase font-bold"
+                          style={{
+                            borderColor: `${getResourceModeColor(res.type).darkContrastColor}80`,
+                            backgroundColor: `${getResourceModeColor(res.type).darkContrastColor}20`,
+                            color: getResourceModeColor(res.type).darkContrastColor,
+                          }}
+                        >
+                          <span
+                            className="mr-1 inline-block h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: getResourceModeColor(res.type).darkContrastColor }}
+                          />
                           {res.type.replace('_', ' ')}
                         </Badge>
                       </td>
