@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { AuthorityRegionKey } from '@/config/regions';
 import type {
   Alert,
   AppLanguage,
@@ -29,6 +30,7 @@ interface AppState {
   selectedHazardFilters: HazardType[];
   selectedRiskFilters: RiskLevel[];
   selectedZoneId: string | null;
+  selectedRegion: AuthorityRegionKey;
   activeEvacZoneId: string | null;
   citizenZoneId: string;
   citizenLocation: { lat: number; lng: number } | null;
@@ -47,6 +49,7 @@ interface AppState {
   clearHazardFilters: () => void;
   toggleRiskFilter: (level: RiskLevel) => void;
   setSelectedZoneId: (zoneId: string | null) => void;
+  setSelectedRegion: (region: AuthorityRegionKey) => void;
   setActiveEvacZoneId: (zoneId: string | null) => void;
   setCitizenZoneId: (zoneId: string) => void;
   setCitizenLocation: (loc: { lat: number; lng: number } | null) => void;
@@ -68,6 +71,7 @@ export const useAppStore = create<AppState>()(
       selectedHazardFilters: [],
       selectedRiskFilters: [],
       selectedZoneId: null,
+      selectedRegion: 'ALL',
       activeEvacZoneId: 'Z-KER-01',
       citizenZoneId: 'Z-KER-01',
       citizenLocation: null,
@@ -113,6 +117,7 @@ export const useAppStore = create<AppState>()(
           };
         }),
       setSelectedZoneId: (selectedZoneId) => set({ selectedZoneId }),
+      setSelectedRegion: (selectedRegion) => set({ selectedRegion }),
       setActiveEvacZoneId: (activeEvacZoneId) => set({ activeEvacZoneId }),
       setCitizenZoneId: (citizenZoneId) => set({ citizenZoneId }),
       setCitizenLocation: (citizenLocation) => set({ citizenLocation }),
@@ -138,6 +143,7 @@ export const useAppStore = create<AppState>()(
         officerName: state.officerName,
         language: state.language,
         theme: state.theme,
+        selectedRegion: state.selectedRegion,
         citizenZoneId: state.citizenZoneId,
         customAlerts: state.customAlerts,
         safetySubmissions: state.safetySubmissions,

@@ -1,9 +1,12 @@
+import { memo, useMemo } from 'react';
 import L from 'leaflet';
 import { GeoJSON, Marker, Tooltip } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 import { HAZARDS } from '@/config/hazards';
 import { RISK_LEVELS } from '@/config/riskLevels';
 import type { HazardType, HazardZone } from '@/types';
 import { formatIndianNumber } from '@/utils/format';
+import { MapStatusOverlay } from './MapStatusOverlay';
 
 // Inline crisp SVG glyphs matching Lucide icons for Leaflet DivIcon markers
 const HAZARD_SVG_PATH: Record<HazardType, string> = {
@@ -21,8 +24,14 @@ const HAZARD_SVG_PATH: Record<HazardType, string> = {
     '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
 };
 
-function createHazardStackIcon(hazards: HazardType[]): L.DivIcon {
+const hazardIconCache = new Map<string, L.DivIcon>();
+
+function getHazardStackIcon(hazards: HazardType[]): L.DivIcon {
   const unique = hazards.slice(0, 3);
+  const cacheKey = unique.join('|');
+  const cached = hazardIconCache.get(cacheKey);
+  if (cached) return cached;
+
   const badges = unique
     .map((type, idx) => {
       const color = HAZARDS[type].color;
@@ -39,31 +48,73 @@ function createHazardStackIcon(hazards: HazardType[]): L.DivIcon {
     .join('');
 
   const width = 24 + (unique.length - 1) * 18;
-  return L.divIcon({
+  const icon = L.divIcon({
     className: 'suraksha-hazard-stack',
     html: `<div style="display:flex;align-items:center;">${badges}</div>`,
     iconSize: [width, 24],
     iconAnchor: [width / 2, 12],
   });
+  hazardIconCache.set(cacheKey, icon);
+  return icon;
 }
 
-export function HazardZoneLayer({
+export const HazardZoneLayer = memo(function HazardZoneLayer({
   zones,
   showPolygons = true,
   showIcons = true,
   selectedZoneId,
   onSelectZone,
+  isLoading,
+  isError,
+  errorMessage,
+  onRetry,
+  emptyMessage,
 }: {
   zones: HazardZone[];
   showPolygons?: boolean;
   showIcons?: boolean;
   selectedZoneId?: string | null;
   onSelectZone?: (zoneId: string) => void;
+  isLoading?: boolean;
+  isError?: boolean;
+  errorMessage?: string;
+  onRetry?: () => void;
+  emptyMessage?: string;
 }) {
+  const zoneEntries = useMemo(
+    () =>
+      zones.map((zone) => ({
+        zone,
+        feature: {
+          type: 'Feature',
+          properties: { id: zone.id },
+          geometry: zone.geometry,
+        } as GeoJSON.Feature,
+        icon: getHazardStackIcon(zone.hazards.map((h) => h.type)),
+      })),
+    [zones],
+  );
+
+  const showOverlay = Boolean(
+    isLoading || isError || (emptyMessage && !isLoading && !isError && zones.length === 0),
+  );
+
   return (
     <>
+      {showOverlay && (
+        <MapStatusOverlay
+          layerName="Hazard Zones"
+          isLoading={isLoading}
+          isError={isError}
+          errorMessage={errorMessage}
+          onRetry={onRetry}
+          isEmpty={Boolean(emptyMessage && zones.length === 0)}
+          emptyMessage={emptyMessage}
+        />
+      )}
+
       {showPolygons &&
-        zones.map((zone) => {
+        zoneEntries.map(({ zone, feature }) => {
           const cfg = RISK_LEVELS[zone.riskLevel];
           const isSelected = selectedZoneId === zone.id;
           const isSevere = zone.riskLevel === 'severe';
@@ -71,13 +122,7 @@ export function HazardZoneLayer({
           return (
             <GeoJSON
               key={`${zone.id}-${zone.riskLevel}-${isSelected}`}
-              data={
-                {
-                  type: 'Feature',
-                  properties: { id: zone.id },
-                  geometry: zone.geometry,
-                } as GeoJSON.Feature
-              }
+              data={feature}
               style={() => ({
                 color: isSelected ? '#0f172a' : cfg.color,
                 weight: isSelected ? 4 : isSevere ? 3 : 2,
@@ -105,17 +150,20 @@ export function HazardZoneLayer({
           );
         })}
 
-      {showIcons &&
-        zones.map((zone) => (
-          <Marker
-            key={`icon-${zone.id}`}
-            position={zone.center}
-            icon={createHazardStackIcon(zone.hazards.map((h) => h.type))}
-            eventHandlers={{
-              click: () => onSelectZone?.(zone.id),
-            }}
-          />
-        ))}
+      {showIcons && zoneEntries.length > 0 && (
+        <MarkerClusterGroup chunkedLoading chunkInterval={100} maxClusterRadius={40}>
+          {zoneEntries.map(({ zone, icon }) => (
+            <Marker
+              key={`icon-${zone.id}`}
+              position={zone.center}
+              icon={icon}
+              eventHandlers={{
+                click: () => onSelectZone?.(zone.id),
+              }}
+            />
+          ))}
+        </MarkerClusterGroup>
+      )}
     </>
   );
-}
+});

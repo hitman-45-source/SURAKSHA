@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { USE_MOCK } from '@/config/env';
+import type { AuthorityRegionKey } from '@/config/regions';
 import { useAppStore } from '@/store/useAppStore';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { SurakshaBrand } from '@/components/common/SurakshaBrand';
@@ -32,11 +33,13 @@ export function LandingPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const setRole = useAppStore((s) => s.setRole);
+  const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const storedOfficer = useAppStore((s) => s.officerName);
+  const storedRegion = useAppStore((s) => s.selectedRegion);
 
   const [loginOpen, setLoginOpen] = useState(false);
   const [officerInput, setOfficerInput] = useState(storedOfficer || 'District Disaster Officer');
-  const [jurisdiction, setJurisdiction] = useState('NDMA Multi-State Pilot (5 Regions)');
+  const [jurisdiction, setJurisdiction] = useState<AuthorityRegionKey>(storedRegion || 'ALL');
 
   const handleCitizen = () => {
     setRole('citizen');
@@ -45,7 +48,8 @@ export function LandingPage() {
 
   const handleAuthoritySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setRole('authority', `${officerInput.trim() || 'Disaster Officer'} · ${jurisdiction}`);
+    setSelectedRegion(jurisdiction);
+    setRole('authority', officerInput.trim() || 'District Disaster Officer');
     setLoginOpen(false);
     navigate('/authority');
   };
@@ -209,17 +213,15 @@ export function LandingPage() {
               <select
                 id="jurisdiction"
                 value={jurisdiction}
-                onChange={(e) => setJurisdiction(e.target.value)}
+                onChange={(e) => setJurisdiction(e.target.value as AuthorityRegionKey)}
                 className="flex h-10 w-full rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm text-white backdrop-blur-md"
               >
-                <option value="NDMA Multi-State Pilot (5 Regions)">
-                  NDMA Multi-State Pilot (All 5 Regions)
-                </option>
-                <option value="Wayanad DDMA (Kerala)">Wayanad DDMA (Kerala)</option>
-                <option value="Dhemaji & Majuli DDMA (Assam)">Dhemaji & Majuli DDMA (Assam)</option>
-                <option value="Puri & Ganjam OSDMA (Odisha)">Puri & Ganjam OSDMA (Odisha)</option>
-                <option value="Chamoli USDMA (Uttarakhand)">Chamoli USDMA (Uttarakhand)</option>
-                <option value="Kodagu KSDMA (Karnataka)">Kodagu KSDMA (Karnataka)</option>
+                <option value="ALL">NDMA Multi-State Pilot (All 5 Regions)</option>
+                <option value="Kerala">Wayanad DDMA (Kerala)</option>
+                <option value="Assam">Dhemaji & Majuli DDMA (Assam)</option>
+                <option value="Odisha">Puri & Ganjam OSDMA (Odisha)</option>
+                <option value="Uttarakhand">Chamoli USDMA (Uttarakhand)</option>
+                <option value="Karnataka">Kodagu KSDMA (Karnataka)</option>
               </select>
             </div>
             <div className="flex justify-end gap-2 pt-2">

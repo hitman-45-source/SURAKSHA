@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   FileBarChart2,
   GitBranch,
-  Layers,
   ListOrdered,
   LogOut,
   Map as MapIcon,
@@ -21,8 +20,11 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { USE_MOCK } from '@/config/env';
+import { formatAuthorityHeaderLocation } from '@/config/regions';
 import { useAlerts } from '@/hooks/useAlerts';
+import { useLastDataUpdatedAt } from '@/hooks/useLastUpdated';
 import { useAppStore } from '@/store/useAppStore';
+import { formatTimeStampIndian } from '@/utils/format';
 import { cn } from '@/lib/utils';
 import type { Alert } from '@/types';
 import { AlertToast } from '@/components/common/AlertToast';
@@ -51,12 +53,17 @@ export function AuthorityLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const officerName = useAppStore((s) => s.officerName);
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setRole = useAppStore((s) => s.setRole);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toastAlert, setToastAlert] = useState<Alert | null>(null);
 
   const { data: alerts } = useAlerts((incoming) => setToastAlert(incoming));
+  const lastUpdatedAt = useLastDataUpdatedAt();
   const severeCount = alerts?.filter((a) => a.severity === 'severe').length ?? 0;
+  const headerLocationText = formatAuthorityHeaderLocation(selectedRegion, officerName);
+  const dataSourceLabel = USE_MOCK ? t('app.mockBadge') : t('app.liveBackendBadge');
+  const lastUpdatedLabel = `${t('app.lastUpdated')}: ${formatTimeStampIndian(lastUpdatedAt)}`;
 
   const activeNav =
     NAV_ITEMS.find((item) =>
@@ -129,12 +136,39 @@ export function AuthorityLayout() {
           </nav>
 
           <div className="border-t border-white/15 p-2.5 text-xs text-white/75">
-            <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-3 py-2">
-              <Layers className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span className="truncate opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100">
-                {USE_MOCK ? t('app.mockBadge') : t('app.liveBackendBadge')}
-              </span>
-            </div>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3 py-2">
+                  <span
+                    className={cn(
+                      'h-2.5 w-2.5 shrink-0 rounded-full',
+                      USE_MOCK
+                        ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.75)]'
+                        : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]',
+                    )}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100">
+                    <span
+                      className={cn(
+                        'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
+                        USE_MOCK
+                          ? 'border-amber-400/50 bg-amber-500/20 text-amber-100'
+                          : 'border-emerald-400/50 bg-emerald-500/20 text-emerald-100',
+                      )}
+                    >
+                      {dataSourceLabel}
+                    </span>
+                    <p className="mt-1 truncate text-[10px] text-white/70">{lastUpdatedLabel}</p>
+                  </div>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent side="right" className="group-hover/sidebar:hidden">
+                <span>
+                  {dataSourceLabel} · {lastUpdatedLabel}
+                </span>
+              </TooltipContent>
+            </Tooltip>
             <button
               type="button"
               onClick={handleSwitchPortal}
@@ -201,7 +235,20 @@ export function AuthorityLayout() {
                   );
                 })}
               </nav>
-              <div className="border-t border-white/15 p-3">
+              <div className="space-y-2 border-t border-white/15 p-3">
+                <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs text-white/80">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={cn(
+                        'h-2 w-2 shrink-0 rounded-full',
+                        USE_MOCK ? 'bg-amber-400' : 'bg-emerald-400',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="font-semibold text-white">{dataSourceLabel}</span>
+                  </div>
+                  <p className="mt-0.5 text-[10px] text-white/70">{lastUpdatedLabel}</p>
+                </div>
                 <button
                   type="button"
                   onClick={handleSwitchPortal}
@@ -234,7 +281,7 @@ export function AuthorityLayout() {
                 </h1>
                 <p className="flex items-center gap-1.5 truncate text-xs text-white/70">
                   <MapPin className="h-3 w-3 shrink-0 text-white/70" aria-hidden="true" />
-                  <span className="truncate">{officerName}</span>
+                  <span className="truncate">{headerLocationText}</span>
                 </p>
               </div>
             </div>

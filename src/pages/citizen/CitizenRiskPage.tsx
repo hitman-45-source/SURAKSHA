@@ -10,7 +10,7 @@ import { formatIndianNumber } from '@/utils/format';
 import { CapacityBar } from '@/components/common/CapacityBar';
 import { HazardIcon } from '@/components/common/HazardIcon';
 import { RiskBadge } from '@/components/common/RiskBadge';
-import { ErrorState, Loader } from '@/components/common/States';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -77,8 +77,17 @@ export function CitizenRiskPage() {
   };
 
   if (zonesQuery.isLoading) return <Loader rows={4} />;
-  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
-  if (!activeZone) return null;
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (!activeZone) {
+    return (
+      <EmptyState
+        title="No monitored zones available"
+        description="Check connectivity or retry fetching hazard zones."
+      />
+    );
+  }
 
   const actionMeta = RECOMMENDED_ACTION_META[activeZone.recommendedAction];
 

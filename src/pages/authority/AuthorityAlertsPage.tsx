@@ -9,6 +9,7 @@ import type { AlertChannel, AppLanguage, HazardType, RiskLevel } from '@/types';
 import { formatRelativeTime } from '@/utils/format';
 import { HazardIcon } from '@/components/common/HazardIcon';
 import { RiskBadge } from '@/components/common/RiskBadge';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,8 +24,11 @@ const CHANNELS: { id: AlertChannel; label: string }[] = [
 
 export function AuthorityAlertsPage() {
   const { t } = useTranslation();
-  const { data: zones } = useZones();
-  const { data: alerts, broadcastAlert } = useAlerts();
+  const zonesQuery = useZones();
+  const alertsQuery = useAlerts();
+  const zones = zonesQuery.data;
+  const alerts = alertsQuery.data;
+  const { broadcastAlert } = alertsQuery;
 
   const [hazard, setHazard] = useState<HazardType>('flood');
   const [severity, setSeverity] = useState<RiskLevel>('severe');
@@ -65,6 +69,14 @@ export function AuthorityAlertsPage() {
       },
     );
   };
+
+  if (alertsQuery.isLoading || zonesQuery.isLoading) return <Loader rows={5} />;
+  if (alertsQuery.isError) {
+    return <ErrorState message={alertsQuery.error.message} onRetry={() => alertsQuery.refetch()} />;
+  }
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
 
   const previewText = previewLang === 'hi' ? msgHi : previewLang === 'kn' ? msgKn : msgEn;
 
@@ -264,27 +276,34 @@ export function AuthorityAlertsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2.5">
-          {(alerts ?? []).map((a) => (
-            <div
-              key={a.id}
-              className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-white/10 p-3.5 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex items-start gap-3">
-                <HazardIcon type={a.hazard} size="md" />
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-white">{a.title}</span>
-                    <Badge variant="outline">{a.source}</Badge>
-                    <span className="text-[11px] text-white/65">
-                      {formatRelativeTime(a.issuedAt)}
-                    </span>
+          {(alerts ?? []).length === 0 ? (
+            <EmptyState
+              title="No active or historical alerts"
+              description="Broadcast a new emergency alert using the form above."
+            />
+          ) : (
+            (alerts ?? []).map((a) => (
+              <div
+                key={a.id}
+                className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-white/10 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="flex items-start gap-3">
+                  <HazardIcon type={a.hazard} size="md" />
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-bold text-white">{a.title}</span>
+                      <Badge variant="outline">{a.source}</Badge>
+                      <span className="text-[11px] text-white/65">
+                        {formatRelativeTime(a.issuedAt)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-white/80">{a.message}</p>
                   </div>
-                  <p className="mt-1 text-xs text-white/80">{a.message}</p>
                 </div>
+                <RiskBadge level={a.severity} />
               </div>
-              <RiskBadge level={a.severity} />
-            </div>
-          ))}
+            ))
+          )}
         </CardContent>
       </Card>
     </div>

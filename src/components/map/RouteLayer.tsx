@@ -1,5 +1,8 @@
+import { memo, useMemo } from 'react';
 import { Circle, Polyline, Tooltip } from 'react-leaflet';
 import type { Allocation, Habitation, Route, Shelter } from '@/types';
+import { formatIndianNumber } from '@/utils/format';
+import { MapStatusOverlay } from './MapStatusOverlay';
 
 const ROUTE_STYLES = {
   land: { color: '#334155', dashArray: undefined, weight: 3.5 },
@@ -7,11 +10,39 @@ const ROUTE_STYLES = {
   air: { color: '#7c3aed', dashArray: '2 6', weight: 3.5 },
 };
 
-export function RouteLayer({ routes, visible = true }: { routes: Route[]; visible?: boolean }) {
-  if (!visible || routes.length === 0) return null;
+export const RouteLayer = memo(function RouteLayer({
+  routes,
+  visible = true,
+  isLoading,
+  isError,
+  errorMessage,
+  onRetry,
+  emptyMessage,
+}: {
+  routes: Route[];
+  visible?: boolean;
+  isLoading?: boolean;
+  isError?: boolean;
+  errorMessage?: string;
+  onRetry?: () => void;
+  emptyMessage?: string;
+}) {
+  if (!visible) return null;
 
   return (
     <>
+      {(isLoading || isError || (emptyMessage && routes.length === 0)) && (
+        <MapStatusOverlay
+          layerName="Evacuation Routes"
+          isLoading={isLoading}
+          isError={isError}
+          errorMessage={errorMessage}
+          onRetry={onRetry}
+          isEmpty={Boolean(emptyMessage && routes.length === 0)}
+          emptyMessage={emptyMessage}
+        />
+      )}
+
       {routes.map((route, idx) => {
         const base = ROUTE_STYLES[route.mode];
         return (
@@ -41,79 +72,120 @@ export function RouteLayer({ routes, visible = true }: { routes: Route[]; visibl
       })}
     </>
   );
-}
+});
 
 /**
  * Renders exactly ONE route line per habitation to its primary assigned shelter,
  * following road/water/air waypoints so land lines never cross open sea.
  */
-export function AllocationLinesLayer({
+export const AllocationLinesLayer = memo(function AllocationLinesLayer({
   allocations,
   habitations,
   shelters,
+  isLoading,
+  isError,
+  errorMessage,
+  onRetry,
+  emptyMessage,
 }: {
   allocations: Allocation[];
   habitations: Habitation[];
   shelters: Shelter[];
+  isLoading?: boolean;
+  isError?: boolean;
+  errorMessage?: string;
+  onRetry?: () => void;
+  emptyMessage?: string;
 }) {
-  const habMap = new Map(habitations.map((h) => [h.id, h]));
-  const shelterMap = new Map(shelters.map((s) => [s.id, s]));
+  const renderedLines = useMemo(() => {
+    const habMap = new Map(habitations.map((h) => [h.id, h]));
+    const shelterMap = new Map(shelters.map((s) => [s.id, s]));
 
-  // Deduplicate to strictly one line per habitation (picking the primary / largest allocation)
-  const primaryByHab = new Map<string, Allocation>();
-  for (const alloc of allocations) {
-    const existing = primaryByHab.get(alloc.habitationId);
-    if (!existing || alloc.people > existing.people) {
-      primaryByHab.set(alloc.habitationId, alloc);
+    // Deduplicate to strictly one line per habitation (picking the primary / largest allocation)
+    const primaryByHab = new Map<string, Allocation>();
+    for (const alloc of allocations) {
+      const existing = primaryByHab.get(alloc.habitationId);
+      if (!existing || alloc.people > existing.people) {
+        primaryByHab.set(alloc.habitationId, alloc);
+      }
     }
-  }
+
+    const lines: {
+      alloc: Allocation;
+      hab: Habitation;
+      shelter: Shelter;
+      positions: [number, number][];
+      style: (typeof ROUTE_STYLES)[keyof typeof ROUTE_STYLES];
+    }[] = [];
+
+    for (const alloc of primaryByHab.values()) {
+      const hab = habMap.get(alloc.habitationId);
+      const shelter = shelterMap.get(alloc.shelterId);
+      if (!hab || !shelter) continue;
+
+      const positions: [number, number][] =
+        alloc.routePath && alloc.routePath.length >= 2
+          ? alloc.routePath
+          : [
+              [hab.lat, hab.lng],
+              [shelter.lat, shelter.lng],
+            ];
+      lines.push({
+        alloc,
+        hab,
+        shelter,
+        positions,
+        style: ROUTE_STYLES[alloc.mode],
+      });
+    }
+
+    return lines;
+  }, [allocations, habitations, shelters]);
 
   return (
     <>
-      {Array.from(primaryByHab.values()).map((alloc) => {
-        const hab = habMap.get(alloc.habitationId);
-        const shelter = shelterMap.get(alloc.shelterId);
-        if (!hab || !shelter) return null;
-        const style = ROUTE_STYLES[alloc.mode];
-        const positions: [number, number][] =
-          alloc.routePath && alloc.routePath.length >= 2
-            ? alloc.routePath
-            : [
-                [hab.lat, hab.lng],
-                [shelter.lat, shelter.lng],
-              ];
+      {(isLoading || isError || (emptyMessage && renderedLines.length === 0)) && (
+        <MapStatusOverlay
+          layerName="Allocation Routes"
+          isLoading={isLoading}
+          isError={isError}
+          errorMessage={errorMessage}
+          onRetry={onRetry}
+          isEmpty={Boolean(emptyMessage && renderedLines.length === 0)}
+          emptyMessage={emptyMessage}
+        />
+      )}
 
-        return (
-          <Polyline
-            key={alloc.habitationId}
-            positions={positions}
-            pathOptions={{
-              color: style.color,
-              dashArray: style.dashArray,
-              weight: style.weight,
-              opacity: 0.85,
-            }}
-          >
-            <Tooltip sticky>
-              <div className="text-xs">
-                <p className="font-semibold">
-                  {hab.name} → {shelter.name}
-                </p>
-                <p>
-                  {alloc.people.toLocaleString('en-IN')} people · {alloc.distanceKm} km ·{' '}
-                  {alloc.mode.toUpperCase()}
-                  {alloc.vulnerableFirst ? ' · Priority: Vulnerable First' : ''}
-                </p>
-              </div>
-            </Tooltip>
-          </Polyline>
-        );
-      })}
+      {renderedLines.map(({ alloc, hab, shelter, positions, style }) => (
+        <Polyline
+          key={alloc.habitationId}
+          positions={positions}
+          pathOptions={{
+            color: style.color,
+            dashArray: style.dashArray,
+            weight: style.weight,
+            opacity: 0.85,
+          }}
+        >
+          <Tooltip sticky>
+            <div className="text-xs">
+              <p className="font-semibold">
+                {hab.name} → {shelter.name}
+              </p>
+              <p>
+                {formatIndianNumber(alloc.people)} people · {alloc.distanceKm} km ·{' '}
+                {alloc.mode.toUpperCase()}
+                {alloc.vulnerableFirst ? ' · Priority: Vulnerable First' : ''}
+              </p>
+            </div>
+          </Tooltip>
+        </Polyline>
+      ))}
     </>
   );
-}
+});
 
-export function SimulationCircleLayer({
+export const SimulationCircleLayer = memo(function SimulationCircleLayer({
   lat,
   lng,
   radiusKm,
@@ -135,4 +207,4 @@ export function SimulationCircleLayer({
       }}
     />
   );
-}
+});

@@ -14,14 +14,20 @@ import { useTranslation } from 'react-i18next';
 import { buildAllocationRoutePath, selectModeWithinRange } from '@/algorithms/allocation';
 import { MODE_DEFAULTS } from '@/algorithms/evacuationTime';
 import { haversineKm } from '@/algorithms/haversine';
+import {
+  AUTHORITY_REGIONS,
+  AUTHORITY_REGION_KEYS,
+  type AuthorityRegionKey,
+} from '@/config/regions';
 import { useHabitations } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import { runAllocation } from '@/services/allocationService';
+import { useAppStore } from '@/store/useAppStore';
 import type { Allocation, Shelter } from '@/types';
-import { formatIndianNumber } from '@/utils/format';
+import { formatCompactIndian, formatIndianAxisTick, formatIndianNumber } from '@/utils/format';
 import { cn } from '@/lib/utils';
-import { ErrorState, Loader } from '@/components/common/States';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { BaseMap } from '@/components/map/BaseMap';
 import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
 import { AllocationLinesLayer } from '@/components/map/RouteLayer';
@@ -31,62 +37,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/controls';
 
-type RegionKey = 'Kerala' | 'Assam' | 'Odisha' | 'Uttarakhand' | 'Karnataka' | 'ALL';
-
-const REGION_CONFIG: Record<
-  RegionKey,
-  {
-    label: string;
-    stateLabel: string;
-    districtsLabel: string;
-    center: [number, number];
-    zoom: number;
-  }
-> = {
-  Kerala: {
-    label: 'Kerala (Wayanad)',
-    stateLabel: 'Kerala',
-    districtsLabel: 'Wayanad',
-    center: [11.63, 76.11],
-    zoom: 10,
-  },
-  Assam: {
-    label: 'Assam (Brahmaputra)',
-    stateLabel: 'Assam',
-    districtsLabel: 'Dhemaji, Majuli, Golaghat, Barpeta, Jorhat, Dibrugarh',
-    center: [26.95, 93.1],
-    zoom: 7,
-  },
-  Odisha: {
-    label: 'Odisha (Puri / Ganjam)',
-    stateLabel: 'Odisha',
-    districtsLabel: 'Puri, Khordha, Ganjam, Jagatsinghpur',
-    center: [19.86, 85.82],
-    zoom: 9,
-  },
-  Uttarakhand: {
-    label: 'Uttarakhand (Chamoli)',
-    stateLabel: 'Uttarakhand',
-    districtsLabel: 'Chamoli, Rudraprayag, Tehri Garhwal, Uttarkashi',
-    center: [30.45, 79.05],
-    zoom: 9,
-  },
-  Karnataka: {
-    label: 'Karnataka (Kodagu)',
-    stateLabel: 'Karnataka',
-    districtsLabel: 'Kodagu, Dakshina Kannada',
-    center: [12.42, 75.55],
-    zoom: 9,
-  },
-  ALL: {
-    label: 'All High/Severe Zones',
-    stateLabel: 'All 5 Pilot States',
-    districtsLabel: 'Wayanad, Dhemaji, Majuli, Puri, Chamoli, Kodagu',
-    center: [21.5, 82.0],
-    zoom: 5,
-  },
-};
-
 interface ToastMessage {
   type: 'success' | 'error';
   text: string;
@@ -94,11 +44,12 @@ interface ToastMessage {
 
 export function AuthorityAllocationPage() {
   const { t } = useTranslation();
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
+  const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const zonesQuery = useZones();
   const sheltersQuery = useShelters();
   const habsQuery = useHabitations();
 
-  const [selectedRegion, setSelectedRegion] = useState<RegionKey>('Kerala');
   const [allocations, setAllocations] = useState<Allocation[]>([]);
   const [isRunning, setIsRunning] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
@@ -107,7 +58,7 @@ export function AuthorityAllocationPage() {
   const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
   const habitations = useMemo(() => habsQuery.data ?? [], [habsQuery.data]);
 
-  const regionMeta = REGION_CONFIG[selectedRegion];
+  const regionMeta = AUTHORITY_REGIONS[selectedRegion];
 
   // Filter zones, habitations, and shelters strictly by selectedRegion
   const regionZones = useMemo(
@@ -280,16 +231,23 @@ export function AuthorityAllocationPage() {
 
   const sheltersOver90 = useMemo(() => shelterStats.filter((st) => st.isOver90), [shelterStats]);
 
-  const chartData = useMemo(
-    () =>
-      shelterStats.map((st) => ({
-        name: st.shelter.name.split(' ').slice(0, 2).join(' '),
-        fullName: st.shelter.name,
-        existing: st.existingOccupancy,
-        allocated: st.newlyAllocated,
-        safeLimit90: st.safeCap90,
-        projectedPct: st.projectedPct,
-      })),
+  const chartData = useMemo(() => {
+    const sorted =
+      shelterStats.length > 15
+        ? [...shelterStats].sort((a, b) => b.projectedPct - a.projectedPct).slice(0, 15)
+        : shelterStats;
+    return sorted.map((st) => ({
+      name: st.shelter.name.split(' ').slice(0, 2).join(' '),
+      fullName: st.shelter.name,
+      existing: st.existingOccupancy,
+      allocated: st.newlyAllocated,
+      safeLimit90: st.safeCap90,
+      projectedPct: st.projectedPct,
+    }));
+  }, [shelterStats]);
+
+  const shelterStatById = useMemo(
+    () => new Map(shelterStats.map((st) => [st.shelter.id, st])),
     [shelterStats],
   );
 
@@ -325,7 +283,17 @@ export function AuthorityAllocationPage() {
   if (zonesQuery.isLoading || sheltersQuery.isLoading || habsQuery.isLoading) {
     return <Loader rows={5} />;
   }
-  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
+  if (habsQuery.isError) {
+    return <ErrorState message={habsQuery.error.message} onRetry={() => habsQuery.refetch()} />;
+  }
 
   const totalAllocatedPeople = regionAllocations.reduce((s, a) => s + a.people, 0);
   const totalRegionPop = regionHabitations.reduce((s, h) => s + h.population, 0);
@@ -353,15 +321,15 @@ export function AuthorityAllocationPage() {
                 aria-label="Select region for allocation"
                 value={selectedRegion}
                 onChange={(e) => {
-                  const nextRegion = e.target.value as RegionKey;
+                  const nextRegion = e.target.value as AuthorityRegionKey;
                   setSelectedRegion(nextRegion);
                   setAllocations([]);
                 }}
                 className="h-10 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white backdrop-blur-md"
               >
-                {(Object.keys(REGION_CONFIG) as RegionKey[]).map((key) => (
+                {AUTHORITY_REGION_KEYS.map((key) => (
                   <option key={key} value={key}>
-                    {REGION_CONFIG[key].label}
+                    {key === 'ALL' ? 'All India (High/Severe Zones)' : AUTHORITY_REGIONS[key].label}
                   </option>
                 ))}
               </select>
@@ -377,8 +345,14 @@ export function AuthorityAllocationPage() {
               Groups Allocated: <strong>{regionAllocations.length}</strong>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
-              Total Evacuees Assigned: <strong>{formatIndianNumber(totalAllocatedPeople)}</strong>
-              <span className="text-white/65"> / {formatIndianNumber(totalRegionPop)}</span>
+              Total Evacuees Assigned:{' '}
+              <strong title={formatIndianNumber(totalAllocatedPeople)}>
+                {formatCompactIndian(totalAllocatedPeople)}
+              </strong>
+              <span className="text-white/65" title={formatIndianNumber(totalRegionPop)}>
+                {' '}
+                / {formatCompactIndian(totalRegionPop)}
+              </span>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2 backdrop-blur-md">
               Vulnerable-First Groups:{' '}
@@ -434,13 +408,33 @@ export function AuthorityAllocationPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5">
-              <BaseMap center={regionMeta.center} zoom={regionMeta.zoom} className="h-[360px]">
-                <HazardZoneLayer zones={regionZones} showIcons={false} />
-                <ShelterMarkers shelters={regionShelters} projectedStats={projectedStatsMap} />
+              <BaseMap
+                center={regionMeta.center}
+                zoom={regionMeta.zoom}
+                className="h-[360px]"
+                isEmpty={regionZones.length === 0 && regionShelters.length === 0}
+                emptyMessage="No high/severe hazard zones or shelters found in this region"
+              >
+                <HazardZoneLayer
+                  zones={regionZones}
+                  showIcons={false}
+                  isLoading={zonesQuery.isLoading}
+                  isError={zonesQuery.isError}
+                  onRetry={() => zonesQuery.refetch()}
+                />
+                <ShelterMarkers
+                  shelters={regionShelters}
+                  projectedStats={projectedStatsMap}
+                  isLoading={sheltersQuery.isLoading}
+                  isError={sheltersQuery.isError}
+                  onRetry={() => sheltersQuery.refetch()}
+                  emptyMessage={regionShelters.length === 0 ? 'No regional shelters' : undefined}
+                />
                 <AllocationLinesLayer
                   allocations={regionAllocations}
                   habitations={regionHabitations}
                   shelters={regionShelters}
+                  isLoading={isRunning}
                 />
               </BaseMap>
 
@@ -476,9 +470,10 @@ export function AuthorityAllocationPage() {
             </CardHeader>
             <CardContent className="h-[404px]">
               {chartData.length === 0 ? (
-                <div className="flex h-full items-center justify-center text-xs text-white/70">
-                  No regional shelters found for this selection.
-                </div>
+                <EmptyState
+                  title="No regional shelters"
+                  description="Switch region or verify shelter inventory."
+                />
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 10, right: 16, left: 0, bottom: 28 }}>
@@ -498,6 +493,7 @@ export function AuthorityAllocationPage() {
                     <YAxis
                       tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.8)' }}
                       stroke="rgba(255,255,255,0.25)"
+                      tickFormatter={formatIndianAxisTick}
                     />
                     <RechartsTooltip
                       contentStyle={{
@@ -564,11 +560,14 @@ export function AuthorityAllocationPage() {
           </CardHeader>
           <CardContent className="overflow-x-auto">
             {regionAllocations.length === 0 ? (
-              <p className="py-8 text-center text-xs text-white/70">
-                {isRunning
-                  ? 'Computing overcrowding-free shelter allocations...'
-                  : 'No allocations generated yet. Click "Run Smart Allocation".'}
-              </p>
+              isRunning ? (
+                <Loader rows={4} label="Computing overcrowding-free shelter allocations..." />
+              ) : (
+                <EmptyState
+                  title="No allocations generated yet"
+                  description="Select a region with high/severe zones or click Run Smart Allocation."
+                />
+              )
             ) : (
               <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/5">
                 <table className="w-full border-collapse text-left text-xs text-white">
@@ -586,7 +585,7 @@ export function AuthorityAllocationPage() {
                   </thead>
                   <tbody className="divide-y divide-white/10">
                     {regionAllocations.map((alloc) => {
-                      const st = shelterStats.find((x) => x.shelter.id === alloc.shelterId);
+                      const st = shelterStatById.get(alloc.shelterId);
                       const fullAssignedLabel = st
                         ? `${st.shelter.name} (${st.shelter.district} · ${formatIndianNumber(
                             st.projectedOccupancy,

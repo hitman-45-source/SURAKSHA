@@ -1,14 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Compass, FilterX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
+import { AUTHORITY_REGIONS, AUTHORITY_REGION_KEYS } from '@/config/regions';
 import { useAlerts } from '@/hooks/useAlerts';
 import { useEvacuationPlan } from '@/hooks/useEvacuationPlan';
 import { useDensityPoints, useResources } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import { useAppStore } from '@/store/useAppStore';
-import { formatIndianNumber } from '@/utils/format';
+import { formatCompactIndian, formatIndianNumber } from '@/utils/format';
 import { cn } from '@/lib/utils';
 import { HazardIcon } from '@/components/common/HazardIcon';
 import { RiskBadge } from '@/components/common/RiskBadge';
@@ -23,17 +24,10 @@ import { ResourceMarkers } from '@/components/map/ResourceMarkers';
 import { RouteLayer } from '@/components/map/RouteLayer';
 import { ShelterMarkers } from '@/components/map/ShelterMarkers';
 
-const REGION_PRESETS: { label: string; center: [number, number]; zoom: number }[] = [
-  { label: 'All India', center: [21.5, 82.0], zoom: 5 },
-  { label: 'Wayanad (KL)', center: [11.61, 76.11], zoom: 10 },
-  { label: 'Brahmaputra (AS)', center: [26.98, 93.8], zoom: 8 },
-  { label: 'Puri / Chilika (OD)', center: [19.78, 85.82], zoom: 9 },
-  { label: 'Joshimath (UK)', center: [30.49, 79.15], zoom: 9 },
-  { label: 'Kodagu (KA)', center: [12.42, 75.73], zoom: 10 },
-];
-
 export function AuthorityCommandMapPage() {
   const { t } = useTranslation();
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
+  const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const selectedHazardFilters = useAppStore((s) => s.selectedHazardFilters);
   const toggleHazardFilter = useAppStore((s) => s.toggleHazardFilter);
   const clearHazardFilters = useAppStore((s) => s.clearHazardFilters);
@@ -41,9 +35,15 @@ export function AuthorityCommandMapPage() {
   const setSelectedZoneId = useAppStore((s) => s.setSelectedZoneId);
   const layerVisibility = useAppStore((s) => s.layerVisibility);
 
-  const [viewport, setViewport] = useState<{ center: [number, number]; zoom: number }>(
-    REGION_PRESETS[0],
-  );
+  const [viewport, setViewport] = useState<{ center: [number, number]; zoom: number }>(() => {
+    const meta = AUTHORITY_REGIONS[selectedRegion];
+    return { center: meta.center, zoom: meta.zoom };
+  });
+
+  useEffect(() => {
+    const meta = AUTHORITY_REGIONS[selectedRegion];
+    setViewport({ center: meta.center, zoom: meta.zoom });
+  }, [selectedRegion]);
 
   const zonesQuery = useZones(
     selectedHazardFilters.length > 0 ? { hazards: selectedHazardFilters } : undefined,
@@ -90,6 +90,11 @@ export function AuthorityCommandMapPage() {
   if (zonesQuery.isError) {
     return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
   }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
@@ -121,10 +126,14 @@ export function AuthorityCommandMapPage() {
               <p className="text-[11px] font-medium uppercase tracking-wider text-white/70">
                 {t('kpi.peopleInRedZones')}
               </p>
-              <p className="mt-0.5 text-4xl font-extralight tracking-tight text-white sm:text-5xl">
-                {formatIndianNumber(redZonePeopleTotal)}
+              <p
+                className="mt-0.5 text-4xl font-extralight tracking-tight text-white sm:text-5xl"
+                title={formatIndianNumber(redZonePeopleTotal)}
+              >
+                {formatCompactIndian(redZonePeopleTotal)}
               </p>
               <p className="mt-0.5 text-xs text-white/70">
+                {formatIndianNumber(redZonePeopleTotal)} residents ·{' '}
                 {allZones.filter((z) => z.riskLevel === 'severe').length} active red zones
               </p>
             </div>
@@ -138,21 +147,28 @@ export function AuthorityCommandMapPage() {
               <Compass className="h-3.5 w-3.5" />
               Focus:
             </span>
-            {REGION_PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() => setViewport({ center: preset.center, zoom: preset.zoom })}
-                className={cn(
-                  'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
-                  viewport.center[0] === preset.center[0] && viewport.center[1] === preset.center[1]
-                    ? 'border-white bg-white text-slate-950 shadow-sm'
-                    : 'border-white/20 bg-white/10 text-white/85 hover:bg-white/20',
-                )}
-              >
-                {preset.label}
-              </button>
-            ))}
+            {AUTHORITY_REGION_KEYS.map((key) => {
+              const preset = AUTHORITY_REGIONS[key];
+              const isSelected = selectedRegion === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setSelectedRegion(key);
+                    setViewport({ center: preset.center, zoom: preset.zoom });
+                  }}
+                  className={cn(
+                    'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                    isSelected
+                      ? 'border-white bg-white text-slate-950 shadow-sm'
+                      : 'border-white/20 bg-white/10 text-white/85 hover:bg-white/20',
+                  )}
+                >
+                  {preset.shortLabel}
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -201,7 +217,15 @@ export function AuthorityCommandMapPage() {
 
         {/* Main Command Map + Floating Glass Overlays */}
         <div className="relative">
-          <BaseMap center={viewport.center} zoom={viewport.zoom} className="h-[520px] lg:h-[600px]">
+          <BaseMap
+            center={viewport.center}
+            zoom={viewport.zoom}
+            className="h-[520px] lg:h-[600px]"
+            isEmpty={zones.length === 0 && !zonesQuery.isLoading && !zonesQuery.isError}
+            emptyMessage="No hazard zones match active filters"
+            emptyActionLabel={selectedHazardFilters.length > 0 ? 'Clear Hazard Filters' : undefined}
+            onEmptyAction={selectedHazardFilters.length > 0 ? clearHazardFilters : undefined}
+          >
             <HazardZoneLayer
               zones={zones}
               showPolygons={layerVisibility.zones}
@@ -212,11 +236,52 @@ export function AuthorityCommandMapPage() {
                 const z = allZones.find((item) => item.id === id);
                 if (z) setViewport({ center: z.center, zoom: 11 });
               }}
+              isLoading={zonesQuery.isLoading}
             />
-            <DensityHeatLayer points={densityPoints} visible={layerVisibility.heatmap} />
-            <ShelterMarkers shelters={shelters} visible={layerVisibility.shelters} />
-            <ResourceMarkers resources={resources} visible={layerVisibility.resources} />
-            <RouteLayer routes={evacQuery.data?.routes ?? []} visible={layerVisibility.routes} />
+            <DensityHeatLayer
+              points={densityPoints}
+              visible={layerVisibility.heatmap}
+              isLoading={densityQuery.isLoading}
+              isError={densityQuery.isError}
+              errorMessage={densityQuery.error?.message}
+              onRetry={() => densityQuery.refetch()}
+              emptyMessage={
+                layerVisibility.heatmap && densityPoints.length === 0
+                  ? 'No population density points available'
+                  : undefined
+              }
+            />
+            <ShelterMarkers
+              shelters={shelters}
+              visible={layerVisibility.shelters}
+              isLoading={sheltersQuery.isLoading}
+              emptyMessage={
+                layerVisibility.shelters && shelters.length === 0
+                  ? 'No shelters returned'
+                  : undefined
+              }
+            />
+            <ResourceMarkers
+              resources={resources}
+              visible={layerVisibility.resources}
+              isLoading={resourcesQuery.isLoading}
+              isError={resourcesQuery.isError}
+              errorMessage={resourcesQuery.error?.message}
+              onRetry={() => resourcesQuery.refetch()}
+              emptyMessage={
+                layerVisibility.resources && resources.length === 0
+                  ? 'No response assets available'
+                  : undefined
+              }
+            />
+            <RouteLayer
+              routes={evacQuery.data?.routes ?? []}
+              visible={layerVisibility.routes}
+              isLoading={evacQuery.isLoading}
+              isError={evacQuery.isError}
+              errorMessage={evacQuery.error?.message}
+              onRetry={() => evacQuery.refetch()}
+            />
           </BaseMap>
 
           {/* Overlay Controls */}

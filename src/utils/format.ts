@@ -9,12 +9,37 @@ export function formatIndianNumber(value: number, maximumFractionDigits = 0): st
 }
 
 /**
- * Format compact Indian numbers (e.g., 1.2L, 45K) when space is tight.
+ * Format compact Indian numbers (e.g., 1.25 L, 2.40 Cr) when space is tight.
  */
 export function formatCompactIndian(value: number): string {
-  if (value >= 10000000) return `${(value / 10000000).toFixed(2)} Cr`;
-  if (value >= 100000) return `${(value / 100000).toFixed(2)} L`;
+  if (!Number.isFinite(value)) return '0';
+  const abs = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
+  if (abs >= 10000000) return `${sign}${(abs / 10000000).toFixed(2)} Cr`;
+  if (abs >= 100000) return `${sign}${(abs / 100000).toFixed(2)} L`;
   return formatIndianNumber(value);
+}
+
+/**
+ * Format large chart axis numbers cleanly in Indian units (L / Cr / K).
+ */
+export function formatIndianAxisTick(value: number): string {
+  if (!Number.isFinite(value)) return '0';
+  const abs = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
+  if (abs >= 10000000) return `${sign}${(abs / 10000000).toFixed(1)}Cr`;
+  if (abs >= 100000) return `${sign}${(abs / 100000).toFixed(1)}L`;
+  if (abs >= 1000) return `${sign}${(abs / 1000).toFixed(0)}k`;
+  return String(value);
+}
+
+export function formatTimeStampIndian(timestampMs: number | null | undefined): string {
+  if (!timestampMs || !Number.isFinite(timestampMs)) return 'Just now';
+  return new Date(timestampMs).toLocaleTimeString('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
 }
 
 export function formatMinutesAsDuration(minutes: number): string {

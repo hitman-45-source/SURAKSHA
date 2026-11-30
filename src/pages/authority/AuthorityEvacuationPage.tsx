@@ -14,12 +14,13 @@ import { useTranslation } from 'react-i18next';
 import { useEvacuationPlan } from '@/hooks/useEvacuationPlan';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
+import { isAuthorityRegionKey } from '@/config/regions';
 import { useAppStore } from '@/store/useAppStore';
 import type { TransportMode } from '@/types';
 import { formatIndianNumber, formatMinutesAsDuration } from '@/utils/format';
 import { cn } from '@/lib/utils';
 import { RiskBadge } from '@/components/common/RiskBadge';
-import { ErrorState, Loader } from '@/components/common/States';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { BaseMap } from '@/components/map/BaseMap';
 import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
 import { RouteLayer } from '@/components/map/RouteLayer';
@@ -34,6 +35,7 @@ export function AuthorityEvacuationPage() {
   const { t } = useTranslation();
   const activeEvacZoneId = useAppStore((s) => s.activeEvacZoneId);
   const setActiveEvacZoneId = useAppStore((s) => s.setActiveEvacZoneId);
+  const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
 
   const [enabledModes, setEnabledModes] = useState<TransportMode[]>(['land', 'water', 'air']);
 
@@ -59,9 +61,28 @@ export function AuthorityEvacuationPage() {
     });
   };
 
-  if (zonesQuery.isLoading || evacQuery.isLoading) return <Loader rows={5} />;
-  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
-  if (!selectedZone || !evacQuery.data) return null;
+  if (zonesQuery.isLoading || sheltersQuery.isLoading || evacQuery.isLoading) {
+    return <Loader rows={5} />;
+  }
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
+  if (evacQuery.isError) {
+    return <ErrorState message={evacQuery.error.message} onRetry={() => evacQuery.refetch()} />;
+  }
+  if (!selectedZone || !evacQuery.data) {
+    return (
+      <EmptyState
+        title="No evacuation plan available"
+        description="Select a monitored zone with enabled transport modes to compute evacuation routes."
+      />
+    );
+  }
 
   const plan = evacQuery.data;
 
@@ -121,7 +142,14 @@ export function AuthorityEvacuationPage() {
             <select
               aria-label={t('authority.selectRedZone')}
               value={selectedZone.id}
-              onChange={(e) => setActiveEvacZoneId(e.target.value)}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                setActiveEvacZoneId(nextId);
+                const nextZone = zones.find((z) => z.id === nextId);
+                if (nextZone && isAuthorityRegionKey(nextZone.state)) {
+                  setSelectedRegion(nextZone.state);
+                }
+              }}
               className="h-10 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white backdrop-blur-md"
             >
               {zones.map((z) => (
@@ -176,9 +204,25 @@ export function AuthorityEvacuationPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <BaseMap center={selectedZone.center} zoom={10} className="h-[420px]">
-            <HazardZoneLayer zones={[selectedZone]} />
-            <ShelterMarkers shelters={shelters} />
-            <RouteLayer routes={plan.routes} />
+            <HazardZoneLayer
+              zones={[selectedZone]}
+              isLoading={zonesQuery.isLoading}
+              isError={zonesQuery.isError}
+              onRetry={() => zonesQuery.refetch()}
+            />
+            <ShelterMarkers
+              shelters={shelters}
+              isLoading={sheltersQuery.isLoading}
+              isError={sheltersQuery.isError}
+              onRetry={() => sheltersQuery.refetch()}
+            />
+            <RouteLayer
+              routes={plan.routes}
+              isLoading={evacQuery.isLoading}
+              isError={evacQuery.isError}
+              onRetry={() => evacQuery.refetch()}
+              emptyMessage={plan.routes.length === 0 ? 'No evacuation routes found' : undefined}
+            />
           </BaseMap>
         </div>
 

@@ -8,9 +8,10 @@ import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import { useAppStore } from '@/store/useAppStore';
 import type { HazardType } from '@/types';
-import { formatIndianNumber } from '@/utils/format';
+import { formatCompactIndian, formatIndianNumber } from '@/utils/format';
 import { HazardIcon } from '@/components/common/HazardIcon';
 import { RiskBadge } from '@/components/common/RiskBadge';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { BaseMap } from '@/components/map/BaseMap';
 import { HazardZoneLayer } from '@/components/map/HazardZoneLayer';
 import { SimulationCircleLayer } from '@/components/map/RouteLayer';
@@ -76,6 +77,18 @@ export function AuthoritySimulatorPage() {
     runSim(epicenter);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  if (zonesQuery.isLoading || sheltersQuery.isLoading) {
+    return <Loader rows={5} />;
+  }
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
 
   const zones = zonesQuery.data ?? [];
   const shelters = sheltersQuery.data ?? [];
@@ -231,10 +244,26 @@ export function AuthoritySimulatorPage() {
               runSim(next);
             }}
           >
-            <HazardZoneLayer zones={zones} showIcons={false} />
-            <ShelterMarkers shelters={shelters} />
+            <HazardZoneLayer
+              zones={zones}
+              showIcons={false}
+              isLoading={zonesQuery.isLoading}
+              isError={zonesQuery.isError}
+              onRetry={() => zonesQuery.refetch()}
+            />
+            <ShelterMarkers
+              shelters={shelters}
+              isLoading={sheltersQuery.isLoading}
+              isError={sheltersQuery.isError}
+              onRetry={() => sheltersQuery.refetch()}
+            />
             <SimulationCircleLayer lat={epicenter[0]} lng={epicenter[1]} radiusKm={radiusKm} />
           </BaseMap>
+
+          {simMutation.isPending && !result && <Loader rows={2} />}
+          {simMutation.isError && (
+            <ErrorState message={simMutation.error.message} onRetry={() => runSim()} />
+          )}
 
           {/* Simulation Impact Readout */}
           {result && (
@@ -244,8 +273,11 @@ export function AuthoritySimulatorPage() {
                   <p className="text-[11px] uppercase tracking-wider text-white/70">
                     People At Risk
                   </p>
-                  <p className="mt-1 text-3xl font-light tracking-tight text-red-100">
-                    {formatIndianNumber(result.peopleAtRisk)}
+                  <p
+                    className="mt-1 text-3xl font-light tracking-tight text-red-100"
+                    title={formatIndianNumber(result.peopleAtRisk)}
+                  >
+                    {formatCompactIndian(result.peopleAtRisk)}
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/70">
                     {formatIndianNumber(result.vulnerableAtRisk)} vulnerable
@@ -272,7 +304,7 @@ export function AuthoritySimulatorPage() {
                   </p>
                   <p className="mt-1 text-3xl font-light tracking-tight text-white">
                     {result.shelterCapacityGap > 0
-                      ? `-${formatIndianNumber(result.shelterCapacityGap)}`
+                      ? `-${formatCompactIndian(result.shelterCapacityGap)}`
                       : 'Sufficient'}
                   </p>
                   <p className="mt-0.5 text-[11px] text-white/70">
@@ -297,6 +329,13 @@ export function AuthoritySimulatorPage() {
                 </CardContent>
               </Card>
             </div>
+          )}
+
+          {result && result.impactedZones.length === 0 && (
+            <EmptyState
+              title="No hazard zones within impact radius"
+              description="Increase impact radius or click closer to a monitored district to view projected zone risks."
+            />
           )}
 
           {result && result.impactedZones.length > 0 && (

@@ -1,8 +1,9 @@
-import { API_BASE_URL, USE_MOCK } from '@/config/env';
+import { USE_MOCK } from '@/config/env';
 import alertsMock from '@/mocks/alerts.json';
+import { AlertSchema, validateArrayWithWarnings, validateItem } from '@/schemas/apiSchemas';
 import type { Alert, AlertChannel, HazardType, RiskLevel } from '@/types';
-import { apiClient } from './apiClient';
-import { mockRequest } from './mockClient';
+import { apiClient, getWsBaseUrl } from './apiClient';
+import { mockRequest, withMockFallback } from './mockClient';
 
 const SIMULATED_PUSH_POOL: Omit<Alert, 'id' | 'issuedAt' | 'validUntil'>[] = [
   {
@@ -72,76 +73,139 @@ export interface BroadcastAlertInput {
   instructions?: string[];
 }
 
+function buildMockBroadcastAlert(input: BroadcastAlertInput): Alert {
+  return {
+    id: `ALT-${Date.now().toString().slice(-4)}`,
+    hazard: input.hazard,
+    severity: input.severity,
+    title: input.title,
+    message: input.message,
+    localizedMessages: input.localizedMessages,
+    affectedZoneIds: input.affectedZoneIds,
+    issuedAt: new Date().toISOString(),
+    validUntil: new Date(Date.now() + 12 * 3600000).toISOString(),
+    source: 'Local',
+    instructions:
+      input.instructions && input.instructions.length > 0
+        ? input.instructions
+        : ['Follow district disaster control room directions and move to safe shelters.'],
+    channels: input.channels,
+  };
+}
+
+function startSimulatedPushTimer(callback: (alert: Alert) => void, intervalMs: number): () => void {
+  let idx = 0;
+  const timer = window.setInterval(() => {
+    const tpl = SIMULATED_PUSH_POOL[idx % SIMULATED_PUSH_POOL.length];
+    idx += 1;
+    const now = Date.now();
+    callback({
+      ...tpl,
+      id: `ALT-LIVE-${now.toString().slice(-5)}`,
+      issuedAt: new Date(now).toISOString(),
+      validUntil: new Date(now + 8 * 3600000).toISOString(),
+    });
+  }, intervalMs);
+  return () => window.clearInterval(timer);
+}
+
 /**
  * Fetches currently active disaster alerts.
- * Backend endpoint: GET /api/alerts
+ * Backend endpoint: GET /alerts
  */
 export async function getActiveAlerts(): Promise<Alert[]> {
   if (USE_MOCK) {
     return mockRequest(() => alertsMock as unknown as Alert[]);
   }
-  return apiClient.get<Alert[]>('/api/alerts');
+
+  return withMockFallback(
+    async () => {
+      const raw = await apiClient.get<unknown>('/alerts');
+      return validateArrayWithWarnings(AlertSchema, raw, 'alerts');
+    },
+    () => alertsMock as unknown as Alert[],
+    'GET /alerts',
+  );
 }
 
 /**
  * Broadcasts a new alert (or returns the newly created alert record in mock mode).
- * Backend endpoint: POST /api/alerts
+ * Backend endpoint: POST /alerts
  */
 export async function broadcastAlert(input: BroadcastAlertInput): Promise<Alert> {
   if (USE_MOCK) {
-    return mockRequest(() => ({
-      id: `ALT-${Date.now().toString().slice(-4)}`,
-      hazard: input.hazard,
-      severity: input.severity,
-      title: input.title,
-      message: input.message,
-      localizedMessages: input.localizedMessages,
-      affectedZoneIds: input.affectedZoneIds,
-      issuedAt: new Date().toISOString(),
-      validUntil: new Date(Date.now() + 12 * 3600000).toISOString(),
-      source: 'Local',
-      instructions:
-        input.instructions && input.instructions.length > 0
-          ? input.instructions
-          : ['Follow district disaster control room directions and move to safe shelters.'],
-      channels: input.channels,
-    }));
+    return mockRequest(() => buildMockBroadcastAlert(input));
   }
 
-  return apiClient.post<Alert>('/api/alerts', input);
+  const payload = {
+    ...input,
+    instructions:
+      input.instructions && input.instructions.length > 0
+        ? input.instructions
+        : ['Follow district disaster control room directions and move to safe shelters.'],
+  };
+
+  return withMockFallback(
+    async () => {
+      const raw = await apiClient.post<unknown>('/alerts', payload);
+      return validateItem(AlertSchema, raw, 'broadcastAlert');
+    },
+    () => buildMockBroadcastAlert(input),
+    'POST /alerts',
+  );
 }
 
 /**
  * Subscribes to live alert pushes.
  * Mock mode: pushes a simulated alert roughly every 60s.
- * Real backend: connects via WebSocket to WS /ws/alerts.
+ * Real backend: connects via WebSocket to WS /ws/alerts, falling back to simulated pushes if WS fails.
  */
 export function subscribeAlerts(callback: (alert: Alert) => void, intervalMs = 60000): () => void {
   if (USE_MOCK) {
-    let idx = 0;
-    const timer = window.setInterval(() => {
-      const tpl = SIMULATED_PUSH_POOL[idx % SIMULATED_PUSH_POOL.length];
-      idx += 1;
-      const now = Date.now();
-      callback({
-        ...tpl,
-        id: `ALT-LIVE-${now.toString().slice(-5)}`,
-        issuedAt: new Date(now).toISOString(),
-        validUntil: new Date(now + 8 * 3600000).toISOString(),
-      });
-    }, intervalMs);
-    return () => window.clearInterval(timer);
+    return startSimulatedPushTimer(callback, intervalMs);
   }
 
-  const wsBase = API_BASE_URL.replace(/^http/, 'ws');
-  const ws = new WebSocket(`${wsBase}/ws/alerts`);
-  ws.onmessage = (event) => {
-    try {
-      const alert = JSON.parse(event.data) as Alert;
-      callback(alert);
-    } catch {
-      // ignore malformed messages
+  let fallbackCleanup: (() => void) | null = null;
+  let closedIntentionally = false;
+  let ws: WebSocket | null = null;
+
+  const activateFallback = (reason: string) => {
+    if (closedIntentionally || fallbackCleanup) return;
+    console.warn(`[SURAKSHA WS] ${reason}; falling back to simulated alert stream.`);
+    fallbackCleanup = startSimulatedPushTimer(callback, intervalMs);
+  };
+
+  try {
+    const wsUrl = `${getWsBaseUrl()}/ws/alerts`;
+    ws = new WebSocket(wsUrl);
+    ws.onmessage = (event) => {
+      try {
+        const parsedJson = JSON.parse(String(event.data));
+        const validated = AlertSchema.safeParse(parsedJson);
+        if (validated.success) {
+          callback(validated.data);
+        } else {
+          console.warn('[SURAKSHA Validation] Skipping invalid WS alert:', validated.error.issues);
+        }
+      } catch (err) {
+        console.warn('[SURAKSHA WS] Ignoring malformed JSON alert payload:', err);
+      }
+    };
+    ws.onerror = () => activateFallback('WebSocket connection error on /ws/alerts');
+    ws.onclose = () => {
+      if (!closedIntentionally) {
+        activateFallback('WebSocket closed unexpectedly');
+      }
+    };
+  } catch (err) {
+    activateFallback(`Failed to initialize WebSocket: ${String(err)}`);
+  }
+
+  return () => {
+    closedIntentionally = true;
+    if (fallbackCleanup) fallbackCleanup();
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+      ws.close();
     }
   };
-  return () => ws.close();
 }

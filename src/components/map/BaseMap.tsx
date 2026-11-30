@@ -2,6 +2,7 @@ import 'leaflet/dist/leaflet.css';
 import { useEffect } from 'react';
 import { MapContainer, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import { cn } from '@/lib/utils';
+import { MapStatusOverlay } from './MapStatusOverlay';
 
 function ViewportController({ center, zoom }: { center: [number, number]; zoom: number }) {
   const map = useMap();
@@ -25,12 +26,28 @@ export function BaseMap({
   zoom = 5,
   className,
   onMapClick,
+  isLoading,
+  isError,
+  errorMessage,
+  onRetry,
+  isEmpty,
+  emptyMessage,
+  onEmptyAction,
+  emptyActionLabel,
   children,
 }: {
   center?: [number, number];
   zoom?: number;
   className?: string;
   onMapClick?: (lat: number, lng: number) => void;
+  isLoading?: boolean;
+  isError?: boolean;
+  errorMessage?: string;
+  onRetry?: () => void;
+  isEmpty?: boolean;
+  emptyMessage?: string;
+  onEmptyAction?: () => void;
+  emptyActionLabel?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -55,6 +72,18 @@ export function BaseMap({
         {onMapClick && <MapClickListener onClick={onMapClick} />}
         {children}
       </MapContainer>
+
+      <MapStatusOverlay
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={errorMessage}
+        onRetry={onRetry}
+        isEmpty={isEmpty}
+        emptyMessage={emptyMessage}
+        onEmptyAction={onEmptyAction}
+        emptyActionLabel={emptyActionLabel}
+        position="center"
+      />
     </div>
   );
 }

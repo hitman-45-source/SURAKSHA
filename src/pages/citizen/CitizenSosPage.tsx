@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useZones } from '@/hooks/useZones';
 import { useAppStore } from '@/store/useAppStore';
 import { buildSmsHref, formatRelativeTime } from '@/utils/format';
+import { ErrorState, Loader } from '@/components/common/States';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,7 +18,8 @@ export function CitizenSosPage() {
   const safetySubmissions = useAppStore((s) => s.safetySubmissions);
   const addSafetySubmission = useAppStore((s) => s.addSafetySubmission);
 
-  const { data: zones } = useZones();
+  const zonesQuery = useZones();
+  const zones = zonesQuery.data;
   const activeZone = zones?.find((z) => z.id === citizenZoneId);
 
   const [familyCount, setFamilyCount] = useState(4);
@@ -71,6 +73,10 @@ export function CitizenSosPage() {
 
   return (
     <div className="space-y-4">
+      {zonesQuery.isLoading && <Loader rows={1} label="Syncing local hazard sector..." />}
+      {zonesQuery.isError && (
+        <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />
+      )}
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-lg font-light tracking-tight">

@@ -67,7 +67,14 @@ export function CitizenSheltersPage() {
   const routeQuery = useRouteToShelter(origin, navShelterId, 'land');
 
   if (zonesQuery.isLoading || sheltersQuery.isLoading) return <Loader rows={4} />;
-  if (sheltersQuery.isError) return <ErrorState message={sheltersQuery.error.message} />;
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
 
   const results = sheltersQuery.data ?? [];
 
@@ -95,9 +102,29 @@ export function CitizenSheltersPage() {
 
       {/* Interactive Shelter Route Map */}
       {origin && (
-        <BaseMap center={origin} zoom={10} className="h-[250px]">
-          <ShelterMarkers shelters={results.map((r) => r.shelter)} />
-          {routeQuery.data && <RouteLayer routes={[routeQuery.data]} />}
+        <BaseMap
+          center={origin}
+          zoom={10}
+          className="h-[250px]"
+          isEmpty={results.length === 0 && !sheltersQuery.isLoading}
+          emptyMessage="No safe shelters available with current filter"
+          emptyActionLabel={!includeFull ? t('citizen.showAllShelters') : undefined}
+          onEmptyAction={!includeFull ? () => setIncludeFull(true) : undefined}
+        >
+          <ShelterMarkers
+            shelters={results.map((r) => r.shelter)}
+            isLoading={sheltersQuery.isLoading}
+            isError={sheltersQuery.isError}
+            onRetry={() => sheltersQuery.refetch()}
+          />
+          <RouteLayer
+            routes={routeQuery.data ? [routeQuery.data] : []}
+            visible={Boolean(navShelterId)}
+            isLoading={routeQuery.isLoading}
+            isError={routeQuery.isError}
+            errorMessage={routeQuery.error?.message}
+            onRetry={() => routeQuery.refetch()}
+          />
         </BaseMap>
       )}
 

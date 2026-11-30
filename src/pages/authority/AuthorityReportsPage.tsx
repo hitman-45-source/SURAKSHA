@@ -4,9 +4,9 @@ import { runGreedyShelterAllocation } from '@/algorithms/allocation';
 import { useHabitations } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
-import { downloadCsv, formatIndianNumber } from '@/utils/format';
+import { downloadCsv, formatCompactIndian, formatIndianNumber } from '@/utils/format';
 import { RiskBadge } from '@/components/common/RiskBadge';
-import { ErrorState, Loader } from '@/components/common/States';
+import { EmptyState, ErrorState, Loader } from '@/components/common/States';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -19,7 +19,17 @@ export function AuthorityReportsPage() {
   if (zonesQuery.isLoading || sheltersQuery.isLoading || habsQuery.isLoading) {
     return <Loader rows={5} />;
   }
-  if (zonesQuery.isError) return <ErrorState message={zonesQuery.error.message} />;
+  if (zonesQuery.isError) {
+    return <ErrorState message={zonesQuery.error.message} onRetry={() => zonesQuery.refetch()} />;
+  }
+  if (sheltersQuery.isError) {
+    return (
+      <ErrorState message={sheltersQuery.error.message} onRetry={() => sheltersQuery.refetch()} />
+    );
+  }
+  if (habsQuery.isError) {
+    return <ErrorState message={habsQuery.error.message} onRetry={() => habsQuery.refetch()} />;
+  }
 
   const zones = zonesQuery.data ?? [];
   const shelters = sheltersQuery.data ?? [];
@@ -135,40 +145,63 @@ export function AuthorityReportsPage() {
           </div>
         </CardHeader>
         <CardContent className="overflow-x-auto pt-4">
-          <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/5">
-            <table className="w-full border-collapse text-left text-xs text-white">
-              <thead>
-                <tr className="border-b border-white/15 bg-white/10 text-white/80">
-                  <th className="p-2.5 font-semibold">Rank</th>
-                  <th className="p-2.5 font-semibold">Zone</th>
-                  <th className="p-2.5 font-semibold">District / State</th>
-                  <th className="p-2.5 font-semibold">Risk</th>
-                  <th className="p-2.5 font-semibold">Population</th>
-                  <th className="p-2.5 font-semibold">Safe Capacity</th>
-                  <th className="p-2.5 font-semibold">Recommended Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {zones.map((z) => (
-                  <tr key={z.id} className="hover:bg-white/10">
-                    <td className="p-2.5 font-bold">#{z.priorityRank}</td>
-                    <td className="p-2.5 font-medium">{z.name}</td>
-                    <td className="p-2.5 text-white/85">
-                      {z.district}, {z.state}
-                    </td>
-                    <td className="p-2.5">
-                      <RiskBadge level={z.riskLevel} score={z.compositeRiskScore} />
-                    </td>
-                    <td className="p-2.5">{formatIndianNumber(z.population)}</td>
-                    <td className="p-2.5">{formatIndianNumber(z.carryingCapacity)}</td>
-                    <td className="p-2.5 font-semibold uppercase">
-                      {z.recommendedAction.replace(/_/g, ' ')}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {zones.length === 0 ? (
+            <EmptyState
+              title="No hazard zone records to report"
+              description="Refresh or check API connectivity to generate SITREP tables."
+            />
+          ) : (
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-3 text-xs text-white/80">
+                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                  Total Monitored Pop:{' '}
+                  <strong>
+                    {formatCompactIndian(zones.reduce((sum, z) => sum + z.population, 0))}
+                  </strong>
+                </span>
+                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1">
+                  Total Safe Capacity:{' '}
+                  <strong>
+                    {formatCompactIndian(zones.reduce((sum, z) => sum + z.carryingCapacity, 0))}
+                  </strong>
+                </span>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-white/15 bg-white/5">
+                <table className="w-full border-collapse text-left text-xs text-white">
+                  <thead>
+                    <tr className="border-b border-white/15 bg-white/10 text-white/80">
+                      <th className="p-2.5 font-semibold">Rank</th>
+                      <th className="p-2.5 font-semibold">Zone</th>
+                      <th className="p-2.5 font-semibold">District / State</th>
+                      <th className="p-2.5 font-semibold">Risk</th>
+                      <th className="p-2.5 font-semibold">Population</th>
+                      <th className="p-2.5 font-semibold">Safe Capacity</th>
+                      <th className="p-2.5 font-semibold">Recommended Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/10">
+                    {zones.map((z) => (
+                      <tr key={z.id} className="hover:bg-white/10">
+                        <td className="p-2.5 font-bold">#{z.priorityRank}</td>
+                        <td className="p-2.5 font-medium">{z.name}</td>
+                        <td className="p-2.5 text-white/85">
+                          {z.district}, {z.state}
+                        </td>
+                        <td className="p-2.5">
+                          <RiskBadge level={z.riskLevel} score={z.compositeRiskScore} />
+                        </td>
+                        <td className="p-2.5">{formatIndianNumber(z.population)}</td>
+                        <td className="p-2.5">{formatIndianNumber(z.carryingCapacity)}</td>
+                        <td className="p-2.5 font-semibold uppercase">
+                          {z.recommendedAction.replace(/_/g, ' ')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

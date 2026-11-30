@@ -1,15 +1,26 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import L from 'leaflet';
 import 'leaflet.heat';
 import { useMap } from 'react-leaflet';
 import type { DensityPoint } from '@/types';
+import { MapStatusOverlay } from './MapStatusOverlay';
 
-export function DensityHeatLayer({
+export const DensityHeatLayer = memo(function DensityHeatLayer({
   points,
   visible,
+  isLoading,
+  isError,
+  errorMessage,
+  onRetry,
+  emptyMessage,
 }: {
   points: DensityPoint[];
   visible: boolean;
+  isLoading?: boolean;
+  isError?: boolean;
+  errorMessage?: string;
+  onRetry?: () => void;
+  emptyMessage?: string;
 }) {
   const map = useMap();
 
@@ -35,5 +46,21 @@ export function DensityHeatLayer({
     };
   }, [map, points, visible]);
 
+  if (!visible) return null;
+
+  if (isLoading || isError || (emptyMessage && points.length === 0)) {
+    return (
+      <MapStatusOverlay
+        layerName="Density Heatmap"
+        isLoading={isLoading}
+        isError={isError}
+        errorMessage={errorMessage}
+        onRetry={onRetry}
+        isEmpty={Boolean(emptyMessage && points.length === 0)}
+        emptyMessage={emptyMessage}
+      />
+    );
+  }
+
   return null;
-}
+});
