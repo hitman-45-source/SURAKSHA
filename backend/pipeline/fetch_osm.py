@@ -142,6 +142,7 @@ def run_fetch_osm(db: Session, *, refresh: bool = False) -> dict[str, int]:
 
     for district in districts:
         poly = shape(district.geometry_json)
+        buffered_poly = poly.buffer(0.02)
         data = _fetch_district_osm(district, refresh=refresh)
         elements = data.get("elements", [])
 
@@ -206,7 +207,7 @@ def run_fetch_osm(db: Session, *, refresh: bool = False) -> dict[str, int]:
             if not c:
                 continue
             lat, lng = c
-            if not poly.contains(Point(lng, lat)):
+            if not buffered_poly.contains(Point(lng, lat)):
                 continue
 
             amenity = tags.get("amenity", "")
@@ -249,9 +250,23 @@ def run_fetch_osm(db: Session, *, refresh: bool = False) -> dict[str, int]:
                 if amenity in ("school", "college"):
                     school_count += 1
                 coord_key = (f"{lat:.4f}", f"{lng:.4f}")
-                if coord_key in seen_shelter_coords or not name:
+                if coord_key in seen_shelter_coords:
                     continue
                 seen_shelter_coords.add(coord_key)
+                if not name:
+                    name = (
+                        tags.get("name:en")
+                        or tags.get("description")
+                        or (
+                            f"{district.name} Relief Shelter #{el.get('id')}"
+                            if amenity in ("shelter", "social_facility")
+                            else (
+                                f"{district.name} Govt School ({lat:.3f}, {lng:.3f})"
+                                if amenity in ("school", "college")
+                                else f"{district.name} Community Hall"
+                            )
+                        )
+                    )
 
                 footprint_sqm = _element_footprint_sqm(el)
                 explicit_cap = _parse_int_tag(tags.get("capacity"))

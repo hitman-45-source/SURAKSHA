@@ -77,4 +77,69 @@ t1 = time.time()
 assert r.status_code == 200
 print(f"Allocation completed in {t1 - t0:.2f}s with {len(r.json())} assigned pairs")
 
+print("\n--- 7. Testing Relief & Rehabilitation Historical, Live, Demo & Filtering ---")
+r_rehab = client.get("/api/rehabilitation")
+assert r_rehab.status_code == 200
+live_recs = r_rehab.json()
+assert len(live_recs) >= 13, f"Expected >= 13 historical records, got {len(live_recs)}"
+assert all(not rec["isDemo"] for rec in live_recs), "Default mode must not include simulated demo records"
+assert any(rec["isHistorical"] and rec["sourceUrl"] for rec in live_recs), "Must have cited historical sources"
+print(f"Live/Historical records (demo off): {len(live_recs)}")
+
+r_demo = client.get("/api/rehabilitation", params={"include_demo": "true"})
+assert r_demo.status_code == 200
+demo_recs = r_demo.json()
+assert len(demo_recs) > len(live_recs)
+assert any(rec["isDemo"] for rec in demo_recs)
+print(f"With Demo mode ON: {len(demo_recs)} records")
+
+for dist_id, dist_name in [
+    ("ka-kodagu", "Kodagu"),
+    ("mh-kolhapur", "Kolhapur"),
+    ("kl-wayanad", "Wayanad"),
+    ("uk-rudraprayag", "Rudraprayag"),
+]:
+    rd = client.get("/api/rehabilitation", params={"district": dist_id})
+    assert rd.status_code == 200
+    d_recs = rd.json()
+    assert len(d_recs) >= 3, f"Expected >= 3 historical records for {dist_name}"
+    assert all(rec["district"] == dist_name for rec in d_recs)
+    print(f"Region filter {dist_id}: {len(d_recs)} records")
+
+r_create = client.post(
+    "/api/rehab/groups",
+    json={
+        "communityName": "Live Test Evacuated Cluster",
+        "zoneId": "kl-wayanad",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "peopleCount": 160,
+        "shelterId": "osm-shelter-test",
+        "shelterName": "Meppadi GHSS Relief Camp",
+        "stage": "evacuated",
+        "needs": ["food", "water", "medicine"],
+        "notes": "Live pipeline verification",
+    },
+)
+assert r_create.status_code == 201, r_create.text
+created = r_create.json()
+assert created["stage"] == "evacuated"
+assert created["isDemo"] is False
+assert created["isHistorical"] is False
+
+r_stage = client.patch(
+    f"/api/rehab/groups/{created['id']}/stage",
+    json={"stage": "in_camp"},
+)
+assert r_stage.status_code == 200, r_stage.text
+assert r_stage.json()["stage"] == "in_camp"
+print(f"Created & moved live group {created['id']} from evacuated -> in_camp")
+
+import sqlite3
+from pathlib import Path
+db_file = Path(__file__).resolve().parent.parent / "suraksha.db"
+with sqlite3.connect(db_file) as conn:
+    conn.execute("DELETE FROM rehabilitation_records WHERE id = ?", (created["id"],))
+    conn.commit()
+
 print("\nALL BACKEND + FRONTEND CONTRACT CRITERIA VERIFIED SUCCESSFULLY!")

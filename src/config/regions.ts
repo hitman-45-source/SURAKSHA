@@ -212,7 +212,7 @@ export function matchesAuthorityRegion(
     : isAuthorityRegionKey(canonicalId)
       ? AUTHORITY_REGIONS[canonicalId]
       : undefined;
-  if (!meta) return true;
+  if (!meta) return false;
 
   if (item.zoneId && getBackendDistrictId(item.zoneId) === canonicalId) return true;
   if (item.id && getBackendDistrictId(item.id) === canonicalId) return true;

@@ -144,14 +144,35 @@ def run_fetch_floods(db: Session, *, refresh: bool = False) -> list[DisasterEven
                     matched_district = district_by_id[did]
                     break
 
-        # 2. Fallback: match district name + state text (NEVER fabricate coordinates)
-        if matched_district is None and dist_field:
-            dist_low = dist_field.lower()
-            for spec_name, spec in DISTRICT_BY_NAME_LOWER.items():
-                if re.search(rf"\b{re.escape(spec_name)}\b", dist_low):
-                    if not state_field or spec.state.lower() in state_field.lower():
-                        matched_district = district_by_id.get(spec.id)
-                        break
+        # 2. Fallback: match district name, aliases, or LGD codes (NEVER fabricate coordinates)
+        if matched_district is None:
+            dist_low = dist_field.lower() if dist_field else ""
+            state_low = state_field.lower() if state_field else ""
+            lgd_str = _pick(row, "District_LGD_Codes", "LGD", "LGD_Code")
+            lgd_codes = [c.strip() for c in lgd_str.split(",") if c.strip()]
+
+            if ("rudra prayag" in dist_low or "rudraprayag" in dist_low or "54" in lgd_codes) and (
+                not state_low or any(st in state_low for st in ("uttar", "uk"))
+            ):
+                matched_district = district_by_id.get("uk-rudraprayag")
+            elif ("kodagu" in dist_low or "coorg" in dist_low) and (
+                not state_low or any(st in state_low for st in ("karn", "ka"))
+            ):
+                matched_district = district_by_id.get("ka-kodagu")
+            elif "kolhapur" in dist_low and (
+                not state_low or any(st in state_low for st in ("maha", "mh"))
+            ):
+                matched_district = district_by_id.get("mh-kolhapur")
+            elif ("wayanad" in dist_low or "wynad" in dist_low) and (
+                not state_low or any(st in state_low for st in ("kera", "kl"))
+            ):
+                matched_district = district_by_id.get("kl-wayanad")
+            elif dist_field:
+                for spec_name, spec in DISTRICT_BY_NAME_LOWER.items():
+                    if re.search(rf"\b{re.escape(spec_name)}\b", dist_low):
+                        if not state_field or spec.state.lower() in state_low:
+                            matched_district = district_by_id.get(spec.id)
+                            break
 
         if matched_district is None:
             continue

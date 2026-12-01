@@ -2,6 +2,7 @@ import asyncio
 import json
 from contextlib import asynccontextmanager, suppress
 from typing import Any, Optional
+from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -505,31 +506,109 @@ def patch_resource(
     }
 
 
+def _normalize_rehab_district(d_str: str) -> str:
+    s = d_str.strip().lower()
+    if "kodagu" in s or "coorg" in s:
+        return "Kodagu"
+    if "kolhapur" in s:
+        return "Kolhapur"
+    if "wayanad" in s or "wynad" in s:
+        return "Wayanad"
+    if "rudraprayag" in s:
+        return "Rudraprayag"
+    return d_str.strip()
+
+
 @app.get("/api/rehabilitation")
 def get_rehabilitation(
     district: str | None = Query(default=None),
+    include_demo: bool = Query(default=False),
+    stage: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> list[dict[str, Any]]:
     q = db.query(RehabilitationRecord)
-    if district:
-        q = q.filter(RehabilitationRecord.district.ilike(district))
+    if not include_demo:
+        q = q.filter(RehabilitationRecord.is_demo == False)  # noqa: E712
+    if district and district.lower() not in ("all", "all india"):
+        norm = _normalize_rehab_district(district)
+        q = q.filter(
+            (RehabilitationRecord.district.ilike(f"%{norm}%"))
+            | (RehabilitationRecord.zone_id.ilike(f"%{district}%"))
+        )
+    if stage:
+        q = q.filter(RehabilitationRecord.stage == stage)
     return [rehab_to_contract(r) for r in q.all()]
+
+
+class CreateRehabGroupBody(BaseModel):
+    communityName: str
+    zoneId: str
+    district: str
+    state: str = "India"
+    peopleCount: int | None = None
+    shelterId: str | None = None
+    shelterName: str | None = None
+    stage: str = "evacuated"
+    needs: list[str] | None = None
+    familiesCount: int | None = None
+    notes: str | None = None
+    isDemo: bool = False
+
+
+@app.post("/api/rehab/groups", status_code=201)
+def create_rehab_group(
+    body: CreateRehabGroupBody,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    group_id = f"rehab-live-{uuid4().hex[:8]}"
+    now_ts = utc_now_iso()
+    rec = RehabilitationRecord(
+        id=group_id,
+        zone_id=body.zoneId,
+        zone_name=body.communityName,
+        district=_normalize_rehab_district(body.district),
+        state=body.state,
+        affected_households=body.familiesCount,
+        stage=body.stage,
+        relocation_site=body.shelterName,
+        last_updated=now_ts,
+        notes=body.notes or "Logged from active operational evacuation pipeline",
+        source="SURAKSHA Live Command (Evacuation Pipeline)",
+        people_count=body.peopleCount,
+        shelter_id=body.shelterId,
+        shelter_name=body.shelterName,
+        days_in_camp=0 if body.stage == "in_camp" else None,
+        missing_persons_count=0,
+        needs_json=body.needs or ["food", "water"],
+        event_name="Active Monsoon / Severe Weather Incident",
+        event_date=now_ts[:10],
+        source_url=None,
+        is_historical=False,
+        is_demo=body.isDemo,
+    )
+    db.add(rec)
+    db.commit()
+    db.refresh(rec)
+    return rehab_to_contract(rec)
 
 
 class RehabPatchBody(BaseModel):
     stage: str
 
 
-@app.patch("/api/rehabilitation/{rehab_id}")
-def patch_rehabilitation(
-    rehab_id: str,
+@app.patch("/api/rehab/groups/{group_id}/stage")
+@app.patch("/api/rehabilitation/{group_id}")
+def patch_rehabilitation_stage(
+    group_id: str,
     body: RehabPatchBody,
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    rec = db.get(RehabilitationRecord, rehab_id)
+    rec = db.get(RehabilitationRecord, group_id)
     if not rec:
-        raise HTTPException(status_code=404, detail=f"Rehabilitation record '{rehab_id}' not found")
+        raise HTTPException(status_code=404, detail=f"Rehabilitation record '{group_id}' not found")
     rec.stage = body.stage
+    if body.stage == "in_camp" and (rec.days_in_camp is None or rec.days_in_camp == 0):
+        rec.days_in_camp = 1
     rec.last_updated = utc_now_iso()
     db.commit()
     return {

@@ -136,7 +136,63 @@ def run_all_checks() -> None:
 
         r = client.get("/api/rehabilitation")
         assert r.status_code == 200, r.text
-        assert len(r.json()) >= 1
+        rehab_live = r.json()
+        assert len(rehab_live) >= 13, f"Expected >= 13 historical records, got {len(rehab_live)}"
+        assert all(not rec["isDemo"] for rec in rehab_live), "Default query must exclude demo records"
+        assert any(rec["isHistorical"] and rec["sourceUrl"] for rec in rehab_live), "Must include cited historical records"
+
+        r_demo = client.get("/api/rehabilitation", params={"include_demo": "true"})
+        assert r_demo.status_code == 200, r_demo.text
+        rehab_all = r_demo.json()
+        assert len(rehab_all) > len(rehab_live), "include_demo=true must return simulated demo records"
+        assert any(rec["isDemo"] for rec in rehab_all)
+
+        for dist_id, dist_name in [
+            ("ka-kodagu", "Kodagu"),
+            ("mh-kolhapur", "Kolhapur"),
+            ("kl-wayanad", "Wayanad"),
+            ("uk-rudraprayag", "Rudraprayag"),
+        ]:
+            rd = client.get("/api/rehabilitation", params={"district": dist_id})
+            assert rd.status_code == 200, rd.text
+            dist_recs = rd.json()
+            assert len(dist_recs) >= 3, f"Expected >= 3 historical case studies for {dist_name}"
+            assert all(rec["district"] == dist_name for rec in dist_recs)
+
+        r_create = client.post(
+            "/api/rehab/groups",
+            json={
+                "communityName": "Smoke Test Evacuated Hamlet",
+                "zoneId": "kl-wayanad",
+                "district": "Wayanad",
+                "state": "Kerala",
+                "peopleCount": 140,
+                "shelterId": "osm-shelter-test",
+                "shelterName": "Meppadi Test Shelter",
+                "stage": "evacuated",
+                "needs": ["food", "water"],
+                "notes": "Automated test creation",
+            },
+        )
+        assert r_create.status_code == 201, r_create.text
+        created_group = r_create.json()
+        assert created_group["stage"] == "evacuated"
+        assert created_group["isHistorical"] is False
+        assert created_group["isDemo"] is False
+
+        r_stage = client.patch(
+            f"/api/rehab/groups/{created_group['id']}/stage",
+            json={"stage": "in_camp"},
+        )
+        assert r_stage.status_code == 200, r_stage.text
+        assert r_stage.json()["stage"] == "in_camp"
+
+        # Clean up test-created rehab group so live DB stays clean
+        from app.db import SessionLocal
+        from app.models import RehabilitationRecord
+        with SessionLocal() as db:
+            db.query(RehabilitationRecord).filter(RehabilitationRecord.id == created_group["id"]).delete()
+            db.commit()
 
         r = client.get("/api/regions/districts/kl-wayanad/summary")
         assert r.status_code == 200, r.text
@@ -165,6 +221,33 @@ def run_all_checks() -> None:
         r_gen = client.get("/api/regions/districts/some-random-district/summary")
         assert r_gen.status_code == 200, r_gen.text
         assert r_gen.json()["isEstimated"] is True
+
+        # Test Village Summaries across all 4 Focus Districts
+        print("7b. Village Summaries (at least 2 per district)", flush=True)
+        test_villages = [
+            ("osm-place-ka-kodagu-390887113", "Kodagu", "Madikeri"),
+            ("osm-place-ka-kodagu-601524500", "Kodagu", "Kushalanagar"),
+            ("osm-place-mh-kolhapur-245638386", "Kolhapur", "Jaysingpur"),
+            ("osm-place-mh-kolhapur-245636946", "Kolhapur", "Kagal"),
+            ("osm-place-kl-wayanad-245596484", "Wayanad", "Kalpetta"),
+            ("osm-place-kl-wayanad-393111659", "Wayanad", "Sultan Bathery"),
+            ("osm-place-uk-rudraprayag-299531768", "Rudraprayag", "Ukhimath"),
+            ("osm-place-uk-rudraprayag-342107444", "Rudraprayag", "Kund"),
+        ]
+        for vid, expected_dist, expected_name in test_villages:
+            rv = client.get(f"/api/regions/villages/{vid}/summary")
+            assert rv.status_code == 200, f"Village {vid} failed: {rv.text}"
+            v_data = rv.json()
+            assert v_data["kind"] == "village"
+            assert v_data["district"] == expected_dist
+            assert v_data["name"] == expected_name
+            assert "carryingCapacity" in v_data
+            assert "capacityGap" in v_data
+            assert "pastEvents" in v_data
+            assert len(v_data.get("pastEvents", [])) > 0
+            assert "liveRainfall" in v_data
+            assert len(v_data["shelters"]) > 0
+            assert len(v_data["hazards"]) > 0
 
         # 8. Real Disaster History, Weather, Risk & Dashboard Summary
         print("8. Disasters, Weather, Risk & Dashboard", flush=True)

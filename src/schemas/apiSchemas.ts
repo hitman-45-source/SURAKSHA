@@ -34,7 +34,7 @@ export const ZoneHazardSchema = z.object({
   type: HazardTypeSchema,
   level: RiskLevelSchema,
   score: z.number().finite(),
-  lastEvent: z.string().optional(),
+  lastEvent: z.string().nullable().optional(),
   historicalEvents: z.number().finite(),
 });
 
@@ -47,11 +47,12 @@ export const ZoneInfrastructureSchema = z.object({
 });
 
 export const PriorityFactorSchema = z.object({
-  key: z.enum(['hazard', 'density', 'vulnerability', 'capacityGap', 'infrastructure']),
+  key: z.string(),
   label: z.string(),
-  weight: z.number().finite(),
-  score: z.number().finite(),
-  contribution: z.number().finite(),
+  weight: z.number().finite().optional().default(0),
+  score: z.number().finite().optional().default(0),
+  contribution: z.number().finite().optional().default(0),
+  rawValue: z.string().optional(),
 });
 
 export const PolygonSchema = z.object({
@@ -316,14 +317,22 @@ export const RehabilitationRecordSchema = z.object({
   zoneId: z.string(),
   district: z.string(),
   state: z.string(),
-  peopleCount: z.number().finite().nullable().optional().default(0),
+  peopleCount: z.number().finite().nullable().optional().default(null),
   shelterId: z.string(),
   shelterName: z.string(),
   stage: RehabStageSchema,
-  daysInCamp: z.number().finite().nullable().optional().default(0),
-  needs: z.array(ReliefNeedSchema),
-  missingPersonsCount: z.number().finite().nullable().optional().default(0),
+  daysInCamp: z.number().finite().nullable().optional().default(null),
+  needs: z.array(ReliefNeedSchema).optional().default(['food', 'water']),
+  missingPersonsCount: z.number().finite().nullable().optional().default(null),
   lastUpdated: z.string(),
+  event: z.string().nullable().optional(),
+  date: z.string().nullable().optional(),
+  source: z.string().nullable().optional(),
+  sourceUrl: z.string().nullable().optional(),
+  isHistorical: z.boolean().optional().default(false),
+  isDemo: z.boolean().optional().default(false),
+  familiesCount: z.number().finite().nullable().optional(),
+  actionNotes: z.string().nullable().optional(),
 });
 
 export const RehabPatchResponseSchema = z.object({
@@ -341,7 +350,7 @@ export const RegionHazardDetailSchema = z.object({
   score: z.number().finite(),
   seasonalMonths: z.string(),
   historicalEvents: z.number().finite(),
-  lastEvent: z.string().optional(),
+  lastEvent: z.string().nullable().optional(),
 });
 
 export const RegionShelterSummarySchema = z.object({
@@ -358,31 +367,31 @@ export const ResourceTypeCountSchema = z.object({
 
 export const RegionSummarySchema = z.object({
   id: z.string(),
-  kind: z.enum(['district', 'village', 'zone']),
+  kind: z.enum(['district', 'village', 'zone']).optional().default('district'),
   name: z.string(),
   district: z.string(),
   state: z.string(),
   center: z.tuple([z.number().finite(), z.number().finite()]),
-  population: z.number().finite(),
-  areaSqKm: z.number().finite(),
-  densityPerSqKm: z.number().finite(),
-  carryingCapacity: z.number().finite(),
-  capacityStatus: z.enum(['under', 'near', 'over']),
-  riskLevel: RiskLevelSchema,
-  compositeRiskScore: z.number().finite(),
-  isEstimated: z.boolean(),
-  hazards: z.array(RegionHazardDetailSchema),
+  population: z.number().finite().nullish().transform((v) => v ?? 0),
+  areaSqKm: z.number().finite().nullish().transform((v) => v ?? 0),
+  densityPerSqKm: z.number().finite().nullish().transform((v) => v ?? 0),
+  carryingCapacity: z.number().finite().nullish().transform((v) => v ?? 0),
+  capacityStatus: z.enum(['under', 'near', 'over']).nullish().transform((v) => v ?? 'under'),
+  riskLevel: RiskLevelSchema.nullish().transform((v) => v ?? 'moderate'),
+  compositeRiskScore: z.number().finite().nullish().transform((v) => v ?? 50),
+  isEstimated: z.boolean().nullish().transform((v) => v ?? true),
+  hazards: z.array(RegionHazardDetailSchema).optional().default([]),
   priority: z.object({
-    score: z.number().finite(),
-    stateRank: z.number().finite(),
-    stateTotalDistricts: z.number().finite(),
-    recommendedAction: RecommendedActionSchema,
-    reasons: z.array(z.string()),
+    score: z.number().finite().nullish().transform((v) => v ?? 50),
+    stateRank: z.number().finite().nullish().transform((v) => v ?? 1),
+    stateTotalDistricts: z.number().finite().nullish().transform((v) => v ?? 1),
+    recommendedAction: RecommendedActionSchema.nullish().transform((v) => v ?? 'monitor'),
+    reasons: z.array(z.string()).optional().default([]),
     factors: z.array(PriorityFactorSchema).optional(),
   }),
-  shelters: z.array(RegionShelterSummarySchema),
+  shelters: z.array(RegionShelterSummarySchema).optional().default([]),
   resources: z.object({
-    vehiclesAndTeams: z.array(ResourceSchema),
+    vehiclesAndTeams: z.array(ResourceSchema).optional().default([]),
     countsByType: z.object({
       boat: ResourceTypeCountSchema,
       helicopter: ResourceTypeCountSchema,
@@ -391,16 +400,37 @@ export const RegionSummarySchema = z.object({
       ambulance: ResourceTypeCountSchema,
       ndrf_team: ResourceTypeCountSchema,
     }),
-    hospitalsNearby: z.number().finite(),
-    schoolsCount: z.number().finite(),
-    bridgesCount: z.number().finite(),
+    hospitalsNearby: z.number().finite().nullish().transform((v) => v ?? 0),
+    schoolsCount: z.number().finite().nullish().transform((v) => v ?? 0),
+    bridgesCount: z.number().finite().nullish().transform((v) => v ?? 0),
   }),
   vulnerableCounts: VulnerableCountsSchema.nullable().optional().default(null),
   zoneId: z.string().optional(),
   roadsBlocked: z.boolean().optional(),
   dataSource: z.string().optional(),
   disclaimer: z.string().optional(),
-  lastUpdated: z.string().optional(),
+  lastUpdated: z.string().nullable().optional(),
+  capacityGap: z.number().finite().nullable().optional(),
+  pastEvents: z
+    .array(
+      z.object({
+        id: z.string().optional(),
+        date: z.string().nullable().optional(),
+        type: z.string().nullable().optional(),
+        severity: z.string().nullable().optional(),
+        source: z.string().nullable().optional(),
+        rainfallMm: z.number().finite().nullable().optional(),
+      }),
+    )
+    .optional(),
+  liveRainfall: z
+    .object({
+      rain24hMm: z.number().finite().nullish().transform((v) => v ?? 0),
+      rain72hMm: z.number().finite().nullish().transform((v) => v ?? 0),
+      temperatureC: z.number().finite().nullable().optional(),
+      source: z.string().optional(),
+    })
+    .optional(),
 });
 
 /**

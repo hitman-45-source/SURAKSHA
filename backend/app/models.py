@@ -185,14 +185,27 @@ class RehabilitationRecord(Base):
     id = Column(String, primary_key=True, index=True)
     zone_id = Column(String, nullable=False, index=True)
     zone_name = Column(String, nullable=False)
-    district = Column(String, nullable=False)
+    district = Column(String, nullable=False, index=True)
     state = Column(String, nullable=False)
     affected_households = Column(Integer, nullable=True)
-    stage = Column(String, nullable=False)
+    stage = Column(String, nullable=False)  # evacuated | in_camp | temporary_housing | permanent_rehabilitation
     relocation_site = Column(String, nullable=True)
     last_updated = Column(String, nullable=False)
     notes = Column(Text, nullable=True)
     source = Column(String, nullable=False)
+
+    # Cited & Tracking Fields
+    people_count = Column(Integer, nullable=True)
+    shelter_id = Column(String, nullable=True)
+    shelter_name = Column(String, nullable=True)
+    days_in_camp = Column(Integer, nullable=True)
+    missing_persons_count = Column(Integer, nullable=True)
+    needs_json = Column(JSON, nullable=True)
+    event_name = Column(String, nullable=True)
+    event_date = Column(String, nullable=True)
+    source_url = Column(String, nullable=True)
+    is_historical = Column(Boolean, nullable=False, default=False)
+    is_demo = Column(Boolean, nullable=False, default=False)
 
 
 class DataSourceMeta(Base):

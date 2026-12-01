@@ -38,8 +38,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 79.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 842.0,
         "slopeDeg": 1.9,
@@ -65,8 +65,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 39.1,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 912.0,
         "slopeDeg": 5.2,
@@ -92,8 +92,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 37.2,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 1108.0,
         "slopeDeg": 6.0,
@@ -119,8 +119,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 59.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 843.0,
         "slopeDeg": 1.1,
@@ -133,6 +133,33 @@
         "coordinates": [
           75.925649,
           12.183561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-245603543",
+      "properties": {
+        "id": "osm-place-ka-kodagu-245603543",
+        "name": "Pulingom",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 65.7,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.69,
+        "population": 247,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.410246,
+          12.292071
         ]
       }
     },
@@ -165,6 +192,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-288074121",
+      "properties": {
+        "id": "osm-place-ka-kodagu-288074121",
+        "name": "Sampaje",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 64.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.45,
+        "population": 561,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.541656,
+          12.50242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-390695585",
       "properties": {
         "id": "osm-place-ka-kodagu-390695585",
@@ -173,8 +227,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 35.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 952.0,
         "slopeDeg": 7.6,
@@ -200,8 +254,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 58.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": 1105.0,
         "slopeDeg": 4.5,
@@ -273,6 +327,276 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-585132517",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585132517",
+        "name": "Charal",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 64.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.27,
+        "population": 538,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.739293,
+          12.056018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585132518",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585132518",
+        "name": "Palavayal",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 60.5,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.07,
+        "population": 147,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.410308,
+          12.312378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585133774",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585133774",
+        "name": "Kozhichal",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 63.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.73,
+        "population": 45,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.437317,
+          12.291618
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585952624",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585952624",
+        "name": "Arivilanjapoil",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 41.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.72,
+        "population": 135,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.481301,
+          12.259578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585952640",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585952640",
+        "name": "Manakadavu",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 67.1,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.21,
+        "population": 108,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.507327,
+          12.222978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585952643",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585952643",
+        "name": "Vanchiyam",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 67.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.37,
+        "population": 96,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.591343,
+          12.14337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-585952665",
+      "properties": {
+        "id": "osm-place-ka-kodagu-585952665",
+        "name": "Chavaragiri",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 60.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.49,
+        "population": 125,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.418039,
+          12.313324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-586008303",
+      "properties": {
+        "id": "osm-place-ka-kodagu-586008303",
+        "name": "Manikadavu",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 66.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.69,
+        "population": 284,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.654879,
+          12.0939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-586008305",
+      "properties": {
+        "id": "osm-place-ka-kodagu-586008305",
+        "name": "Sasipara",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 60.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.44,
+        "population": 125,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.623444,
+          12.145051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-586008308",
+      "properties": {
+        "id": "osm-place-ka-kodagu-586008308",
+        "name": "Kanjirakolly",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 64.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.69,
+        "population": 121,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.631641,
+          12.139045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-616758008",
       "properties": {
         "id": "osm-place-ka-kodagu-616758008",
@@ -300,6 +624,168 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128654",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128654",
+        "name": "Paithalmala",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 59.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.38,
+        "population": 63,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.539029,
+          12.175139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128656",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128656",
+        "name": "Kallukayam",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 67.3,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.37,
+        "population": 131,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.424887,
+          12.30428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128658",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128658",
+        "name": "Manjapullu",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 59.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.3,
+        "population": 56,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.548105,
+          12.181765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128659",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128659",
+        "name": "Vellattukolly",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 63.7,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.83,
+        "population": 51,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.518451,
+          12.242412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128661",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128661",
+        "name": "Rajagiri",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 64.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.8,
+        "population": 100,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.451141,
+          12.291218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128662",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128662",
+        "name": "Edavaramba",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 63.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.99,
+        "population": 70,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.426563,
+          12.28671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-650128664",
       "properties": {
         "id": "osm-place-ka-kodagu-650128664",
@@ -308,8 +794,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 61.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 98.0,
         "slopeDeg": 4.2,
@@ -327,6 +813,168 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128666",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128666",
+        "name": "Parakadavu",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 41.1,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.33,
+        "population": 48,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.369765,
+          12.44491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128667",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128667",
+        "name": "Thayyeni",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 41.5,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 4.01,
+        "population": 88,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.399803,
+          12.328534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128672",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128672",
+        "name": "Nellimala",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 33.8,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 6.55,
+        "population": 163,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.372041,
+          12.373282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128673",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128673",
+        "name": "Pulladukam",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 42.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.41,
+        "population": 140,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.368524,
+          12.45073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128675",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128675",
+        "name": "Manjadukam",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 60.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.25,
+        "population": 143,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.381485,
+          12.459454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128677",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128677",
+        "name": "Thottathil",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 59.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.46,
+        "population": 88,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.378222,
+          12.456496
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-650128680",
       "properties": {
         "id": "osm-place-ka-kodagu-650128680",
@@ -335,8 +983,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 31.1,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 230.0,
         "slopeDeg": 14.5,
@@ -354,6 +1002,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-650128735",
+      "properties": {
+        "id": "osm-place-ka-kodagu-650128735",
+        "name": "Arantodu",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 69.6,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.5,
+        "population": 363,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.469536,
+          12.518399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-659871169",
       "properties": {
         "id": "osm-place-ka-kodagu-659871169",
@@ -362,8 +1037,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 32.6,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 1,
         "elevationM": 932.0,
         "slopeDeg": 3.3,
@@ -416,8 +1091,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 64.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 901.0,
         "slopeDeg": 3.1,
@@ -443,8 +1118,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 54.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 920.0,
         "slopeDeg": 5.5,
@@ -497,8 +1172,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 38.6,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 947.0,
         "slopeDeg": 4.2,
@@ -524,8 +1199,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 61.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 903.0,
         "slopeDeg": 2.7,
@@ -551,8 +1226,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 39.2,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 864.0,
         "slopeDeg": 3.2,
@@ -578,8 +1253,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 56.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 897.0,
         "slopeDeg": 6.2,
@@ -605,8 +1280,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 56.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 841.0,
         "slopeDeg": 5.3,
@@ -632,8 +1307,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 56.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 847.0,
         "slopeDeg": 3.8,
@@ -659,8 +1334,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 59.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 837.0,
         "slopeDeg": 4.7,
@@ -678,6 +1353,60 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-1126218773",
+      "properties": {
+        "id": "osm-place-ka-kodagu-1126218773",
+        "name": "Koppa",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 69.8,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.68,
+        "population": 658,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.974497,
+          12.445365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-1670570469",
+      "properties": {
+        "id": "osm-place-ka-kodagu-1670570469",
+        "name": "Tholpetty",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 37.3,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 5.01,
+        "population": 512,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.061534,
+          11.945376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-1861233134",
       "properties": {
         "id": "osm-place-ka-kodagu-1861233134",
@@ -686,8 +1415,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 70.8,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 899.0,
         "slopeDeg": 2.4,
@@ -732,6 +1461,87 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-ka-kodagu-2123956108",
+      "properties": {
+        "id": "osm-place-ka-kodagu-2123956108",
+        "name": "Bellame",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 42.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 1,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.96,
+        "population": 171,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.956448,
+          12.607068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-2123956110",
+      "properties": {
+        "id": "osm-place-ka-kodagu-2123956110",
+        "name": "Hodenuru",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 42.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 1,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 4.18,
+        "population": 172,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.964998,
+          12.61753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-ka-kodagu-2123956112",
+      "properties": {
+        "id": "osm-place-ka-kodagu-2123956112",
+        "name": "Bettagalale",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "cellType": "settlement",
+        "riskScore": 42.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 1,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 4.62,
+        "population": 178,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.950706,
+          12.609308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-ka-kodagu-2123965895",
       "properties": {
         "id": "osm-place-ka-kodagu-2123965895",
@@ -767,8 +1577,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 32.4,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 1116.0,
         "slopeDeg": 10.6,
@@ -794,8 +1604,8 @@
         "state": "Karnataka",
         "cellType": "settlement",
         "riskScore": 34.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 1,
         "elevationM": 958.0,
         "slopeDeg": 2.4,
@@ -813,816 +1623,6 @@
     },
     {
       "type": "Feature",
-      "id": "osm-place-ka-kodagu-2123965914",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2123965914",
-        "name": "Abburkatte",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 25.6,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 961.0,
-        "slopeDeg": 5.6,
-        "riverDistanceKm": 8.72,
-        "population": 270,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.89069,
-          12.59021
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2123969135",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2123969135",
-        "name": "Alekatte",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 32.2,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 1115.0,
-        "slopeDeg": 9.9,
-        "riverDistanceKm": 6.81,
-        "population": 998,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.840951,
-          12.605874
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2404990602",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2404990602",
-        "name": "Heggala",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 28.4,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 965.0,
-        "slopeDeg": 4.1,
-        "riverDistanceKm": 5.32,
-        "population": 112,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.781136,
-          12.153553
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2404990714",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2404990714",
-        "name": "Arji",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 26.4,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 897.0,
-        "slopeDeg": 6.7,
-        "riverDistanceKm": 7.97,
-        "population": 423,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.792253,
-          12.182757
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2409717516",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2409717516",
-        "name": "Halugunda",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 62.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 933.0,
-        "slopeDeg": 1.6,
-        "riverDistanceKm": 2.06,
-        "population": 131,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.789658,
-          12.276028
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2409970526",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2409970526",
-        "name": "Palibetta",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 29.1,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 941.0,
-        "slopeDeg": 4.2,
-        "riverDistanceKm": 7.89,
-        "population": 209,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.915002,
-          12.240217
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2409970617",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2409970617",
-        "name": "Atthuru",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 44.2,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 889.0,
-        "slopeDeg": 1.9,
-        "riverDistanceKm": 4.47,
-        "population": 211,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.920873,
-          12.207237
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2409970785",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2409970785",
-        "name": "Ontiangadi",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 42.7,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 892.0,
-        "slopeDeg": 2.3,
-        "riverDistanceKm": 3.42,
-        "population": 182,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.964645,
-          12.203
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2409974738",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2409974738",
-        "name": "Biluru",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 52.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 843.0,
-        "slopeDeg": 5.0,
-        "riverDistanceKm": 2.15,
-        "population": 112,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.020155,
-          12.151382
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2412006952",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2412006952",
-        "name": "Birunani",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 61.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 843.0,
-        "slopeDeg": 4.2,
-        "riverDistanceKm": 0.54,
-        "population": 101,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.876544,
-          12.017857
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2412014686",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2412014686",
-        "name": "Parakatageri",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 51.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 816.0,
-        "slopeDeg": 5.3,
-        "riverDistanceKm": 2.25,
-        "population": 40,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.831007,
-          12.053678
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2416119857",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2416119857",
-        "name": "Made",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 32.5,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 2,
-        "elevationM": 896.0,
-        "slopeDeg": 15.5,
-        "riverDistanceKm": 4.71,
-        "population": 192,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.684863,
-          12.41813
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2416181302",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2416181302",
-        "name": "Toramana",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 54.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 905.0,
-        "slopeDeg": 8.5,
-        "riverDistanceKm": 1.13,
-        "population": 98,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.75612,
-          12.351406
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417944498",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417944498",
-        "name": "Kondangeri",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 66.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 869.0,
-        "slopeDeg": 3.4,
-        "riverDistanceKm": 0.34,
-        "population": 290,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.792881,
-          12.300178
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417946788",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417946788",
-        "name": "Parane",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 47.1,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 901.0,
-        "slopeDeg": 0.6,
-        "riverDistanceKm": 2.59,
-        "population": 118,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.717346,
-          12.271135
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417960682",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417960682",
-        "name": "Bellumadu",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 67.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 876.0,
-        "slopeDeg": 2.4,
-        "riverDistanceKm": 0.54,
-        "population": 100,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.742191,
-          12.244755
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417960808",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417960808",
-        "name": "Arapattu",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 50.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 916.0,
-        "slopeDeg": 6.9,
-        "riverDistanceKm": 2.07,
-        "population": 119,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.734679,
-          12.225534
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417976947",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417976947",
-        "name": "Chinniyapanda",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 23.3,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 902.0,
-        "slopeDeg": 5.7,
-        "riverDistanceKm": 5.12,
-        "population": 74,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.741957,
-          12.189013
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417977000",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417977000",
-        "name": "Karada",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 68.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 914.0,
-        "slopeDeg": 0.9,
-        "riverDistanceKm": 0.85,
-        "population": 78,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.713952,
-          12.218395
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417977009",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417977009",
-        "name": "Nariyandada",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 64.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 972.0,
-        "slopeDeg": 2.1,
-        "riverDistanceKm": 1.11,
-        "population": 76,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.687276,
-          12.228012
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417977036",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417977036",
-        "name": "Kabbinakadu",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 61.3,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 928.0,
-        "slopeDeg": 1.9,
-        "riverDistanceKm": 1.35,
-        "population": 81,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.655298,
-          12.240162
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417977074",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417977074",
-        "name": "Kadanuru",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 24.0,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 876.0,
-        "slopeDeg": 8.4,
-        "riverDistanceKm": 5.32,
-        "population": 177,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.778331,
-          12.216793
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417977171",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417977171",
-        "name": "Marandoda",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 49.4,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 938.0,
-        "slopeDeg": 12.3,
-        "riverDistanceKm": 2.23,
-        "population": 45,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.673238,
-          12.238013
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2417990918",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2417990918",
-        "name": "Chettimani",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 51.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 881.0,
-        "slopeDeg": 5.5,
-        "riverDistanceKm": 1.55,
-        "population": 106,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.572687,
-          12.378234
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-2472503219",
-      "properties": {
-        "id": "osm-place-ka-kodagu-2472503219",
-        "name": "Maitadi",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 54.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 917.0,
-        "slopeDeg": 4.2,
-        "riverDistanceKm": 2.12,
-        "population": 83,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.784416,
-          12.263281
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-3004595737",
-      "properties": {
-        "id": "osm-place-ka-kodagu-3004595737",
-        "name": "Ellukkochi",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 53.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 151.0,
-        "slopeDeg": 6.9,
-        "riverDistanceKm": 0.99,
-        "population": 49,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.39108,
-          12.452308
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-3229427181",
-      "properties": {
-        "id": "osm-place-ka-kodagu-3229427181",
-        "name": "Hebbale",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 68.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 846.0,
-        "slopeDeg": 3.1,
-        "riverDistanceKm": 0.98,
-        "population": 683,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.981776,
-          12.529843
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-3229427189",
-      "properties": {
-        "id": "osm-place-ka-kodagu-3229427189",
-        "name": "Shirangala",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 71.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 0,
-        "elevationM": 836.0,
-        "slopeDeg": 1.1,
-        "riverDistanceKm": 0.85,
-        "population": 417,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.001729,
-          12.567166
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-3248888344",
-      "properties": {
-        "id": "osm-place-ka-kodagu-3248888344",
-        "name": "Balyamanduru",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 58.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 848.0,
-        "slopeDeg": 4.4,
-        "riverDistanceKm": 0.63,
-        "population": 103,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.994382,
-          12.091549
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-ka-kodagu-3248888345",
-      "properties": {
-        "id": "osm-place-ka-kodagu-3248888345",
-        "name": "Harihara",
-        "district": "Kodagu",
-        "state": "Karnataka",
-        "cellType": "settlement",
-        "riskScore": 57.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 849.0,
-        "slopeDeg": 10.9,
-        "riverDistanceKm": 0.55,
-        "population": 111,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.013437,
-          12.059008
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "wp-cell-ka-kodagu-0",
       "properties": {
         "id": "wp-cell-ka-kodagu-0",
@@ -1631,8 +1631,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 55.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": null,
         "slopeDeg": null,
@@ -1658,8 +1658,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 55.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": null,
         "slopeDeg": null,
@@ -1712,8 +1712,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 55.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": null,
         "slopeDeg": null,
@@ -1793,8 +1793,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 74.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -1847,8 +1847,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 78.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -1874,8 +1874,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 79.9,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -1901,8 +1901,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 53.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -1928,8 +1928,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 52.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": null,
         "slopeDeg": null,
@@ -1955,8 +1955,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 52.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": null,
         "slopeDeg": null,
@@ -2036,8 +2036,8 @@
         "state": "Karnataka",
         "cellType": "grid_cell",
         "riskScore": 74.8,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -2062,9 +2062,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 55.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 56.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 556.0,
         "slopeDeg": 1.4,
@@ -2082,6 +2082,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-245635270",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-245635270",
+        "name": "Sankeshwara",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.45,
+        "population": 35000,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.484349,
+          16.259574
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-245636946",
       "properties": {
         "id": "osm-place-mh-kolhapur-245636946",
@@ -2089,9 +2116,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 77.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 77.8,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 561.0,
         "slopeDeg": 1.1,
@@ -2116,9 +2143,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 54.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 55.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 577.0,
         "slopeDeg": 2.0,
@@ -2143,9 +2170,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 75.6,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 76.3,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 648.0,
         "slopeDeg": 1.6,
@@ -2170,9 +2197,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 75.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 75.8,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 545.0,
         "slopeDeg": 1.8,
@@ -2197,9 +2224,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 56.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 57.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 553.0,
         "slopeDeg": 1.3,
@@ -2217,6 +2244,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-9195217736",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-9195217736",
+        "name": "Samdoli",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 78.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.92,
+        "population": 8614,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.494874,
+          16.867757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-6512332107",
       "properties": {
         "id": "osm-place-mh-kolhapur-6512332107",
@@ -2224,7 +2278,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 69.7,
+        "riskScore": 70.4,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -2251,7 +2305,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 79.8,
+        "riskScore": 80.5,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -2278,9 +2332,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 58.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 59.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 560.0,
         "slopeDeg": 0.6,
@@ -2305,7 +2359,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 82.8,
+        "riskScore": 83.5,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -2332,7 +2386,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 29.1,
+        "riskScore": 30.3,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -2359,9 +2413,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 35.7,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
+        "riskScore": 36.9,
+        "riskCategory": "Low",
+        "riskLevel": "low",
         "eventsWithin5km": 0,
         "elevationM": 760.0,
         "slopeDeg": 4.1,
@@ -2386,9 +2440,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 77.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 77.8,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 548.0,
         "slopeDeg": 1.1,
@@ -2413,9 +2467,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 50.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 51.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 589.0,
         "slopeDeg": 0.4,
@@ -2440,7 +2494,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 67.1,
+        "riskScore": 67.8,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -2460,6 +2514,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-245633232",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-245633232",
+        "name": "Ramghat",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 39.9,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.91,
+        "population": 86,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.097201,
+          15.836219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-245634649",
       "properties": {
         "id": "osm-place-mh-kolhapur-245634649",
@@ -2467,10 +2548,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 75.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 0,
+        "riskScore": 75.8,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 1,
         "elevationM": 657.0,
         "slopeDeg": 0.6,
         "riverDistanceKm": 0.81,
@@ -2494,9 +2575,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 57.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 58.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 677.0,
         "slopeDeg": 7.0,
@@ -2521,7 +2602,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 67.2,
+        "riskScore": 67.9,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -2548,10 +2629,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 71.8,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 0,
+        "riskScore": 72.5,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 1,
         "elevationM": 576.0,
         "slopeDeg": 1.3,
         "riverDistanceKm": 1.36,
@@ -2575,7 +2656,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 82.9,
+        "riskScore": 83.6,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -2602,10 +2683,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 66.4,
+        "riskScore": 67.1,
         "riskCategory": "High",
         "riskLevel": "high",
-        "eventsWithin5km": 0,
+        "eventsWithin5km": 1,
         "elevationM": 573.0,
         "slopeDeg": 2.4,
         "riverDistanceKm": 0.95,
@@ -2629,7 +2710,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 83.5,
+        "riskScore": 84.2,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -2656,9 +2737,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 57.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 58.7,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 577.0,
         "slopeDeg": 0.8,
@@ -2683,10 +2764,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 62.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
+        "riskScore": 63.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 1,
         "elevationM": 576.0,
         "slopeDeg": 4.8,
         "riverDistanceKm": 0.16,
@@ -2710,9 +2791,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 74.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 74.9,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 716.0,
         "slopeDeg": 0.7,
@@ -2737,10 +2818,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 33.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
+        "riskScore": 34.5,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 1,
         "elevationM": 924.0,
         "slopeDeg": 16.4,
         "riverDistanceKm": 3.35,
@@ -2757,6 +2838,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1225524106",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1225524106",
+        "name": "Manakapura",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.65,
+        "population": 2070,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.46546,
+          16.642242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-1225524168",
       "properties": {
         "id": "osm-place-mh-kolhapur-1225524168",
@@ -2764,9 +2872,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 77.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.4,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 549.0,
         "slopeDeg": 0.9,
@@ -2784,6 +2892,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1247753681",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1247753681",
+        "name": "Handiganura",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 38.0,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 6.41,
+        "population": 740,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.450303,
+          15.966718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-1248149986",
       "properties": {
         "id": "osm-place-mh-kolhapur-1248149986",
@@ -2791,7 +2926,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 82.9,
+        "riskScore": 83.6,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -2811,6 +2946,114 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1258429276",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1258429276",
+        "name": "Bennadi",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 54.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 2.86,
+        "population": 1538,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.392023,
+          16.512842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1258429288",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1258429288",
+        "name": "Kungatolli",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 78.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.97,
+        "population": 1499,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.330294,
+          16.541273
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1258429885",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1258429885",
+        "name": "Mangura",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 1.31,
+        "population": 1532,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.408991,
+          16.565901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-mh-kolhapur-1259345450",
+      "properties": {
+        "id": "osm-place-mh-kolhapur-1259345450",
+        "name": "Bekkinakeri",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "cellType": "settlement",
+        "riskScore": 35.1,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 5.34,
+        "population": 449,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.421174,
+          15.923883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-mh-kolhapur-1261196529",
       "properties": {
         "id": "osm-place-mh-kolhapur-1261196529",
@@ -2818,9 +3061,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 63.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 63.8,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 662.0,
         "slopeDeg": 2.0,
@@ -2845,9 +3088,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 55.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 56.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 734.0,
         "slopeDeg": 4.0,
@@ -2872,9 +3115,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 63.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 64.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 709.0,
         "slopeDeg": 3.8,
@@ -2899,7 +3142,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 65.2,
+        "riskScore": 65.9,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -2926,9 +3169,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 77.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.4,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 547.0,
         "slopeDeg": 0.9,
@@ -2953,9 +3196,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 71.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 72.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 652.0,
         "slopeDeg": 1.4,
@@ -2980,10 +3223,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 33.4,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
+        "riskScore": 34.6,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 1,
         "elevationM": 835.0,
         "slopeDeg": 5.8,
         "riverDistanceKm": 3.74,
@@ -3007,7 +3250,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 69.6,
+        "riskScore": 70.3,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -3034,7 +3277,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 67.5,
+        "riskScore": 68.2,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -3061,10 +3304,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 64.9,
+        "riskScore": 65.6,
         "riskCategory": "High",
         "riskLevel": "high",
-        "eventsWithin5km": 0,
+        "eventsWithin5km": 1,
         "elevationM": 581.0,
         "slopeDeg": 3.0,
         "riverDistanceKm": 0.78,
@@ -3088,9 +3331,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 71.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 72.4,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 601.0,
         "slopeDeg": 0.9,
@@ -3115,9 +3358,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 62.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 63.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 605.0,
         "slopeDeg": 3.1,
@@ -3142,9 +3385,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 63.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 64.4,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 726.0,
         "slopeDeg": 2.6,
@@ -3169,7 +3412,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 26.6,
+        "riskScore": 27.8,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -3196,10 +3439,10 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 29.2,
+        "riskScore": 30.4,
         "riskCategory": "Low",
         "riskLevel": "low",
-        "eventsWithin5km": 0,
+        "eventsWithin5km": 1,
         "elevationM": 931.0,
         "slopeDeg": 6.8,
         "riverDistanceKm": 3.99,
@@ -3223,7 +3466,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 29.0,
+        "riskScore": 30.2,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -3250,7 +3493,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 68.4,
+        "riskScore": 69.1,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -3277,9 +3520,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 74.3,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 75.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 549.0,
         "slopeDeg": 1.9,
@@ -3304,7 +3547,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 47.2,
+        "riskScore": 48.4,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -3331,7 +3574,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 47.4,
+        "riskScore": 48.6,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -3358,7 +3601,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 67.5,
+        "riskScore": 68.2,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -3385,7 +3628,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 67.0,
+        "riskScore": 67.7,
         "riskCategory": "High",
         "riskLevel": "high",
         "eventsWithin5km": 0,
@@ -3412,9 +3655,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "settlement",
-        "riskScore": 74.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 75.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 554.0,
         "slopeDeg": 1.8,
@@ -3432,249 +3675,6 @@
     },
     {
       "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687208472",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687208472",
-        "name": "Koge",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 70.3,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 0,
-        "elevationM": 558.0,
-        "slopeDeg": 1.6,
-        "riverDistanceKm": 0.73,
-        "population": 547,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.133202,
-          16.66188
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687208475",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687208475",
-        "name": "Beedshed",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 60.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 574.0,
-        "slopeDeg": 3.4,
-        "riverDistanceKm": 1.5,
-        "population": 553,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.112849,
-          16.639698
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219787",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219787",
-        "name": "Kuditre",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 81.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 0,
-        "elevationM": 570.0,
-        "slopeDeg": 1.2,
-        "riverDistanceKm": 1.2,
-        "population": 2840,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.121357,
-          16.692579
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219791",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219791",
-        "name": "Mallewadi",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 29.8,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 778.0,
-        "slopeDeg": 8.5,
-        "riverDistanceKm": 3.57,
-        "population": 198,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.031535,
-          16.615097
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219812",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219812",
-        "name": "Swayambhuwadi",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 30.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 636.0,
-        "slopeDeg": 7.7,
-        "riverDistanceKm": 3.81,
-        "population": 246,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.040869,
-          16.629901
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219821",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219821",
-        "name": "Sangarul",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 65.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": 570.0,
-        "slopeDeg": 3.5,
-        "riverDistanceKm": 0.97,
-        "population": 606,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.092164,
-          16.683299
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219826",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219826",
-        "name": "Bololi",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 40.8,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 607.0,
-        "slopeDeg": 2.5,
-        "riverDistanceKm": 4.66,
-        "population": 330,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.055461,
-          16.638331
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219840",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219840",
-        "name": "Aamshi",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 43.8,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 566.0,
-        "slopeDeg": 1.7,
-        "riverDistanceKm": 4.0,
-        "population": 391,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.072294,
-          16.654541
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-mh-kolhapur-1687219843",
-      "properties": {
-        "id": "osm-place-mh-kolhapur-1687219843",
-        "name": "Khatangale",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "cellType": "settlement",
-        "riskScore": 41.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 569.0,
-        "slopeDeg": 2.5,
-        "riverDistanceKm": 2.6,
-        "population": 379,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.080577,
-          16.668848
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "wp-cell-mh-kolhapur-0",
       "properties": {
         "id": "wp-cell-mh-kolhapur-0",
@@ -3682,9 +3682,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 77.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3709,7 +3709,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 80.3,
+        "riskScore": 81.0,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -3736,9 +3736,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 73.3,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3763,9 +3763,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 73.3,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3790,9 +3790,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 77.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3817,9 +3817,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 77.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.2,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3844,7 +3844,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 80.3,
+        "riskScore": 81.0,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -3871,7 +3871,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 80.3,
+        "riskScore": 81.0,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -3898,9 +3898,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 52.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3925,9 +3925,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 52.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3952,9 +3952,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 73.3,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 74.0,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -3979,9 +3979,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 52.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -4006,9 +4006,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 78.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 78.7,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 565.0,
         "slopeDeg": 0.8,
@@ -4033,9 +4033,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 55.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 56.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 560.0,
         "slopeDeg": 1.6,
@@ -4060,9 +4060,9 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 73.6,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskScore": 74.3,
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 566.0,
         "slopeDeg": 2.3,
@@ -4087,7 +4087,7 @@
         "district": "Kolhapur",
         "state": "Maharashtra",
         "cellType": "grid_cell",
-        "riskScore": 81.3,
+        "riskScore": 82.0,
         "riskCategory": "Critical",
         "riskLevel": "severe",
         "eventsWithin5km": 0,
@@ -4107,6 +4107,60 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342107378",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342107378",
+        "name": "Rudraprayag",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 65.9,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.22,
+        "population": 15000,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.98072,
+          30.28656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342108175",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342108175",
+        "name": "Gauchar",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 68.9,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.53,
+        "population": 8864,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.157076,
+          30.288902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-uk-rudraprayag-299531768",
       "properties": {
         "id": "osm-place-uk-rudraprayag-299531768",
@@ -4114,7 +4168,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.9,
+        "riskScore": 49.1,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 4,
@@ -4141,9 +4195,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 54.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 55.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 5,
         "elevationM": 1031.0,
         "slopeDeg": 12.4,
@@ -4168,7 +4222,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 24.1,
+        "riskScore": 25.1,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 2,
@@ -4195,7 +4249,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 15.5,
+        "riskScore": 16.5,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 1,
@@ -4222,7 +4276,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 14.9,
+        "riskScore": 15.9,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4249,9 +4303,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 53.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 810.0,
         "slopeDeg": 13.2,
@@ -4276,9 +4330,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 52.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 53.7,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 3,
         "elevationM": 860.0,
         "slopeDeg": 3.5,
@@ -4303,7 +4357,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 48.6,
+        "riskScore": 49.8,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -4330,7 +4384,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 27.1,
+        "riskScore": 28.1,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4357,7 +4411,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 25.5,
+        "riskScore": 26.5,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4384,7 +4438,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 25.2,
+        "riskScore": 26.2,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4411,7 +4465,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 16.1,
+        "riskScore": 17.1,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4438,7 +4492,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 25.1,
+        "riskScore": 26.1,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 2,
@@ -4458,6 +4512,114 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342108103",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342108103",
+        "name": "Mohankhal",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 26.7,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 8.7,
+        "population": 95,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.14826,
+          30.37857
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342108146",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342108146",
+        "name": "Narkota",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 55.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.81,
+        "population": 149,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.93402,
+          30.25772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342108156",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342108156",
+        "name": "Khankara",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 57.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.98,
+        "population": 287,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.917791,
+          30.243969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342108167",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342108167",
+        "name": "Ratura",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 59.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.45,
+        "population": 240,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.04526,
+          30.30716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-uk-rudraprayag-342108333",
       "properties": {
         "id": "osm-place-uk-rudraprayag-342108333",
@@ -4465,7 +4627,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 46.5,
+        "riskScore": 47.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 4,
@@ -4492,7 +4654,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.8,
+        "riskScore": 46.0,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -4519,7 +4681,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.6,
+        "riskScore": 45.8,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -4546,7 +4708,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.9,
+        "riskScore": 46.1,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -4573,7 +4735,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 45.6,
+        "riskScore": 46.8,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4600,7 +4762,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.4,
+        "riskScore": 45.6,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4627,7 +4789,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 48.9,
+        "riskScore": 50.1,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 5,
@@ -4654,7 +4816,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 14.9,
+        "riskScore": 15.9,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 0,
@@ -4674,6 +4836,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-uk-rudraprayag-342111391",
+      "properties": {
+        "id": "osm-place-uk-rudraprayag-342111391",
+        "name": "Chirbhattiya",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "cellType": "settlement",
+        "riskScore": 35.6,
+        "riskCategory": "Low",
+        "riskLevel": "low",
+        "eventsWithin5km": 1,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 3.63,
+        "population": 143,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.836802,
+          30.388533
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-uk-rudraprayag-342112524",
       "properties": {
         "id": "osm-place-uk-rudraprayag-342112524",
@@ -4681,7 +4870,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 46.5,
+        "riskScore": 47.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -4708,7 +4897,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.3,
+        "riskScore": 48.5,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -4735,7 +4924,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 48.7,
+        "riskScore": 49.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -4762,7 +4951,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 40.5,
+        "riskScore": 41.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -4789,7 +4978,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 40.8,
+        "riskScore": 42.0,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -4816,9 +5005,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 52.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 53.8,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": 3544.0,
         "slopeDeg": 4.2,
@@ -4843,7 +5032,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.7,
+        "riskScore": 48.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4870,7 +5059,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.9,
+        "riskScore": 49.1,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4897,7 +5086,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 45.6,
+        "riskScore": 46.8,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4924,7 +5113,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 39.4,
+        "riskScore": 40.6,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -4951,7 +5140,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 45.5,
+        "riskScore": 46.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -4978,7 +5167,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.0,
+        "riskScore": 48.2,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5005,7 +5194,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 40.4,
+        "riskScore": 41.6,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5032,7 +5221,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.1,
+        "riskScore": 45.3,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5059,7 +5248,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 26.0,
+        "riskScore": 27.0,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 2,
@@ -5086,7 +5275,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.6,
+        "riskScore": 45.8,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5113,7 +5302,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 45.5,
+        "riskScore": 46.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5140,7 +5329,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.7,
+        "riskScore": 45.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 1,
@@ -5167,7 +5356,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 25.0,
+        "riskScore": 26.0,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 3,
@@ -5194,7 +5383,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.7,
+        "riskScore": 45.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 4,
@@ -5221,7 +5410,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.7,
+        "riskScore": 45.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5248,7 +5437,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 39.9,
+        "riskScore": 41.1,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5275,7 +5464,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 41.3,
+        "riskScore": 42.5,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5302,7 +5491,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 47.0,
+        "riskScore": 48.2,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5329,7 +5518,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 25.2,
+        "riskScore": 26.2,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 1,
@@ -5356,7 +5545,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 26.0,
+        "riskScore": 27.0,
         "riskCategory": "Low",
         "riskLevel": "low",
         "eventsWithin5km": 2,
@@ -5383,7 +5572,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 42.0,
+        "riskScore": 43.2,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5410,7 +5599,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 44.7,
+        "riskScore": 45.9,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -5437,7 +5626,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 46.8,
+        "riskScore": 48.0,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 7,
@@ -5464,7 +5653,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 41.0,
+        "riskScore": 42.2,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5491,7 +5680,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 45.5,
+        "riskScore": 46.7,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5518,7 +5707,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "settlement",
-        "riskScore": 40.8,
+        "riskScore": 42.0,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -5538,195 +5727,6 @@
     },
     {
       "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520274",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520274",
-        "name": "Maikoti",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 41.5,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 0,
-        "elevationM": 1512.0,
-        "slopeDeg": 19.7,
-        "riverDistanceKm": 2.45,
-        "population": 251,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          78.998331,
-          30.341629
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520276",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520276",
-        "name": "Amargaunda",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 41.6,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 1,
-        "elevationM": 1263.0,
-        "slopeDeg": 24.7,
-        "riverDistanceKm": 1.61,
-        "population": 260,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.017698,
-          30.369889
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520277",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520277",
-        "name": "Bainji",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 45.5,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 1,
-        "elevationM": 1205.0,
-        "slopeDeg": 24.1,
-        "riverDistanceKm": 1.06,
-        "population": 226,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.007409,
-          30.371675
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520279",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520279",
-        "name": "Baniyari",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 55.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 2,
-        "elevationM": 810.0,
-        "slopeDeg": 5.3,
-        "riverDistanceKm": 0.3,
-        "population": 736,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.036059,
-          30.398533
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520281",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520281",
-        "name": "Talsari",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 42.3,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 2,
-        "elevationM": 1194.0,
-        "slopeDeg": 16.3,
-        "riverDistanceKm": 1.67,
-        "population": 334,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.071391,
-          30.405438
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2379520283",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2379520283",
-        "name": "Kansill",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 16.0,
-        "riskCategory": "Low",
-        "riskLevel": "low",
-        "eventsWithin5km": 0,
-        "elevationM": 1307.0,
-        "slopeDeg": 27.6,
-        "riverDistanceKm": 5.07,
-        "population": 124,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.123453,
-          30.423778
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-uk-rudraprayag-2383637775",
-      "properties": {
-        "id": "osm-place-uk-rudraprayag-2383637775",
-        "name": "Dangi",
-        "district": "Rudraprayag",
-        "state": "Uttarakhand",
-        "cellType": "settlement",
-        "riskScore": 43.2,
-        "riskCategory": "Moderate",
-        "riskLevel": "moderate",
-        "eventsWithin5km": 2,
-        "elevationM": 1267.0,
-        "slopeDeg": 10.5,
-        "riverDistanceKm": 2.01,
-        "population": 424,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          79.033649,
-          30.420507
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "wp-cell-uk-rudraprayag-0",
       "properties": {
         "id": "wp-cell-uk-rudraprayag-0",
@@ -5734,9 +5734,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 56.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 57.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 884.0,
         "slopeDeg": 12.9,
@@ -5761,9 +5761,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 54.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 55.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 641.0,
         "slopeDeg": 25.9,
@@ -5788,9 +5788,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 51.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 53.1,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 1058.0,
         "slopeDeg": 13.4,
@@ -5815,9 +5815,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 54.3,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 55.5,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 892.0,
         "slopeDeg": 32.3,
@@ -5842,9 +5842,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 54.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 55.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 5,
         "elevationM": 1121.0,
         "slopeDeg": 30.0,
@@ -5869,9 +5869,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 53.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 806.0,
         "slopeDeg": 11.9,
@@ -5896,9 +5896,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 50.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 51.8,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 876.0,
         "slopeDeg": 23.3,
@@ -5923,9 +5923,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 53.1,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 54.3,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 722.0,
         "slopeDeg": 11.5,
@@ -5950,9 +5950,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 50.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 51.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 962.0,
         "slopeDeg": 29.9,
@@ -5977,9 +5977,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 50.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 51.2,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 968.0,
         "slopeDeg": 23.1,
@@ -6004,9 +6004,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 52.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 53.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 983.0,
         "slopeDeg": 13.1,
@@ -6031,7 +6031,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 49.3,
+        "riskScore": 50.5,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 0,
@@ -6058,7 +6058,7 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 49.1,
+        "riskScore": 50.3,
         "riskCategory": "Moderate",
         "riskLevel": "moderate",
         "eventsWithin5km": 2,
@@ -6085,9 +6085,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 55.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 56.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 4,
         "elevationM": 1056.0,
         "slopeDeg": 4.6,
@@ -6112,9 +6112,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 51.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 53.0,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 743.0,
         "slopeDeg": 25.4,
@@ -6139,9 +6139,9 @@
         "district": "Rudraprayag",
         "state": "Uttarakhand",
         "cellType": "grid_cell",
-        "riskScore": 51.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskScore": 52.9,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 848.0,
         "slopeDeg": 15.2,
@@ -6167,8 +6167,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 79.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 748.0,
         "slopeDeg": 2.1,
@@ -6221,8 +6221,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 79.9,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 894.0,
         "slopeDeg": 2.8,
@@ -6267,6 +6267,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-kl-wayanad-290208730",
+      "properties": {
+        "id": "osm-place-kl-wayanad-290208730",
+        "name": "Bavali",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "cellType": "settlement",
+        "riskScore": 73.6,
+        "riskCategory": "High",
+        "riskLevel": "high",
+        "eventsWithin5km": 1,
+        "elevationM": null,
+        "slopeDeg": null,
+        "riverDistanceKm": 0.06,
+        "population": 756,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.11698,
+          11.856438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-kl-wayanad-290210470",
       "properties": {
         "id": "osm-place-kl-wayanad-290210470",
@@ -6275,8 +6302,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 74.8,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 752.0,
         "slopeDeg": 4.0,
@@ -6302,8 +6329,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 74.4,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 874.0,
         "slopeDeg": 1.1,
@@ -6329,8 +6356,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 55.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 888.0,
         "slopeDeg": 3.2,
@@ -6356,8 +6383,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 71.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 735.0,
         "slopeDeg": 2.2,
@@ -6383,8 +6410,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 70.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 755.0,
         "slopeDeg": 0.8,
@@ -6410,8 +6437,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 77.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 771.0,
         "slopeDeg": 1.5,
@@ -6437,8 +6464,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 58.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 763.0,
         "slopeDeg": 4.7,
@@ -6491,8 +6518,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 63.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 772.0,
         "slopeDeg": 2.5,
@@ -6518,8 +6545,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 59.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 793.0,
         "slopeDeg": 3.4,
@@ -6545,8 +6572,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 63.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 757.0,
         "slopeDeg": 4.6,
@@ -6572,8 +6599,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 62.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 760.0,
         "slopeDeg": 3.3,
@@ -6645,6 +6672,33 @@
     },
     {
       "type": "Feature",
+      "id": "osm-place-kl-wayanad-838536302",
+      "properties": {
+        "id": "osm-place-kl-wayanad-838536302",
+        "name": "Kutta",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "cellType": "settlement",
+        "riskScore": 56.6,
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
+        "eventsWithin5km": 0,
+        "elevationM": 897.0,
+        "slopeDeg": 6.2,
+        "riverDistanceKm": 2.25,
+        "population": 764,
+        "disclaimer": "Estimated risk, not a validated prediction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.04913,
+          11.969615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-place-kl-wayanad-842387503",
       "properties": {
         "id": "osm-place-kl-wayanad-842387503",
@@ -6653,8 +6707,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 60.4,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": 743.0,
         "slopeDeg": 8.2,
@@ -6680,8 +6734,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 53.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 2,
         "elevationM": 759.0,
         "slopeDeg": 6.1,
@@ -6734,8 +6788,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 63.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6788,8 +6842,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 61.8,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6815,8 +6869,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 74.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6842,8 +6896,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 61.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -6869,8 +6923,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 57.3,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6896,8 +6950,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 64.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6950,8 +7004,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 55.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -6977,8 +7031,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 74.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7004,8 +7058,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 64.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7085,8 +7139,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 56.3,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7112,8 +7166,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 55.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7139,8 +7193,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 61.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7166,8 +7220,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 55.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7193,8 +7247,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 74.0,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7220,8 +7274,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 58.2,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7247,8 +7301,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 55.3,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7274,8 +7328,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 60.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7382,8 +7436,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 72.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7409,8 +7463,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 71.9,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7436,8 +7490,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 64.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7463,8 +7517,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 57.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7490,8 +7544,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 57.5,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7517,8 +7571,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 62.9,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7571,8 +7625,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 71.6,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7598,8 +7652,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 72.9,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7652,8 +7706,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 61.7,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7679,8 +7733,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 62.6,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 1,
         "elevationM": null,
         "slopeDeg": null,
@@ -7706,8 +7760,8 @@
         "state": "Kerala",
         "cellType": "settlement",
         "riskScore": 71.1,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": null,
         "slopeDeg": null,
@@ -7725,60 +7779,6 @@
     },
     {
       "type": "Feature",
-      "id": "osm-place-kl-wayanad-2642193417",
-      "properties": {
-        "id": "osm-place-kl-wayanad-2642193417",
-        "name": "Kambalakkad",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "cellType": "settlement",
-        "riskScore": 78.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
-        "eventsWithin5km": 1,
-        "elevationM": null,
-        "slopeDeg": null,
-        "riverDistanceKm": 0.71,
-        "population": 1761,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.074624,
-          11.677555
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-place-kl-wayanad-2642202115",
-      "properties": {
-        "id": "osm-place-kl-wayanad-2642202115",
-        "name": "Nadakkal",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "cellType": "settlement",
-        "riskScore": 55.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
-        "eventsWithin5km": 0,
-        "elevationM": null,
-        "slopeDeg": null,
-        "riverDistanceKm": 2.64,
-        "population": 295,
-        "disclaimer": "Estimated risk, not a validated prediction"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          75.993639,
-          11.741471
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "wp-cell-kl-wayanad-0",
       "properties": {
         "id": "wp-cell-kl-wayanad-0",
@@ -7787,8 +7787,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 75.5,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 875.0,
         "slopeDeg": 1.9,
@@ -7814,8 +7814,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 71.4,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 903.0,
         "slopeDeg": 3.3,
@@ -7841,8 +7841,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 64.0,
-        "riskCategory": "High",
-        "riskLevel": "high",
+        "riskCategory": "Moderate",
+        "riskLevel": "moderate",
         "eventsWithin5km": 0,
         "elevationM": 895.0,
         "slopeDeg": 6.3,
@@ -7868,8 +7868,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 77.6,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 897.0,
         "slopeDeg": 2.6,
@@ -7949,8 +7949,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 77.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 794.0,
         "slopeDeg": 1.3,
@@ -8030,8 +8030,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 72.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 909.0,
         "slopeDeg": 4.3,
@@ -8057,8 +8057,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 76.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 0,
         "elevationM": 871.0,
         "slopeDeg": 3.9,
@@ -8084,8 +8084,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 77.8,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 765.0,
         "slopeDeg": 1.1,
@@ -8111,8 +8111,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 77.2,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 739.0,
         "slopeDeg": 1.3,
@@ -8165,8 +8165,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 73.7,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 768.0,
         "slopeDeg": 4.9,
@@ -8192,8 +8192,8 @@
         "state": "Kerala",
         "cellType": "grid_cell",
         "riskScore": 78.4,
-        "riskCategory": "Critical",
-        "riskLevel": "severe",
+        "riskCategory": "High",
+        "riskLevel": "high",
         "eventsWithin5km": 1,
         "elevationM": 749.0,
         "slopeDeg": 3.3,
@@ -8212,6 +8212,6 @@
   ],
   "metadata": {
     "disclaimer": "Estimated risk, not a validated prediction",
-    "generatedAt": "2026-11-30T19:45:26Z"
+    "generatedAt": "2026-12-01T02:04:17Z"
   }
 }

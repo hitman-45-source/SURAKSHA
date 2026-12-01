@@ -224,17 +224,69 @@ Response `200 OK`: `{ "id": "RES-001", "available": false, "assignedZoneId": "Z-
 
 ### `GET /rehabilitation`
 Full default URL: `GET http://localhost:8000/api/rehabilitation`
-Response `200 OK`: `RehabilitationRecord[]`
+Query parameters:
+- `district` (optional): Filter by canonical district ID or name (e.g., `ka-kodagu`, `mh-kolhapur`, `kl-wayanad`, `uk-rudraprayag`, or `all`)
+- `include_demo` (optional, default `false`): Include synthetic demo scenario records (`isDemo: true`) for presentation walkthroughs
+- `stage` (optional): Filter by pipeline stage (`evacuated` | `in_camp` | `temporary_housing` | `permanent_rehabilitation`)
 
-### `PATCH /rehabilitation/:id`
-Full default URL: `PATCH http://localhost:8000/api/rehabilitation/:id`
+Response `200 OK`: `RehabilitationRecord[]`
+```json
+[
+  {
+    "id": "rehab-kl-wayanad-historical-camp",
+    "communityName": "Chooralmala & Mundakkai Displaced Hamlets",
+    "zoneId": "kl-wayanad",
+    "district": "Wayanad",
+    "state": "Kerala",
+    "peopleCount": 10486,
+    "familiesCount": 2569,
+    "shelterId": "osm-shelter-wayanad-meppadi-hss",
+    "shelterName": "Meppadi St. Joseph HSS & Govt HSS Relief Camps",
+    "stage": "in_camp",
+    "daysInCamp": 42,
+    "needs": ["food", "water", "medicine", "sanitation", "blankets", "counseling"],
+    "missingPersonsCount": 47,
+    "lastUpdated": "2024-08-04T12:00:00Z",
+    "event": "2024 Chooralmala–Mundakkai Landslide",
+    "date": "2024-08-04",
+    "source": "Kerala SDMA (KSDMA) Wayanad Landslide Sitrep #14 (Aug 2024)",
+    "sourceUrl": "https://sdma.kerala.gov.in/",
+    "isHistorical": true,
+    "isDemo": false,
+    "actionNotes": "10,486 displaced persons accommodated across 91 relief camps in Meppadi & Vythiri taluks following catastrophic debris flows."
+  }
+]
+```
+
+### `POST /rehab/groups`
+Full default URL: `POST http://localhost:8000/api/rehab/groups`
+Creates a new live tracking group (e.g., when an evacuation plan or shelter allocation is executed).
 Request body:
 ```json
 {
-  "stage": "temporary_housing"
+  "communityName": "Chooralmala Sector A — Phase 1",
+  "zoneId": "kl-wayanad",
+  "district": "Wayanad",
+  "state": "Kerala",
+  "peopleCount": 420,
+  "shelterId": "osm-way-123",
+  "shelterName": "Meppadi GHSS Shelter",
+  "stage": "evacuated",
+  "needs": ["food", "water", "medicine"],
+  "notes": "Dispatched from Evacuation Planner"
 }
 ```
-Response `200 OK`: `{ "id": "REHAB-01", "stage": "temporary_housing", "lastUpdated": "2026-11-30T11:20:00.000Z" }`
+Response `201 Created`: `RehabilitationRecord`
+
+### `PATCH /rehab/groups/:id/stage` (also `PATCH /rehabilitation/:id`)
+Full default URL: `PATCH http://localhost:8000/api/rehab/groups/:id/stage`
+Request body:
+```json
+{
+  "stage": "in_camp"
+}
+```
+Response `200 OK`: `{ "id": "rehab-live-a1b2c3d4", "stage": "in_camp", "lastUpdated": "2026-12-01T02:20:00.000Z" }`
 
 ---
 
@@ -244,7 +296,7 @@ Response `200 OK`: `{ "id": "REHAB-01", "stage": "temporary_housing", "lastUpdat
 Endpoint path relative to `VITE_API_BASE_URL`: `GET /regions/districts/:id/summary`
 Full default URL: `GET http://localhost:8000/api/regions/districts/{id}/summary`
 Path parameter:
-- `id`: District identifier (e.g., `DIST-KER-256` or URL-encoded district name)
+- `id`: District identifier (e.g., `DIST-KER-256`, `kl-wayanad`, `ka-kodagu`, `mh-kolhapur`, `uk-rudraprayag`, LGD code, or URL-encoded district name)
 
 Response `200 OK`: `RegionSummary`
 ```json
@@ -260,6 +312,7 @@ Response `200 OK`: `RegionSummary`
   "densityPerSqKm": 384,
   "carryingCapacity": 725000,
   "capacityStatus": "over",
+  "capacityGap": 92420,
   "riskLevel": "severe",
   "compositeRiskScore": 92,
   "isEstimated": false,
@@ -303,21 +356,41 @@ Response `200 OK`: `RegionSummary`
     "schoolsCount": 14,
     "bridgesCount": 6
   },
-  "vulnerableCounts": {
-    "elderly": 98200,
-    "children": 147100,
-    "disabled": 21200,
-    "pregnant": 14800,
-    "lowIncomeHouseholds": 62400
-  },
-  "zoneId": "Z-KER-01",
-  "roadsBlocked": true
+  "vulnerableCounts": null,
+  "zoneId": "kl-wayanad",
+  "roadsBlocked": false,
+  "pastEvents": [
+    {
+      "id": "ifi-kl-wayanad-01",
+      "date": "2024-07-30",
+      "type": "landslide",
+      "severity": "severe",
+      "source": "IIT Delhi IFI / NASA COOLR"
+    }
+  ],
+  "liveRainfall": {
+    "rain24hMm": 12.4,
+    "rain72hMm": 48.2,
+    "temperatureC": 21.5,
+    "source": "Open-Meteo live telemetry"
+  }
 }
 ```
 
 > **Note on Honest Nulls & Estimations (Live Backend)**: In live mode (`VITE_USE_MOCK=false`), fields unavailable from open public datasets (such as `vulnerableCounts`, `vulnerableAtRisk`, `vulnerableCount`, and `peopleCount`/`daysInCamp` on rehabilitation records) are returned as `null`. Derived metrics (OSM shelter capacities at `3.5 m²/person` and `0–100` risk scores) include `isEstimated: true`, `dataSource`, `lastUpdated`, and `disclaimer`.
 
 ---
+
+### `GET /api/regions/villages/:id/summary`
+Endpoint path relative to `VITE_API_BASE_URL`: `GET /regions/villages/:id/summary`
+Full default URL: `GET http://localhost:8000/api/regions/villages/{id}/summary`
+Path parameter:
+- `id`: Village / habitation identifier (e.g., `osm-place-ka-kodagu-390887113`, `Madikeri`, or settlement name)
+
+Response `200 OK`: `RegionSummary` (same shape as district summary with `kind: "village"` scoped to the settlement).
+- **Nearest Risk Cell**: Settled to nearest risk grid cell with terrain slope, elevation, river distance, and real factors.
+- **Shelters within 10 km**: `carryingCapacity` reflects only shelters within 10 km radius of the settlement, with `capacityGap: max(0, pop - safe_cap)`.
+- **Nearest Shelters**: Ordered by haversine distance with interactive route generation.
 
 ## 11. Real-Data Disasters, Weather, Risk & Provenance Endpoints
 

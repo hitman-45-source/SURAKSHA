@@ -3,7 +3,13 @@ import { getDensityPoints, getHabitations } from '@/services/populationService';
 import { runAllocation } from '@/services/allocationService';
 import { getResources, updateResourceAssignment } from '@/services/resourceService';
 import { runScenario } from '@/services/simulationService';
-import { getRehabilitationRecords, updateRehabStage } from '@/services/rehabilitationService';
+import {
+  createRehabGroup,
+  getRehabilitationRecords,
+  updateRehabStage,
+  type CreateRehabGroupPayload,
+  type RehabQueryParams,
+} from '@/services/rehabilitationService';
 import type {
   BoundingBox,
   RehabStage,
@@ -67,26 +73,43 @@ export function useResources() {
   return { ...query, updateResource: updateMutation };
 }
 
-export function useRehabilitation() {
+export function useRehabilitation(params?: RehabQueryParams) {
   const queryClient = useQueryClient();
+  const queryKey = ['rehabilitation', params?.district ?? 'all', Boolean(params?.includeDemo)];
   const query = useQuery({
-    queryKey: ['rehabilitation'],
-    queryFn: getRehabilitationRecords,
+    queryKey,
+    queryFn: () => getRehabilitationRecords(params),
     staleTime: 30000,
   });
 
   const updateStage = useMutation({
     mutationFn: ({ id, stage }: { id: string; stage: RehabStage }) => updateRehabStage(id, stage),
     onSuccess: (updated) => {
-      queryClient.setQueryData<RehabilitationRecord[]>(['rehabilitation'], (prev) =>
+      queryClient.setQueryData<RehabilitationRecord[]>(queryKey, (prev) =>
         prev?.map((rec) =>
           rec.id === updated.id
-            ? { ...rec, stage: updated.stage, lastUpdated: updated.lastUpdated }
+            ? {
+                ...rec,
+                stage: updated.stage,
+                lastUpdated: updated.lastUpdated,
+                daysInCamp:
+                  updated.stage === 'in_camp' && (rec.daysInCamp == null || rec.daysInCamp === 0)
+                    ? 1
+                    : rec.daysInCamp,
+              }
             : rec,
         ),
       );
+      void queryClient.invalidateQueries({ queryKey: ['rehabilitation'] });
     },
   });
 
-  return { ...query, updateStage };
+  const createGroup = useMutation({
+    mutationFn: (payload: CreateRehabGroupPayload) => createRehabGroup(payload),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['rehabilitation'] });
+    },
+  });
+
+  return { ...query, updateStage, createGroup };
 }

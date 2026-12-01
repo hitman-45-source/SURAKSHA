@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { CheckCircle2, UserCheck } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -11,7 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
-import { useHabitations } from '@/hooks/useOperations';
+import { useHabitations, useRehabilitation } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import {
@@ -34,10 +35,13 @@ export function AuthorityCapacityPage() {
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const [selectedZoneFilter, setSelectedZoneFilter] = useState<string>('ALL');
   const [showAllShelters, setShowAllShelters] = useState(false);
+  const [intakeMessage, setIntakeMessage] = useState<string | null>(null);
+  const [intakingId, setIntakingId] = useState<string | null>(null);
 
   const zonesQuery = useZones();
   const sheltersQuery = useShelters();
   const habsQuery = useHabitations();
+  const rehabQuery = useRehabilitation({ district: selectedRegion });
 
   const zones = useMemo(() => zonesQuery.data ?? [], [zonesQuery.data]);
   const shelters = useMemo(() => sheltersQuery.data ?? [], [sheltersQuery.data]);
@@ -92,6 +96,50 @@ export function AuthorityCapacityPage() {
   }
 
   const visibleShelters = showAllShelters ? filteredShelters : filteredShelters.slice(0, 50);
+
+  const evacuatedWaiting = (rehabQuery.data ?? []).filter(
+    (r) => !r.isHistorical && r.stage === 'evacuated',
+  );
+
+  const handleCampIntake = async (shelter: typeof shelters[number]) => {
+    setIntakingId(shelter.id);
+    setIntakeMessage(null);
+    try {
+      const matchingEvac = evacuatedWaiting.find(
+        (r) =>
+          r.shelterId === shelter.id ||
+          r.district.toLowerCase() === shelter.district.toLowerCase(),
+      );
+      if (matchingEvac) {
+        await rehabQuery.updateStage.mutateAsync({ id: matchingEvac.id, stage: 'in_camp' });
+        setIntakeMessage(
+          `Camp intake complete: moved "${matchingEvac.communityName}" to "In Relief Camp" at ${shelter.name}.`,
+        );
+      } else {
+        await rehabQuery.createGroup.mutateAsync({
+          communityName: `${shelter.district} Shelter Check-in (${shelter.name})`,
+          zoneId: filteredZones.find((z) => z.district.toLowerCase() === shelter.district.toLowerCase())?.id ?? shelter.district.toLowerCase(),
+          district: shelter.district,
+          state: shelter.state,
+          peopleCount: Math.min(80, Math.max(15, shelter.capacity - shelter.currentOccupancy)),
+          shelterId: shelter.id,
+          shelterName: shelter.name,
+          stage: 'in_camp',
+          needs: ['food', 'water', 'medicine'],
+          notes: `Direct camp intake recorded at ${shelter.name}`,
+        });
+        setIntakeMessage(
+          `Logged new camp intake at ${shelter.name} — added to "In Relief Camp" in Relief & Rehab.`,
+        );
+      }
+    } catch (err) {
+      setIntakeMessage(
+        err instanceof Error ? `Intake failed: ${err.message}` : 'Failed to log camp intake',
+      );
+    } finally {
+      setIntakingId(null);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -273,6 +321,12 @@ export function AuthorityCapacityPage() {
           )}
         </CardHeader>
         <CardContent className="overflow-x-auto">
+          {intakeMessage && (
+            <div className="mb-3 flex items-center gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-500/20 px-4 py-2.5 text-xs text-emerald-100">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
+              <span>{intakeMessage}</span>
+            </div>
+          )}
           {filteredShelters.length === 0 ? (
             <EmptyState
               title="No shelters in this region"
@@ -289,6 +343,7 @@ export function AuthorityCapacityPage() {
                     <th className="p-2.5 font-semibold">Remaining Space</th>
                     <th className="p-2.5 font-semibold">Safe From Hazards</th>
                     <th className="p-2.5 font-semibold">Status</th>
+                    <th className="p-2.5 font-semibold text-right">Camp Intake</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -326,6 +381,17 @@ export function AuthorityCapacityPage() {
                           >
                             {s.status}
                           </Badge>
+                        </td>
+                        <td className="p-2.5 text-right">
+                          <button
+                            type="button"
+                            disabled={intakingId === s.id}
+                            onClick={() => void handleCampIntake(s)}
+                            className="inline-flex items-center gap-1 rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/35 disabled:opacity-50"
+                          >
+                            <UserCheck className="h-3 w-3" />
+                            {intakingId === s.id ? 'Checking in...' : 'Log Camp Intake'}
+                          </button>
                         </td>
                       </tr>
                     );

@@ -9,6 +9,7 @@ import {
   AUTHORITY_REGIONS,
   AUTHORITY_REGION_KEYS,
   getBackendDistrictId,
+  isAuthorityRegionKey,
   matchesAuthorityRegion,
 } from '@/config/regions';
 import { useAlerts } from '@/hooks/useAlerts';
@@ -158,10 +159,17 @@ export function AuthorityCommandMapPage() {
         return true;
       }
       const canonical = getBackendDistrictId(selectedRegion);
-      return (
-        a.affectedZoneIds?.some((id) => getBackendDistrictId(id) === canonical) ||
-        matchesAuthorityRegion({ district: a.title, zoneId: a.id }, selectedRegion)
-      );
+      const meta = isAuthorityRegionKey(selectedRegion)
+        ? AUTHORITY_REGIONS[selectedRegion]
+        : isAuthorityRegionKey(canonical)
+          ? AUTHORITY_REGIONS[canonical]
+          : undefined;
+      const inAffected = a.affectedZoneIds?.some((id) => getBackendDistrictId(id) === canonical);
+      const inTitleOrMsg = meta?.districtName
+        ? a.title.toLowerCase().includes(meta.districtName.toLowerCase()) ||
+          a.message?.toLowerCase().includes(meta.districtName.toLowerCase())
+        : false;
+      return Boolean(inAffected || inTitleOrMsg);
     });
     return (
       matching.find((a) => a.severity === 'severe') ??
@@ -182,9 +190,10 @@ export function AuthorityCommandMapPage() {
     ? heroSevereAlert.title
     : (!USE_MOCK ? 'No active alerts' : 'No active severe hazard');
 
+  const rainText = rain24h === 0 ? '0 mm (last 24h)' : `${rain24h.toFixed(1)} mm`;
   const heroMessage = heroSevereAlert
     ? heroSevereAlert.message
-    : `Current 24h rainfall is ${rain24h.toFixed(1)} mm. Monitored drainage basins and terrain slope cells remain within normal baseline thresholds.`;
+    : `Current 24h rainfall is ${rainText}. Monitored drainage basins and terrain slope cells remain within normal baseline thresholds.`;
 
   const topRedZone = useMemo(() => {
     const list = selectedDistrictZone ? [selectedDistrictZone] : allZones;
@@ -283,23 +292,42 @@ export function AuthorityCommandMapPage() {
   }, [habitations, selectedRegion]);
 
   const handleSelectDistrict = useCallback(
-    (districtId: string) => {
+    (districtId: string, center?: [number, number]) => {
       setSelectedZoneId(null);
       setCustomRoute(null);
       setActiveRouteShelterId(null);
       setRegionSelection({ kind: 'district', id: districtId });
+      if (center) {
+        setViewport({ center, zoom: 9 });
+      } else {
+        const canonical = getBackendDistrictId(districtId);
+        const feat = districtsGeoQuery.data?.features.find(
+          (f) => getBackendDistrictId(f.properties.district, f.properties.id) === canonical,
+        );
+        if (feat?.properties.center) {
+          setViewport({ center: feat.properties.center, zoom: 9 });
+        }
+      }
     },
-    [setSelectedZoneId],
+    [setSelectedZoneId, districtsGeoQuery.data],
   );
 
   const handleSelectVillage = useCallback(
-    (villageId: string) => {
+    (villageId: string, center?: [number, number]) => {
       setSelectedZoneId(null);
       setCustomRoute(null);
       setActiveRouteShelterId(null);
       setRegionSelection({ kind: 'village', id: villageId });
+      if (center) {
+        setViewport({ center, zoom: 12 });
+      } else {
+        const hab = habitations.find((h) => h.id === villageId);
+        if (hab) {
+          setViewport({ center: [hab.lat, hab.lng], zoom: 12 });
+        }
+      }
     },
-    [setSelectedZoneId],
+    [setSelectedZoneId, habitations],
   );
 
   const handleSelectSearch = useCallback(
@@ -531,6 +559,7 @@ export function AuthorityCommandMapPage() {
             <IndiaBoundariesLayer
               statesData={statesGeoQuery.data}
               districtsData={districtsGeoQuery.data}
+              zones={allZones}
               showStates={layerVisibility.states}
               showDistricts={layerVisibility.districts}
               selectedDistrictId={regionSelection?.kind === 'district' ? regionSelection.id : null}

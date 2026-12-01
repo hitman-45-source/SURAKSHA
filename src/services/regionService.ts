@@ -25,7 +25,7 @@ import type {
 } from '@/types';
 import { haversineKm } from '@/algorithms/haversine';
 import { computePriorityScore } from '@/algorithms/priority';
-import { getBackendDistrictId } from '@/config/regions';
+import { AUTHORITY_REGIONS, getBackendDistrictId } from '@/config/regions';
 import { scoreToRiskLevel } from '@/config/riskLevels';
 import { apiClient } from './apiClient';
 import { mockRequest, withMockFallback } from './mockClient';
@@ -884,15 +884,24 @@ export function buildRegionSearchIndex(
 
   for (const hab of habitations) {
     const parent = zoneById.get(hab.zoneId);
+    const authMeta =
+      !parent && hab.zoneId in AUTHORITY_REGIONS
+        ? AUTHORITY_REGIONS[hab.zoneId as keyof typeof AUTHORITY_REGIONS]
+        : undefined;
+    const district = parent?.district ?? authMeta?.districtName ?? 'Monitored Sector';
+    const state = parent?.state ?? authMeta?.stateLabel ?? 'India';
+    const riskLevel = hab.riskLevel ?? parent?.riskLevel ?? 'moderate';
+    const riskScore = hab.riskScore ?? parent?.compositeRiskScore ?? 55;
+
     items.push({
       id: hab.id,
       kind: 'village',
       name: hab.name,
-      district: parent?.district ?? 'Monitored Sector',
-      state: parent?.state ?? 'India',
+      district,
+      state,
       center: [hab.lat, hab.lng],
-      riskLevel: parent?.riskLevel ?? 'moderate',
-      riskScore: parent?.compositeRiskScore ?? 55,
+      riskLevel,
+      riskScore,
     });
   }
 

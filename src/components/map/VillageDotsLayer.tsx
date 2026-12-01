@@ -15,7 +15,7 @@ export const VillageDotsLayer = memo(function VillageDotsLayer({
   zones: HazardZone[];
   visible?: boolean;
   selectedVillageId?: string | null;
-  onSelectVillage?: (villageId: string) => void;
+  onSelectVillage?: (villageId: string, center?: [number, number]) => void;
 }) {
   const map = useMap();
   const [zoom, setZoom] = useState<number>(() => map.getZoom());
@@ -38,7 +38,7 @@ export const VillageDotsLayer = memo(function VillageDotsLayer({
     <>
       {habitations.map((hab) => {
         const parentZone = zoneById.get(hab.zoneId);
-        const riskLevel = parentZone?.riskLevel ?? 'moderate';
+        const riskLevel = hab.riskLevel ?? parentZone?.riskLevel ?? 'moderate';
         const color = RISK_LEVELS[riskLevel].color;
         const isSelected = selectedVillageId === hab.id;
 
@@ -56,7 +56,7 @@ export const VillageDotsLayer = memo(function VillageDotsLayer({
             eventHandlers={{
               click: (e) => {
                 e.originalEvent?.stopPropagation();
-                onSelectVillage?.(hab.id);
+                onSelectVillage?.(hab.id, [hab.lat, hab.lng]);
               },
             }}
           >
@@ -64,7 +64,10 @@ export const VillageDotsLayer = memo(function VillageDotsLayer({
               <div className="text-xs">
                 <p className="font-bold text-slate-900">{hab.name}</p>
                 <p className="text-slate-600">
-                  {parentZone?.district ?? 'Village'} · Pop: {formatIndianNumber(hab.population)}
+                  {parentZone?.district ?? 'Village'} · {riskLevel.toUpperCase()} RISK
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  Pop: {formatIndianNumber(hab.population)}
                 </p>
               </div>
             </Tooltip>

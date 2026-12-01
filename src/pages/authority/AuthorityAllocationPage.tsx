@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, MapPin, ShieldCheck, X } from 'lucide-react';
 import {
@@ -26,6 +27,7 @@ import { useHabitations } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
 import { runAllocation } from '@/services/allocationService';
+import { createRehabGroup } from '@/services/rehabilitationService';
 import { useAppStore } from '@/store/useAppStore';
 import type { Allocation, Shelter } from '@/types';
 import { formatCompactIndian, formatIndianAxisTick, formatIndianNumber } from '@/utils/format';
@@ -49,6 +51,7 @@ interface ToastMessage {
 export function AuthorityAllocationPage() {
   const { t } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
+  const queryClient = useQueryClient();
   const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const zonesQuery = useZones();
@@ -135,12 +138,36 @@ export function AuthorityAllocationPage() {
         setAllocations(result);
         if (notifySuccess) {
           const totalPax = result.reduce((s, a) => s + a.people, 0);
+          let loggedMsg = '';
+          if (result.length > 0) {
+            const topAlloc = result[0];
+            const matchingZone = zones.find((z) => z.id === topAlloc.zoneId);
+            const matchingShelter = shelters.find((s) => s.id === topAlloc.shelterId);
+            try {
+              await createRehabGroup({
+                communityName: topAlloc.habitationName ?? `${matchingZone?.name ?? 'Sector'} Evacuee Group`,
+                zoneId: topAlloc.zoneId ?? matchingZone?.id ?? 'all',
+                district: matchingZone?.district ?? matchingShelter?.district ?? 'District',
+                state: matchingZone?.state ?? matchingShelter?.state ?? 'India',
+                peopleCount: topAlloc.people,
+                shelterId: topAlloc.shelterId,
+                shelterName: topAlloc.shelterName,
+                stage: 'evacuated',
+                needs: ['food', 'water', 'medicine'],
+                notes: `Logged automatically from Shelter Allocation (${topAlloc.mode.toUpperCase()})`,
+              });
+              await queryClient.invalidateQueries({ queryKey: ['rehabilitation'] });
+              loggedMsg = ' & logged to Relief & Rehab';
+            } catch {
+              // Non-blocking: allocation still succeeds if rehab log endpoint is busy
+            }
+          }
           setAllocSuccessFlash(true);
           if (successTimerRef.current !== null) window.clearTimeout(successTimerRef.current);
           successTimerRef.current = window.setTimeout(() => setAllocSuccessFlash(false), 2200);
           showToast({
             type: 'success',
-            text: `Allocation complete: ${result.length} groups (${formatIndianNumber(totalPax)} evacuees) assigned.`,
+            text: `Allocation complete: ${result.length} groups (${formatIndianNumber(totalPax)} evacuees) assigned${loggedMsg}.`,
           });
         }
       } catch (err) {
@@ -153,7 +180,7 @@ export function AuthorityAllocationPage() {
         setIsRunning(false);
       }
     },
-    [showToast],
+    [showToast, zones, shelters, queryClient],
   );
 
   // Automatically compute fresh allocation whenever selectedRegion (or initial zone load) changes

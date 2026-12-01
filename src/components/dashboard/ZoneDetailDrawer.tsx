@@ -4,10 +4,13 @@ import {
   AlertTriangle,
   Ambulance,
   Anchor,
+  BellRing,
   Building2,
   Bus,
+  CloudRain,
   Crosshair,
   FileDown,
+  History,
   Hospital,
   ListOrdered,
   Navigation,
@@ -194,12 +197,16 @@ export function ZoneDetailDrawer({
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22, ease: 'easeOut' }}
       className="flex w-full flex-col overflow-hidden rounded-3xl border border-white/25 bg-slate-950/70 p-4 text-white backdrop-blur-2xl shadow-2xl sm:p-5"
     >
-      {/* Header: Name, District, State, Population, Overall Risk Badge + Actions */}
+      {/* Header: Name, District, State, Population, Source & Last Updated */}
       <div className="flex items-start justify-between gap-2 border-b border-white/15 pb-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/70">
             <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5">
-              {summary.kind}
+              {summary.kind === 'village'
+                ? 'Village / Settlement'
+                : summary.kind === 'district'
+                  ? 'District'
+                  : 'Hazard Zone'}
             </span>
             <span>
               {summary.district}, {summary.state}
@@ -213,6 +220,24 @@ export function ZoneDetailDrawer({
             Population: <strong>{formatCompactIndian(summary.population)}</strong> (
             {formatIndianNumber(summary.population)})
           </p>
+          <div className="mt-1 flex flex-wrap items-center gap-1 text-[10px] text-white/60">
+            <span>
+              Source: <strong className="text-white/80">{summary.dataSource || 'NDMA / WorldPop'}</strong>
+            </span>
+            {summary.lastUpdated && (
+              <span>
+                · Updated:{' '}
+                <strong className="text-white/80">
+                  {new Date(summary.lastUpdated).toLocaleDateString('en-IN', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </strong>
+              </span>
+            )}
+          </div>
         </div>
         <button
           type="button"
@@ -226,24 +251,31 @@ export function ZoneDetailDrawer({
 
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <RiskBadge level={summary.riskLevel} score={summary.compositeRiskScore} />
-        {summary.isEstimated && (
+        {summary.isEstimated ? (
           <Badge
             className="border-amber-400/50 bg-amber-500/20 text-amber-100"
             title="Generated regional baseline estimate where fine-grain field sensors are not yet onboarded"
           >
             Estimated
           </Badge>
+        ) : (
+          <Badge
+            className="border-emerald-400/50 bg-emerald-500/20 text-emerald-100"
+            title="Verified sensor & ground telemetry data"
+          >
+            Real Telemetry
+          </Badge>
         )}
       </div>
 
-      {/* Quick Action Bar: Zoom to + Export summary (PDF) */}
-      <div className="no-print mt-3 grid grid-cols-2 gap-2">
+      {/* Quick Action Bar: Zoom to + Send Alert + Export summary (PDF) */}
+      <div className="no-print mt-3 grid grid-cols-3 gap-1.5">
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={() => onZoomTo?.(summary.center, zoomTarget)}
-          className="h-8 text-xs"
+          className="h-8 px-2 text-xs"
         >
           <Crosshair className="h-3.5 w-3.5" />
           Zoom to
@@ -252,11 +284,21 @@ export function ZoneDetailDrawer({
           type="button"
           variant="outline"
           size="sm"
+          onClick={() => navigate('/authority/alerts')}
+          className="h-8 px-2 text-xs border-amber-400/40 text-amber-200 hover:bg-amber-500/20"
+        >
+          <BellRing className="h-3.5 w-3.5" />
+          Send Alert
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
           onClick={handleExportPdf}
-          className="h-8 text-xs"
+          className="h-8 px-2 text-xs"
         >
           <FileDown className="h-3.5 w-3.5" />
-          Export summary (PDF)
+          Export
         </Button>
       </div>
 
@@ -278,40 +320,123 @@ export function ZoneDetailDrawer({
         </TabsList>
 
         {/* Tab 1: Hazard Risk */}
-        <TabsContent value="hazards" className="space-y-2">
-          {summary.hazards.map((hz) => {
-            const probClass =
-              hz.probability === 'High'
-                ? 'border-red-400/60 bg-red-500/25 text-red-100'
-                : hz.probability === 'Medium'
-                  ? 'border-amber-400/60 bg-amber-500/25 text-amber-100'
-                  : 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100';
-            return (
-              <div
-                key={hz.type}
-                className="rounded-2xl border border-white/15 bg-white/5 p-3 text-xs"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <HazardIcon type={hz.type} showLabel size="sm" />
-                  <span
-                    className={cn(
-                      'rounded-full border px-2 py-0.5 text-[10px] font-semibold',
-                      probClass,
-                    )}
-                  >
-                    {hz.probability} Prob.
-                  </span>
+        <TabsContent value="hazards" className="max-h-[380px] space-y-2.5 overflow-y-auto pr-0.5">
+          {summary.liveRainfall && (
+            <div className="rounded-2xl border border-sky-400/30 bg-sky-950/20 p-2.5 text-xs text-sky-100">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 font-semibold text-[11px] uppercase tracking-wider text-sky-200">
+                  <CloudRain className="h-3.5 w-3.5 text-sky-400" />
+                  Live Rainfall (Open-Meteo)
+                </span>
+                <span className="text-[10px] text-sky-300">Live</span>
+              </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-1 text-center">
+                <div className="rounded-xl bg-white/5 p-1.5">
+                  <p className="text-[10px] text-white/60">24h Rain</p>
+                  <p className="font-semibold text-white">
+                    {summary.liveRainfall.rain24hMm === 0
+                      ? '0 mm (last 24h)'
+                      : `${summary.liveRainfall.rain24hMm} mm`}
+                  </p>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] text-white/75">
-                  <span>Season: {hz.seasonalMonths}</span>
-                  <span>
-                    {hz.historicalEvents} past events
-                    {hz.lastEvent ? ` (Last: ${hz.lastEvent})` : ''}
-                  </span>
+                <div className="rounded-xl bg-white/5 p-1.5">
+                  <p className="text-[10px] text-white/60">72h Accum</p>
+                  <p className="font-semibold text-white">{summary.liveRainfall.rain72hMm} mm</p>
+                </div>
+                <div className="rounded-xl bg-white/5 p-1.5">
+                  <p className="text-[10px] text-white/60">Temp</p>
+                  <p className="font-semibold text-white">
+                    {summary.liveRainfall.temperatureC ?? 24}°C
+                  </p>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          )}
+
+          <div className="space-y-1.5">
+            <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-white/70">
+              Likely Calamities &amp; Seasonal Exposure
+            </p>
+            {summary.hazards.map((hz) => {
+              const probClass =
+                hz.probability === 'High'
+                  ? 'border-red-400/60 bg-red-500/25 text-red-100'
+                  : hz.probability === 'Medium'
+                    ? 'border-amber-400/60 bg-amber-500/25 text-amber-100'
+                    : 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100';
+              return (
+                <div
+                  key={hz.type}
+                  className="rounded-2xl border border-white/15 bg-white/5 p-2.5 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <HazardIcon type={hz.type} showLabel size="sm" />
+                    <span
+                      className={cn(
+                        'rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                        probClass,
+                      )}
+                    >
+                      {hz.probability} Prob.
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-white/75">
+                    <span>Season: {hz.seasonalMonths}</span>
+                    <span>
+                      {hz.historicalEvents} past events
+                      {hz.lastEvent ? ` (Last: ${hz.lastEvent})` : ''}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-2.5 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                Risk Score &amp; Primary Factors
+              </span>
+              <span className="font-bold text-white">{summary.compositeRiskScore}/100</span>
+            </div>
+            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11px] text-white/85">
+              {summary.priority.reasons.map((r, i) => (
+                <li key={i}>{r}</li>
+              ))}
+            </ul>
+          </div>
+
+          {summary.pastEvents && summary.pastEvents.length > 0 && (
+            <div className="space-y-1.5 rounded-2xl border border-white/15 bg-white/5 p-2.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                  <History className="h-3.5 w-3.5 text-amber-400" />
+                  Past Disaster Events (IIT Delhi / NASA)
+                </span>
+                <span className="text-[10px] text-white/60">
+                  {summary.pastEvents.length} events
+                </span>
+              </div>
+              <div className="max-h-36 space-y-1 overflow-y-auto pr-0.5">
+                {summary.pastEvents.map((pe) => (
+                  <div
+                    key={pe.id}
+                    className="flex items-center justify-between rounded-xl bg-white/5 px-2 py-1 text-[10px] text-white/80"
+                  >
+                    <span className="font-medium capitalize text-white">
+                      {pe.type} · {pe.date}
+                    </span>
+                    <span
+                      className="max-w-[130px] truncate text-white/60"
+                      title={pe.source ?? undefined}
+                    >
+                      {pe.severity || 'Catalogued'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </TabsContent>
 
         {/* Tab 2: Shelters */}
@@ -506,6 +631,21 @@ export function ZoneDetailDrawer({
                 Area: <strong className="text-white">{summary.areaSqKm} km²</strong>
               </p>
               <p className="text-white/70">
+                Gap (without shelter):{' '}
+                <strong
+                  className={cn(
+                    (summary.capacityGap && summary.capacityGap > 0) ||
+                      summary.population > summary.carryingCapacity
+                      ? 'text-red-300 font-bold'
+                      : 'text-emerald-300',
+                  )}
+                >
+                  {formatIndianNumber(
+                    summary.capacityGap ?? Math.max(0, summary.population - summary.carryingCapacity),
+                  )}
+                </strong>
+              </p>
+              <p className="text-white/70">
                 Status:{' '}
                 <strong
                   className={cn(
@@ -582,18 +722,17 @@ export function ZoneDetailDrawer({
         </TabsContent>
       </Tabs>
 
-      {summary.zoneId && (
-        <Button
-          className="no-print mt-4 w-full"
-          onClick={() => {
-            setActiveEvacZoneId(summary.zoneId!);
-            navigate('/authority/evacuation');
-          }}
-        >
-          <RouteIcon className="h-4 w-4" />
-          {t('map.openEvacPlanner')}
-        </Button>
-      )}
+      <Button
+        className="no-print mt-4 w-full"
+        onClick={() => {
+          const targetZone = summary.zoneId || summary.id;
+          setActiveEvacZoneId(targetZone);
+          navigate('/authority/evacuation');
+        }}
+      >
+        <RouteIcon className="h-4 w-4" />
+        Plan Evacuation
+      </Button>
 
       {/* Hidden Complete Printable Sheet for Export Summary (PDF) */}
       <div className="print-drawer-sheet hidden space-y-3 pt-4 text-xs text-black">

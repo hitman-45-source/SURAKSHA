@@ -11,7 +11,7 @@
         "region": "South India",
         "stateCode": "KA",
         "censusCode": "576",
-        "areaSqKm": 4111.38,
+        "areaSqKm": 4129.64,
         "primaryHazards": [
           "landslide",
           "flood"
@@ -1616,7 +1616,7 @@
         "region": "West India",
         "stateCode": "MH",
         "censusCode": "530",
-        "areaSqKm": 7670.26,
+        "areaSqKm": 7700.82,
         "primaryHazards": [
           "flood",
           "landslide"
@@ -5247,7 +5247,7 @@
         "region": "North India",
         "stateCode": "UK",
         "censusCode": "58",
-        "areaSqKm": 1837.52,
+        "areaSqKm": 1840.42,
         "primaryHazards": [
           "landslide",
           "flood"
@@ -6184,7 +6184,7 @@
         "region": "South India",
         "stateCode": "KL",
         "censusCode": "590",
-        "areaSqKm": 2129.79,
+        "areaSqKm": 2139.37,
         "primaryHazards": [
           "landslide",
           "flood"
@@ -7087,6 +7087,6 @@
   "metadata": {
     "source": "DataMeet India Maps (Census 2011 District Boundaries)",
     "url": "https://raw.githubusercontent.com/datameet/maps/master/Districts/Census_2011/2011_Dist.shp",
-    "generatedAt": "2026-11-30T16:01:24Z"
+    "generatedAt": "2026-11-30T21:48:09Z"
   }
 }

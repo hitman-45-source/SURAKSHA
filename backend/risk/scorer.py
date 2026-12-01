@@ -13,12 +13,12 @@ RISK_DISCLAIMER = "Estimated risk, not a validated prediction"
 
 
 def score_to_category(score: float) -> tuple[str, str]:
-    """Return (backend_category, frontend_risk_level)."""
-    if score >= 70:
+    """Return (backend_category, frontend_risk_level) strictly aligned with 40/65/80 thresholds."""
+    if score >= 80:
         return "Critical", "severe"
-    if score >= 50:
+    if score >= 65:
         return "High", "high"
-    if score >= 30:
+    if score >= 40:
         return "Moderate", "moderate"
     return "Low", "low"
 
@@ -327,21 +327,21 @@ def recompute_all_risks(db: Session) -> dict[str, Any]:
         if crit_cells:
             level = "severe"
             category = "Critical"
-            composite = max(composite, 72.0)
+            composite = max(composite, 80.0)
             rec_action = "evacuate_now"
         elif high_cells:
             level = "high"
             category = "High"
-            composite = max(composite, 56.0)
+            composite = max(composite, 65.0)
             rec_action = "temporary_relocation"
         else:
             rec_action = (
                 "evacuate_now"
-                if composite >= 70
+                if composite >= 80
                 else "temporary_relocation"
-                if composite >= 50
+                if composite >= 65
                 else "prepare"
-                if composite >= 30
+                if composite >= 40
                 else "monitor"
             )
 
@@ -374,18 +374,20 @@ def recompute_all_risks(db: Session) -> dict[str, Any]:
         d.priority_rank = rank_idx
 
     # Update/seed risk-derived alerts for each district
+    all_hab_cells = db.query(HabitationCell).all()
     for d in districts:
         sev = "severe" if d.risk_level == "severe" else "high" if d.risk_level == "high" else "moderate"
         primary_hz = (d.primary_hazards_json or ["flood"])[0]
-        crit_count = len([c for c in cells if c.district_id == d.id and c.risk_level in ("severe", "high")])
+        crit_count = len([c for c in all_hab_cells if c.district_id == d.id and c.risk_level in ("severe", "high")])
+        rain_str = f"{d.rain_24h_mm:.1f} mm" if d.rain_24h_mm and d.rain_24h_mm > 0 else "0 mm (last 24h)"
         title = (
             f"{d.risk_category} {primary_hz.title()} Inundation Alert — {d.name}"
             if primary_hz == "flood"
             else f"{d.risk_category} {primary_hz.title()} Hazard Advisory — {d.name}"
         )
         msg = (
-            f"Active disaster watch: {d.risk_category} risk score ({d.risk_score}/100) across {crit_count} high-risk sectors. "
-            f"24h rain: {d.rain_24h_mm or 0:.1f} mm. {RISK_DISCLAIMER}."
+            f"Active disaster watch: {d.risk_category} risk score ({d.risk_score:.0f}/100) across {crit_count} active risk cells. "
+            f"24h rain: {rain_str}. {RISK_DISCLAIMER}."
         )
         existing_alert = db.query(Alert).filter(Alert.id == f"alert-auto-{d.id}").first()
         if existing_alert:
@@ -410,25 +412,10 @@ def recompute_all_risks(db: Session) -> dict[str, Any]:
                 )
             )
 
-    # Seed Rehabilitation records strictly for districts with high/severe historical exposure if empty
+    # Seed Rehabilitation records with cited historical and demo data if empty
     if db.query(RehabilitationRecord).count() == 0:
-        for d in districts_sorted:
-            if d.risk_level in ("severe", "high") or (d.metadata_json or {}).get("landslideAtlasRank"):
-                db.add(
-                    RehabilitationRecord(
-                        id=f"rehab-{d.id}",
-                        zone_id=d.id,
-                        zone_name=f"{d.name} High-Risk Belt",
-                        district=d.name,
-                        state=d.state,
-                        affected_households=None,  # Unknown from public datasets -> honest null
-                        stage="assessment" if d.risk_level != "severe" else "site_selected",
-                        relocation_site=None,
-                        last_updated=now_iso,
-                        notes="Derived from historical landslide/flood concentration; household count requires local DDMA survey.",
-                        source="SURAKSHA District Assessment (Public Catalogs)",
-                    )
-                )
+        from pipeline.seed_rehabilitation import seed_rehab_data
+        seed_rehab_data(db.connection().connection)
 
     db.commit()
     write_geojson(

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Zap } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { AlertTriangle, CheckCircle2, Clock, HelpCircle, Send, Zap } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -15,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { useEvacuationPlan } from '@/hooks/useEvacuationPlan';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
+import { createRehabGroup } from '@/services/rehabilitationService';
 import { getBackendDistrictId, isAuthorityRegionKey, matchesAuthorityRegion } from '@/config/regions';
 import { TRANSPORT_COLORS } from '@/config/transportColors';
 import { useAppStore } from '@/store/useAppStore';
@@ -42,6 +45,9 @@ export function AuthorityEvacuationPage() {
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
 
   const [enabledModes, setEnabledModes] = useState<TransportMode[]>(['land', 'water', 'air']);
+  const [isDispatching, setIsDispatching] = useState(false);
+  const [dispatchMessage, setDispatchMessage] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   const zonesQuery = useZones();
   const sheltersQuery = useShelters();
@@ -102,6 +108,40 @@ export function AuthorityEvacuationPage() {
   }
 
   const plan = evacQuery.data;
+
+  const handleConfirmEvacuation = async () => {
+    if (!selectedZone || !plan || plan.phases.length === 0) return;
+    setIsDispatching(true);
+    setDispatchMessage(null);
+    try {
+      let createdCount = 0;
+      for (const p of plan.phases.slice(0, 3)) {
+        await createRehabGroup({
+          communityName: `${selectedZone.name} — ${p.group}`,
+          zoneId: selectedZone.id,
+          district: selectedZone.district,
+          state: selectedZone.state,
+          peopleCount: p.people,
+          shelterId: p.shelterId,
+          shelterName: p.shelterName ?? `${selectedZone.district} Relief Shelter`,
+          stage: 'evacuated',
+          needs: ['food', 'water', 'medicine'],
+          notes: `Dispatched from Evacuation Planner (${p.mode.toUpperCase()}, ETA ${p.durationMinutes} min)`,
+        });
+        createdCount += 1;
+      }
+      await queryClient.invalidateQueries({ queryKey: ['rehabilitation'] });
+      setDispatchMessage(
+        `Evacuation confirmed: ${createdCount} group(s) logged as "Evacuated" in Relief & Rehab.`,
+      );
+    } catch (err) {
+      setDispatchMessage(
+        err instanceof Error ? `Failed to log evacuation: ${err.message}` : 'Failed to log evacuation',
+      );
+    } finally {
+      setIsDispatching(false);
+    }
+  };
 
   // Gantt-style timeline data (startAt transparent offset + durationMinutes visible bar)
   const ganttData = plan.phases.map((p) => ({
@@ -219,20 +259,45 @@ export function AuthorityEvacuationPage() {
           </div>
         </CardHeader>
 
-        <CardContent className="flex flex-wrap items-center gap-3 pt-0">
-          <RiskBadge level={selectedZone.riskLevel} score={selectedZone.compositeRiskScore} />
-          <Badge className="border-emerald-400/50 bg-emerald-500/25 text-emerald-100">
-            <Zap className="h-3.5 w-3.5" />
-            {t('authority.fastestBadge')}: {plan.bestMode.toUpperCase()} (
-            {formatMinutesAsDuration(plan.totalEvacuationTimeMinutes)})
-          </Badge>
-          {selectedZone.roadsBlocked && (
-            <Badge variant="destructive">
-              <AlertTriangle className="h-3.5 w-3.5" />
-              Roads Severed — Water/Air Fallback Active
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-0">
+          <div className="flex flex-wrap items-center gap-3">
+            <RiskBadge level={selectedZone.riskLevel} score={selectedZone.compositeRiskScore} />
+            <Badge className="border-emerald-400/50 bg-emerald-500/25 text-emerald-100">
+              <Zap className="h-3.5 w-3.5" />
+              {t('authority.fastestBadge')}: {plan.bestMode.toUpperCase()} (
+              {formatMinutesAsDuration(plan.totalEvacuationTimeMinutes)})
             </Badge>
-          )}
+            {selectedZone.roadsBlocked && (
+              <Badge variant="destructive">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                Roads Severed — Water/Air Fallback Active
+              </Badge>
+            )}
+          </div>
+          <button
+            type="button"
+            disabled={isDispatching || plan.phases.length === 0}
+            onClick={handleConfirmEvacuation}
+            className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/25 px-4 py-2 text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/35 disabled:opacity-50"
+          >
+            <Send className="h-3.5 w-3.5" />
+            {isDispatching ? 'Logging Evacuation...' : 'Confirm & Dispatch Evacuation'}
+          </button>
         </CardContent>
+        {dispatchMessage && (
+          <div className="mx-6 mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-400/40 bg-emerald-500/20 px-4 py-2.5 text-xs text-emerald-100">
+            <span className="flex items-center gap-2 font-medium">
+              <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+              {dispatchMessage}
+            </span>
+            <Link
+              to="/authority/rehab"
+              className="rounded-lg border border-white/25 bg-white/10 px-2.5 py-1 font-semibold text-white hover:bg-white/20"
+            >
+              View in Relief & Rehab →
+            </Link>
+          </div>
+        )}
       </Card>
 
       {/* Route Map + Mode Comparison Cards */}

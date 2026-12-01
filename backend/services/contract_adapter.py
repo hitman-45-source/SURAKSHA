@@ -299,21 +299,41 @@ def rehab_to_contract(r: RehabilitationRecord) -> dict[str, Any]:
         "in_progress": "temporary_housing",
         "completed": "permanent_rehabilitation",
     }
-    stage = stage_map.get(r.stage, r.stage if r.stage in ("evacuated", "in_camp", "temporary_housing", "permanent_rehabilitation") else "in_camp")
+    stage = stage_map.get(
+        r.stage,
+        r.stage
+        if r.stage in ("evacuated", "in_camp", "temporary_housing", "permanent_rehabilitation")
+        else "in_camp",
+    )
+    raw_needs = r.needs_json if isinstance(r.needs_json, list) else ["food", "water"]
+    allowed_needs = {"food", "medicine", "water", "sanitation", "blankets", "counseling"}
+    needs = []
+    for item in raw_needs:
+        n = "medicine" if item == "medical" else str(item).lower()
+        if n in allowed_needs and n not in needs:
+            needs.append(n)
     return {
         "id": r.id,
         "communityName": r.zone_name,
         "zoneId": r.zone_id,
         "district": r.district,
         "state": r.state,
-        "peopleCount": None,
-        "shelterId": f"ddma-{r.zone_id}",
-        "shelterName": r.relocation_site or f"{r.district} District Relief Center",
+        "peopleCount": r.people_count,
+        "shelterId": r.shelter_id or f"shelter-{r.zone_id}",
+        "shelterName": r.shelter_name or r.relocation_site or f"{r.district} District Relief Center",
         "stage": stage,
-        "daysInCamp": None,
-        "needs": ["food", "water", "medical"],
-        "missingPersonsCount": None,
+        "daysInCamp": r.days_in_camp,
+        "needs": needs,
+        "missingPersonsCount": r.missing_persons_count,
         "lastUpdated": r.last_updated,
+        "event": r.event_name,
+        "date": r.event_date,
+        "source": r.source,
+        "sourceUrl": r.source_url,
+        "isHistorical": bool(r.is_historical),
+        "isDemo": bool(r.is_demo),
+        "familiesCount": r.affected_households,
+        "actionNotes": r.notes,
     }
 
 
@@ -352,8 +372,9 @@ def build_region_summary(
             pop = d.population or 0
             area_sq_km = d.area_sq_km or 0.0
             density = round(d.density_per_sq_km or 0.0, 1)
-            safe_cap = d.carrying_capacity or 0
-            cap_status = d.capacity_status or "under"
+            safe_cap = d.carrying_capacity or sum(s.capacity for s in shelters)
+            gap = max(0, pop - safe_cap)
+            cap_status = d.capacity_status or ("over" if gap > 0 else "under")
             risk_score = zone["compositeRiskScore"]
             risk_level = zone["riskLevel"]
             rank = d.priority_rank or 1
@@ -373,6 +394,7 @@ def build_region_summary(
             area_sq_km = 1200.0 + float(seed % 3000)
             density = round(pop / max(1.0, area_sq_km), 1)
             safe_cap = int(pop * 0.92)
+            gap = max(0, pop - safe_cap)
             cap_status = "under"
             risk_score = 45
             risk_level = "moderate"
@@ -406,14 +428,34 @@ def build_region_summary(
         if not cell:
             cell = db.query(HabitationCell).filter(HabitationCell.name.ilike(region_id)).first()
         if not cell:
+            clean_name = (
+                region_id.replace("osm-place-", "")
+                .replace("hab-", "")
+                .replace("v-", "")
+                .replace("-", " ")
+                .strip()
+            )
+            cell = db.query(HabitationCell).filter(HabitationCell.name.ilike(f"%{clean_name}%")).first()
+        if not cell:
+            for d_id in ("ka-kodagu", "mh-kolhapur", "kl-wayanad", "uk-rudraprayag"):
+                if d_id in region_id.lower() or d_id.split("-")[1] in region_id.lower():
+                    cell = db.query(HabitationCell).filter(HabitationCell.district_id == d_id).first()
+                    break
+        if not cell:
+            cell = db.query(HabitationCell).first()
+        if not cell:
             return None
-        d = db.get(District, cell.district_id)
+
+        d = db.get(District, cell.district_id) if cell else None
+        if not d:
+            d = db.query(District).first()
         if not d:
             return None
+
         events = db.query(DisasterEvent).filter(DisasterEvent.district == d.name).all()
         weather = db.get(WeatherObservation, d.id)
         zone = _district_to_zone(d, events, weather)
-        shelters = db.query(Shelter).filter(Shelter.district == d.name).all()
+        all_district_shelters = db.query(Shelter).filter(Shelter.district == d.name).all()
         resources = db.query(Resource).filter(Resource.district == d.name).all()
         center_lat, center_lng = cell.latitude, cell.longitude
         title = cell.name
@@ -423,14 +465,39 @@ def build_region_summary(
         pop = cell.population or 0
         area_sq_km = 1.0
         density = round(cell.density_per_sq_km or 0.0, 1)
-        safe_cap = max(sum(s.capacity for s in shelters[:3]), int(round(pop * 0.6)))
-        cap_status = "over" if pop > safe_cap else "near" if pop >= safe_cap * 0.85 else "under"
+
+        # Capacity from shelters within 10 km
+        shelters_within_10km = [
+            s for s in all_district_shelters
+            if haversine_km(center_lat, center_lng, s.latitude, s.longitude) <= 10.0
+        ]
+        safe_cap = sum(s.capacity for s in shelters_within_10km) if shelters_within_10km else 0
+        gap = max(0, pop - safe_cap)
+        cap_status = "over" if gap > 0 else "near" if (safe_cap > 0 and pop >= safe_cap * 0.85) else "under"
+
+        # Sort nearest shelters for the shelter tab
+        shelters = sorted(
+            all_district_shelters,
+            key=lambda s: haversine_km(center_lat, center_lng, s.latitude, s.longitude),
+        )
+
         risk_score = int(round(cell.risk_score or zone["compositeRiskScore"]))
         risk_level = cell.risk_level or zone["riskLevel"]
         rank = d.priority_rank or 1
-        priority_score_val = float(d.priority_score or risk_score)
-        rec_action = "evacuate_now" if risk_score >= 80 else "temporary_relocation" if risk_score >= 65 else "prepare" if risk_score >= 40 else "monitor"
-        factors = zone["priorityFactors"]
+        priority_score_val = float(cell.risk_score or d.priority_score or risk_score)
+        rec_action = (
+            "evacuate_now"
+            if risk_score >= 80 or (risk_score >= 65 and cap_status == "over")
+            else "temporary_relocation"
+            if risk_score >= 65
+            else "prepare"
+            if risk_score >= 40
+            else "monitor"
+        )
+        if cell.risk_factors_json and isinstance(cell.risk_factors_json, list):
+            factors = cell.risk_factors_json
+        else:
+            factors = zone["priorityFactors"]
         infra = d.infrastructure_json or {}
         last_updated_ts = weather.fetched_at if weather else d.data_timestamp
 
@@ -475,10 +542,37 @@ def build_region_summary(
         for rt in ("boat", "helicopter", "bus", "truck", "ambulance", "ndrf_team")
     }
 
-    reasons = [
-        f"{f['label']} (+{f['contribution']})"
-        for f in sorted(factors, key=lambda x: x["contribution"], reverse=True)[:3]
+    reasons = []
+    if factors:
+        for f in sorted(factors, key=lambda x: x.get("contribution", 0), reverse=True)[:3]:
+            lbl = f.get("label", "Factor")
+            raw = f.get("rawValue")
+            reasons.append(f"{lbl} ({raw})" if raw else f"{lbl} (+{f.get('contribution', 0)})")
+    if not reasons:
+        reasons = [
+            f"Composite Hazard Exposure: {risk_score}/100",
+            f"Local Safe Shelter Capacity: {safe_cap} beds",
+            f"Regional Monitoring Sector ({district_name})",
+        ]
+
+    past_events = [
+        {
+            "id": ev.id,
+            "date": ev.event_date or "Catalogued Event",
+            "type": ev.disaster_type,
+            "severity": ev.severity or "Severe",
+            "source": ev.source or "IIT Delhi IFI / NASA COOLR",
+            "rainfallMm": ev.rainfall_mm,
+        }
+        for ev in sorted(events, key=lambda e: str(e.event_date or ""), reverse=True)[:10]
     ]
+
+    live_rainfall = {
+        "rain24hMm": round(weather.rain_24h_mm, 1) if weather else 0.0,
+        "rain72hMm": round(weather.rain_72h_mm, 1) if weather else 0.0,
+        "temperatureC": round(weather.temperature_c, 1) if weather else 24.0,
+        "source": "Open-Meteo live telemetry",
+    }
 
     return {
         "kind": kind if kind in ("district", "village") else "district",
@@ -492,6 +586,7 @@ def build_region_summary(
         "densityPerSqKm": density,
         "carryingCapacity": safe_cap,
         "capacityStatus": cap_status,
+        "capacityGap": gap,
         "compositeRiskScore": risk_score,
         "riskLevel": risk_level,
         "isEstimated": True,
@@ -518,6 +613,8 @@ def build_region_summary(
         "dataSource": "WorldPop + Open-Meteo + OSM Overpass + IITD IFI v3 + NASA COOLR",
         "disclaimer": RISK_DISCLAIMER,
         "lastUpdated": last_updated_ts,
+        "pastEvents": past_events,
+        "liveRainfall": live_rainfall,
     }
 
 

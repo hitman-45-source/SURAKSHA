@@ -22,7 +22,7 @@ export interface ZoneHazard {
   type: HazardType;
   level: RiskLevel;
   score: number; // 0-100
-  lastEvent?: string;
+  lastEvent?: string | null;
   historicalEvents: number;
 }
 
@@ -35,11 +35,12 @@ export interface ZoneInfrastructure {
 }
 
 export interface PriorityFactor {
-  key: 'hazard' | 'density' | 'vulnerability' | 'capacityGap' | 'infrastructure';
+  key: string;
   label: string;
   weight: number;
   score: number; // 0-100
   contribution: number;
+  rawValue?: string;
 }
 
 export interface HazardZone {
@@ -272,6 +273,14 @@ export interface RehabilitationRecord {
   needs: ReliefNeed[];
   missingPersonsCount: number | null;
   lastUpdated: string;
+  event?: string | null;
+  date?: string | null;
+  source?: string | null;
+  sourceUrl?: string | null;
+  isHistorical?: boolean;
+  isDemo?: boolean;
+  familiesCount?: number | null;
+  actionNotes?: string | null;
 }
 
 export interface CitizenSafetySubmission {
@@ -302,7 +311,7 @@ export interface RegionHazardDetail {
   score: number;
   seasonalMonths: string;
   historicalEvents: number;
-  lastEvent?: string;
+  lastEvent?: string | null;
 }
 
 export interface RegionShelterSummary {
@@ -318,6 +327,22 @@ export interface RegionResourceSummary {
   hospitalsNearby: number;
   schoolsCount: number;
   bridgesCount: number;
+}
+
+export interface RegionPastEvent {
+  id?: string;
+  date?: string | null;
+  type?: string | null;
+  severity?: string | null;
+  source?: string | null;
+  rainfallMm?: number | null;
+}
+
+export interface RegionLiveRainfall {
+  rain24hMm: number;
+  rain72hMm: number;
+  temperatureC?: number | null;
+  source?: string;
 }
 
 export interface RegionSummary {
@@ -351,7 +376,10 @@ export interface RegionSummary {
   roadsBlocked?: boolean;
   dataSource?: string;
   disclaimer?: string;
-  lastUpdated?: string;
+  lastUpdated?: string | null;
+  pastEvents?: RegionPastEvent[];
+  liveRainfall?: RegionLiveRainfall;
+  capacityGap?: number | null;
 }
 
 export interface DataSourceItem {

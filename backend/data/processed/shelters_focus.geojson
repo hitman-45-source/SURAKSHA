@@ -47,6 +47,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-ka-kodagu-824032892",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-824032892",
+        "name": "Nalanda Gurukula",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 37143,
+        "capacityIsEstimated": true,
+        "footprintSqm": 130000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.981904,
+          12.429982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-ka-kodagu-488381759",
       "properties": {
         "id": "osm-sh-ka-kodagu-488381759",
@@ -54,9 +76,9 @@
         "type": "school",
         "district": "Kodagu",
         "state": "Karnataka",
-        "capacity": 17143,
+        "capacity": 20000,
         "capacityIsEstimated": true,
-        "footprintSqm": 60000.0,
+        "footprintSqm": 70000.0,
         "source": "OpenStreetMap / Overpass"
       },
       "geometry": {
@@ -113,6 +135,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-ka-kodagu-73455040",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-73455040",
+        "name": "St' Johns HS Palavayal",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.405094,
+          12.296652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-ka-kodagu-342276955",
       "properties": {
         "id": "osm-sh-ka-kodagu-342276955",
@@ -152,6 +196,94 @@
         "coordinates": [
           75.854711,
           12.240224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-833607563",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-833607563",
+        "name": "Bharathambika Upper Primary School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.566335,
+          12.155485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-833746163",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-833746163",
+        "name": "St Thomas Higher Secondary School Ground",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.654864,
+          12.094526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-839689728",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-839689728",
+        "name": "Government high School Tholpetty",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.057958,
+          11.944978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-839690367",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-839690367",
+        "name": "C A Lower Primary School Tholpetty",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.05793,
+          11.948401
         ]
       }
     },
@@ -289,6 +421,116 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1102155928",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1102155928",
+        "name": "Kammadi Community Hall",
+        "type": "community_hall",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.396051,
+          12.383008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1102156211",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1102156211",
+        "name": "Vellikochi Community Hall",
+        "type": "community_hall",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.385066,
+          12.376678
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-2592296909",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-2592296909",
+        "name": "Government Lower Primary School Billena Hosahalli Hadi",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.13967,
+          12.19673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-2592296910",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-2592296910",
+        "name": "Government Lower Primary School Chandana Gere",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.12441,
+          12.2074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-2592296977",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-2592296977",
+        "name": "Government Lower Primary School Konanahosahalli",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.14613,
+          12.18941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-ka-kodagu-3925814275",
       "properties": {
         "id": "osm-sh-ka-kodagu-3925814275",
@@ -355,6 +597,226 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-ka-kodagu-7770179389",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-7770179389",
+        "name": "St. Thomas Higher Secondary School, Kiliyanthara",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.71607,
+          12.053775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-7783424231",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-7783424231",
+        "name": "G LOWER PRIMARY SCHOOL VAZHAKKUNDAM",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.42713,
+          12.2918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-7783433831",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-7783433831",
+        "name": "Viswajnan English Medium School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.40761,
+          12.292067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-7783434901",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-7783434901",
+        "name": "Government Higher Secondary School Kozhichal",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.43757,
+          12.291733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-10073337325",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-10073337325",
+        "name": "Sacred Heart LP School Mamboil",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.507014,
+          12.24205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-10073343525",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-10073343525",
+        "name": "SH LP School Mamboil",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.506853,
+          12.236198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-10082707764",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-10082707764",
+        "name": "LP School Vayakundam",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.421196,
+          12.288085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-11248335792",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-11248335792",
+        "name": "Kodagu Govt School (12.498, 75.953)",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.953499,
+          12.497654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-11248335795",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-11248335795",
+        "name": "Kodagu Govt School (12.505, 75.932)",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.932028,
+          12.505371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-73456663",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-73456663",
+        "name": "LPS Palavayal",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.404977,
+          12.296068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-ka-kodagu-376194789",
       "properties": {
         "id": "osm-sh-ka-kodagu-376194789",
@@ -372,6 +834,94 @@
         "coordinates": [
           75.640936,
           12.234621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-833413843",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-833413843",
+        "name": "Mattara Government Lower Primary School",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.687719,
+          12.102632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-833413847",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-833413847",
+        "name": "K H M A Upper Primary School Kanjirakolly",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.631366,
+          12.139507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-833569951",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-833569951",
+        "name": "Government Lower Primary School Vanchiyam",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.591089,
+          12.14499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-963208426",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-963208426",
+        "name": "St. Sebastians Lower Primary School, Charal",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.740517,
+          12.057801
         ]
       }
     },
@@ -399,6 +949,94 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-ka-kodagu-963386138",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-963386138",
+        "name": "St. Antony'S Upper Primary School Peratta",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.707941,
+          12.072597
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-963388218",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-963388218",
+        "name": "Charis Upper Primary School Mattara",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.66768,
+          12.089654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-964657670",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-964657670",
+        "name": "St.Johns Aided Lower Primery School Kolithattu",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.697476,
+          12.076314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-965345115",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-965345115",
+        "name": "Govt Lower Primary School Mattara",
+        "type": "school",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.673122,
+          12.088849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-ka-kodagu-1227720152",
       "properties": {
         "id": "osm-sh-ka-kodagu-1227720152",
@@ -416,6 +1054,226 @@
         "coordinates": [
           75.649261,
           12.318971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1234876239",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1234876239",
+        "name": "Kodagu Relief Shelter #1234876239",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.703731,
+          12.542113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1427468844",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1427468844",
+        "name": "Kodagu Relief Shelter #1427468844",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.716002,
+          12.052118
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1427468845",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1427468845",
+        "name": "Kodagu Relief Shelter #1427468845",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.715916,
+          12.052414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1427468846",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1427468846",
+        "name": "Kodagu Relief Shelter #1427468846",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.716067,
+          12.0529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1427469087",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1427469087",
+        "name": "Kodagu Relief Shelter #1427469087",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.719657,
+          12.054813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1427469088",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1427469088",
+        "name": "Kodagu Relief Shelter #1427469088",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.720086,
+          12.055045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1503602690",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1503602690",
+        "name": "Kodagu Relief Shelter #1503602690",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.522888,
+          12.233471
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1504133221",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1504133221",
+        "name": "Kodagu Relief Shelter #1504133221",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.577443,
+          12.149363
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1504200948",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1504200948",
+        "name": "Kodagu Relief Shelter #1504200948",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.581921,
+          12.133571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-ka-kodagu-1504215415",
+      "properties": {
+        "id": "osm-sh-ka-kodagu-1504215415",
+        "name": "Kodagu Relief Shelter #1504215415",
+        "type": "flood_shelter",
+        "district": "Kodagu",
+        "state": "Karnataka",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": 0.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.569608,
+          12.154579
         ]
       }
     },
@@ -460,6 +1318,28 @@
         "coordinates": [
           74.255351,
           16.688085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-658260770",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-658260770",
+        "name": "Kolhapur Govt School (16.857, 74.198)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 65714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 230000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.198037,
+          16.857033
         ]
       }
     },
@@ -526,6 +1406,28 @@
         "coordinates": [
           74.249278,
           16.651517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-120438403",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-120438403",
+        "name": "Kolhapur Govt School (16.666, 74.256)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.256265,
+          16.666046
         ]
       }
     },
@@ -658,6 +1560,28 @@
         "coordinates": [
           74.366438,
           16.200199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1335906026",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1335906026",
+        "name": "Kolhapur Govt School (16.579, 74.331)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 11429,
+        "capacityIsEstimated": true,
+        "footprintSqm": 40000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.330809,
+          16.578576
         ]
       }
     },
@@ -878,6 +1802,28 @@
         "coordinates": [
           74.227547,
           16.693038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-155280120",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-155280120",
+        "name": "Kolhapur Govt School (16.597, 74.226)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.225817,
+          16.596912
         ]
       }
     },
@@ -1279,6 +2225,50 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1271908752",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1271908752",
+        "name": "Kolhapur Govt School (16.548, 74.256)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.255771,
+          16.547548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-1332941523",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-1332941523",
+        "name": "Kolhapur Govt School (15.810, 74.200)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.200475,
+          15.810229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-mh-kolhapur-4403892789",
       "properties": {
         "id": "osm-sh-mh-kolhapur-4403892789",
@@ -1362,6 +2352,28 @@
         "coordinates": [
           74.246394,
           16.667695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-8196805075",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-8196805075",
+        "name": "S.b Shirkoli Homoeopathic Medical College Sankeshwar",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.470827,
+          16.256331
         ]
       }
     },
@@ -1477,6 +2489,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-11866196709",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-11866196709",
+        "name": "VSM G I Bagewadi junior College",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.378029,
+          16.39753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-mh-kolhapur-12007780128",
       "properties": {
         "id": "osm-sh-mh-kolhapur-12007780128",
@@ -1494,6 +2528,28 @@
         "coordinates": [
           74.20134,
           16.394685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-mh-kolhapur-13640146159",
+      "properties": {
+        "id": "osm-sh-mh-kolhapur-13640146159",
+        "name": "Kolhapur Govt School (16.684, 74.236)",
+        "type": "school",
+        "district": "Kolhapur",
+        "state": "Maharashtra",
+        "capacity": 180,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.235811,
+          16.683762
         ]
       }
     },
@@ -1983,35 +3039,35 @@
     },
     {
       "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-9140349905",
+      "id": "osm-sh-uk-rudraprayag-1280253824",
       "properties": {
-        "id": "osm-sh-mh-kolhapur-9140349905",
-        "name": "Shrimant Jaysingrao Ghatage Highschool & junior college",
+        "id": "osm-sh-uk-rudraprayag-1280253824",
+        "name": "Rudraprayag Govt School (30.391, 78.856)",
         "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "capacity": 2857,
         "capacityIsEstimated": true,
-        "footprintSqm": null,
+        "footprintSqm": 10000.0,
         "source": "OpenStreetMap / Overpass"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          74.301947,
-          16.584474
+          78.855951,
+          30.390781
         ]
       }
     },
     {
       "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-9140988676",
+      "id": "osm-sh-uk-rudraprayag-6520222521",
       "properties": {
-        "id": "osm-sh-mh-kolhapur-9140988676",
-        "name": "Shri Shahu High School and Junior College",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
+        "id": "osm-sh-uk-rudraprayag-6520222521",
+        "name": "Rudraprayag Relief Shelter #6520222521",
+        "type": "flood_shelter",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
         "capacity": 120,
         "capacityIsEstimated": true,
         "footprintSqm": null,
@@ -2020,20 +3076,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          74.309091,
-          16.584913
+          78.935338,
+          30.629276
         ]
       }
     },
     {
       "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-9142734567",
+      "id": "osm-sh-uk-rudraprayag-7835769678",
       "properties": {
-        "id": "osm-sh-mh-kolhapur-9142734567",
-        "name": "Jawahar Navodaya Vidyalaya",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
+        "id": "osm-sh-uk-rudraprayag-7835769678",
+        "name": "Rudraprayag Relief Shelter #7835769678",
+        "type": "flood_shelter",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
         "capacity": 120,
         "capacityIsEstimated": true,
         "footprintSqm": null,
@@ -2042,140 +3098,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          74.331887,
-          16.579274
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-9148187087",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-9148187087",
-        "name": "Vishwakarma International School",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.303537,
-          16.613142
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-10603422852",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-10603422852",
-        "name": "K.D.R Bhosale Vidya Mandir",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.277236,
-          16.439757
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-10603432783",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-10603432783",
-        "name": "ITI Sadashivnagar",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.287722,
-          16.425908
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-10603454942",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-10603454942",
-        "name": "Ideal English Medium School Sadashivnagar",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.287641,
-          16.425582
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-10603455708",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-10603455708",
-        "name": "New English School & Junior Collage , Sadashivnagar",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.287839,
-          16.424433
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-mh-kolhapur-10603532391",
-      "properties": {
-        "id": "osm-sh-mh-kolhapur-10603532391",
-        "name": "Vidya Mandir Sonage",
-        "type": "school",
-        "district": "Kolhapur",
-        "state": "Maharashtra",
-        "capacity": 120,
-        "capacityIsEstimated": true,
-        "footprintSqm": null,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          74.263543,
-          16.427265
+          78.882713,
+          30.610914
         ]
       }
     },
@@ -2198,6 +3122,28 @@
         "coordinates": [
           79.072219,
           30.716849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-uk-rudraprayag-9857199417",
+      "properties": {
+        "id": "osm-sh-uk-rudraprayag-9857199417",
+        "name": "Rudraprayag Relief Shelter #9857199417",
+        "type": "flood_shelter",
+        "district": "Rudraprayag",
+        "state": "Uttarakhand",
+        "capacity": 120,
+        "capacityIsEstimated": true,
+        "footprintSqm": null,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.055968,
+          30.693453
         ]
       }
     },
@@ -2247,6 +3193,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-kl-wayanad-258581063",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-258581063",
+        "name": "Mary Matha Arts and Science College",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 25714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 90000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.031997,
+          11.824812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-kl-wayanad-681789228",
       "properties": {
         "id": "osm-sh-kl-wayanad-681789228",
@@ -2264,28 +3232,6 @@
         "coordinates": [
           76.021268,
           11.534464
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-258581063",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-258581063",
-        "name": "Mary Matha Arts and Science College",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 22857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 80000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.031997,
-          11.824812
         ]
       }
     },
@@ -2330,6 +3276,28 @@
         "coordinates": [
           75.897781,
           11.739797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-220624463",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-220624463",
+        "name": "Nilgiri College of Arts and Science",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 14286,
+        "capacityIsEstimated": true,
+        "footprintSqm": 50000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.259545,
+          11.584978
         ]
       }
     },
@@ -2396,6 +3364,28 @@
         "coordinates": [
           76.213097,
           11.622187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-804502267",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-804502267",
+        "name": "GHSS Thrissilery",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 8571,
+        "capacityIsEstimated": true,
+        "footprintSqm": 30000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.038005,
+          11.846872
         ]
       }
     },
@@ -2555,6 +3545,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-kl-wayanad-546102281",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-546102281",
+        "name": "Wayanad Govt School (11.663, 76.270)",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.269686,
+          11.662529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-kl-wayanad-795902825",
       "properties": {
         "id": "osm-sh-kl-wayanad-795902825",
@@ -2594,28 +3606,6 @@
         "coordinates": [
           76.162051,
           11.81931
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-804502267",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-804502267",
-        "name": "GHSS Thrissilery",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 5714,
-        "capacityIsEstimated": true,
-        "footprintSqm": 20000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.038005,
-          11.846872
         ]
       }
     },
@@ -2704,6 +3694,28 @@
         "coordinates": [
           75.945719,
           11.843311
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-839721712",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-839721712",
+        "name": "AUPS Vazhavatta",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.152962,
+          11.612802
         ]
       }
     },
@@ -2946,6 +3958,28 @@
         "coordinates": [
           76.286898,
           11.696464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "osm-sh-kl-wayanad-1020765143",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-1020765143",
+        "name": "Wayanad Govt School (11.645, 76.117)",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 5714,
+        "capacityIsEstimated": true,
+        "footprintSqm": 20000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.117191,
+          11.645364
         ]
       }
     },
@@ -3457,6 +4491,28 @@
     },
     {
       "type": "Feature",
+      "id": "osm-sh-kl-wayanad-799322526",
+      "properties": {
+        "id": "osm-sh-kl-wayanad-799322526",
+        "name": "Wayanad Govt School (11.788, 76.179)",
+        "type": "school",
+        "district": "Wayanad",
+        "state": "Kerala",
+        "capacity": 2857,
+        "capacityIsEstimated": true,
+        "footprintSqm": 10000.0,
+        "source": "OpenStreetMap / Overpass"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.178694,
+          11.788419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "osm-sh-kl-wayanad-799551953",
       "properties": {
         "id": "osm-sh-kl-wayanad-799551953",
@@ -3872,120 +4928,10 @@
           11.848127
         ]
       }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-839412030",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-839412030",
-        "name": "Devamatha Aided Lower Primary School Adikolly",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 2857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 10000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.189332,
-          11.780944
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-839432718",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-839432718",
-        "name": "St.Thomas A Upper Primary School Mulankolly",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 2857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 10000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.162734,
-          11.818177
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-839458717",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-839458717",
-        "name": "St.George Upper Primary School Pulpally",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 2857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 10000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.160441,
-          11.792967
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-839460488",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-839460488",
-        "name": "St.George English Medium Pulpally",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 2857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 10000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.155493,
-          11.794276
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "osm-sh-kl-wayanad-839463655",
-      "properties": {
-        "id": "osm-sh-kl-wayanad-839463655",
-        "name": "DEVIVVILASAM VOCATIONALHIGHER SECONDARY SCHOOLVeliyambam",
-        "type": "school",
-        "district": "Wayanad",
-        "state": "Kerala",
-        "capacity": 2857,
-        "capacityIsEstimated": true,
-        "footprintSqm": 10000.0,
-        "source": "OpenStreetMap / Overpass"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          76.135573,
-          11.786344
-        ]
-      }
     }
   ],
   "metadata": {
     "source": "OpenStreetMap / Overpass (capacity ~3.5 m2/person where missing)",
-    "generatedAt": "2026-11-30T16:01:25Z"
+    "generatedAt": "2026-11-30T21:48:17Z"
   }
 }
